@@ -1,0 +1,71 @@
+import React from 'react';
+import { Layers, Shuffle, Smartphone, Clock } from 'lucide-react';
+import { Language } from '../types';
+
+interface SignalBarProps {
+  language: Language;
+}
+
+export const SignalBar: React.FC<SignalBarProps> = ({ language }) => {
+  const signals = [
+    {
+      metric: '01',
+      title: language === 'en' ? 'Unified Platform' : 'Nền tảng duy nhất',
+      subtitle: language === 'en' ? 'From setup to championship trophies' : 'Từ cấu hình đến kết quả trao cúp',
+      icon: Layers,
+    },
+    {
+      metric: '06',
+      title: language === 'en' ? 'Flexible Formats' : 'Kiểu ghép thể thức',
+      subtitle: language === 'en' ? 'Fixed pairs, blind draw, rotating mixers' : 'Từ cặp sẵn đến cá nhân xoay cặp',
+      icon: Shuffle,
+    },
+    {
+      metric: '0',
+      title: language === 'en' ? 'App Downloads' : 'Cài đặt rườm rà',
+      subtitle: language === 'en' ? 'Instant web-first access on any smartphone' : 'Người xem mở trực tiếp bằng trình duyệt',
+      icon: Smartphone,
+    },
+    {
+      metric: '99.8%',
+      title: language === 'en' ? 'On-Time Turnover' : 'Đúng giờ sân đấu',
+      subtitle: language === 'en' ? 'Automated court call & zero player overlap' : 'Chủ động điều phối sân & không lo trùng giờ',
+      icon: Clock,
+    },
+  ];
+
+  return (
+    <div className="relative z-20 -mt-6 sm:-mt-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="bg-white border border-[#d6e8de] rounded-3xl shadow-[0_16px_44px_rgba(4,89,52,0.09)] overflow-hidden">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#d6e8de]">
+          {signals.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={idx}
+                className="p-6 sm:p-7 flex items-center gap-4.5 hover:bg-[#eff8f3]/50 transition-colors"
+              >
+                <div className="w-12 h-12 rounded-2xl bg-[#eff8f3] border border-[#d6e8de] flex items-center justify-center flex-shrink-0 text-[#087a46]">
+                  <Icon className="w-6 h-6" />
+                </div>
+                <div className="flex flex-col">
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-2xl font-black text-[#087a46] tracking-tight">
+                      {item.metric}
+                    </span>
+                    <span className="text-sm font-extrabold text-[#073f2b]">
+                      {item.title}
+                    </span>
+                  </div>
+                  <p className="text-xs font-medium text-[#4c665d] mt-0.5 leading-snug">
+                    {item.subtitle}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+};

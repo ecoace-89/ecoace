@@ -1,0 +1,8 @@
+{
+  "name": "EcoAce – Create Tournaments Fast, Win Trophies Sooner",
+  "description": "Modern software platform to create, manage, and organize pickleball tournaments with automated brackets, court scheduling, and live scoring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
