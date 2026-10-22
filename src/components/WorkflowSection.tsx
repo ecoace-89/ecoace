@@ -2,6 +2,7 @@ import React from 'react';
 import { WORKFLOW_STEPS } from '../data/content';
 import { Sliders, UserPlus, Calendar, Activity, Trophy, Check } from 'lucide-react';
 import { Language } from '../types';
+import { motion, useReducedMotion } from 'motion/react';
 
 interface WorkflowSectionProps {
   language: Language;
@@ -16,6 +17,7 @@ const stepIcons: Record<string, React.FC<{ className?: string }>> = {
 };
 
 export const WorkflowSection: React.FC<WorkflowSectionProps> = ({ language }) => {
+  const reduceMotion = useReducedMotion();
   return (
     <section id="workflow" className="py-24 bg-white relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -55,9 +57,14 @@ export const WorkflowSection: React.FC<WorkflowSectionProps> = ({ language }) =>
             {WORKFLOW_STEPS.map((stepItem, idx) => {
               const Icon = stepIcons[stepItem.icon] || Sliders;
               return (
-                <div
+                <motion.div
                   key={stepItem.step}
-                  className="flex flex-col items-center text-center p-6 rounded-3xl bg-[#f7fbf8] border border-[#d6e8de] hover:border-[#087a46]/50 hover:shadow-[0_12px_32px_rgba(7,63,43,0.06)] transition-all group"
+                  initial={reduceMotion ? false : { opacity: 0, y: 36, scale: 0.96 }}
+                  whileInView={reduceMotion ? {} : { opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.35 }}
+                  transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  whileHover={reduceMotion ? {} : { y: -10, scale: 1.025 }}
+                  className="workflow-card flex flex-col items-center text-center p-6 rounded-3xl bg-[#f7fbf8] border border-[#d6e8de] hover:border-[#087a46]/50 hover:shadow-[0_18px_44px_rgba(7,63,43,0.1)] transition-colors group"
                 >
                   {/* Circular Step Badge with halo */}
                   <div className="relative mb-6">
@@ -85,7 +92,7 @@ export const WorkflowSection: React.FC<WorkflowSectionProps> = ({ language }) =>
                       </div>
                     ))}
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>

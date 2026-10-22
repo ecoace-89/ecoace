@@ -1,6 +1,7 @@
 import React from 'react';
 import { Layers, Shuffle, Smartphone, Clock } from 'lucide-react';
 import { Language } from '../types';
+import { AnimatedNumber } from './AnimatedNumber';
 
 interface SignalBarProps {
   language: Language;
@@ -50,9 +51,7 @@ export const SignalBar: React.FC<SignalBarProps> = ({ language }) => {
                 </div>
                 <div className="flex flex-col">
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-2xl font-black text-[#087a46] tracking-tight">
-                      {item.metric}
-                    </span>
+                    <AnimatedNumber value={item.metric} className="text-2xl font-black text-[#087a46] tracking-tight tabular-nums" />
                     <span className="text-sm font-extrabold text-[#073f2b]">
                       {item.title}
                     </span>

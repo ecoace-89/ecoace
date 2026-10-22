@@ -7,6 +7,7 @@ interface ContactSectionProps {
 }
 
 export const ContactSection: React.FC<ContactSectionProps> = ({ language }) => {
+  const formEndpoint = 'https://script.google.com/macros/s/AKfycbyJ3N9Pg-dwjH6OeIq9kmyI006WYPoZirNXQYpO02KndCTkjhc7eFN7_B1_t4-aq6YQ/exec';
   const [formData, setFormData] = useState<DemoFormData>({
     fullName: '',
     phone: '',
@@ -20,16 +21,40 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ language }) => {
 
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setSubmitError('');
 
-    // Simulate reliable API response
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const payload = new URLSearchParams({
+        fullName: formData.fullName,
+        phone: formData.phone,
+        email: formData.email,
+        organization: formData.organization,
+        tournamentType: formData.tournamentType,
+        estimatedPlayers: formData.estimatedPlayers,
+        tournamentDate: formData.tournamentDate,
+        notes: formData.notes,
+        source: 'ecoace.io.vn',
+        status: 'Mới',
+      });
+      await fetch(formEndpoint, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+        body: payload.toString(),
+      });
       setIsSubmitted(true);
-    }, 600);
+    } catch {
+      setSubmitError(language === 'vi'
+        ? 'Chưa thể gửi thông tin. Vui lòng gọi 0983.397.262 hoặc thử lại sau.'
+        : 'Unable to submit. Please call 0983.397.262 or try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -124,7 +149,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ language }) => {
                 </div>
                 <div className="flex items-center gap-2">
                   <Mail className="w-4 h-4 text-[#c9f45b] flex-shrink-0" />
-                  <span>support@ecoace.io.vn</span>
+                  <a href="mailto:support.ecoace@gmail.com" className="hover:text-white transition-colors">support.ecoace@gmail.com</a>
                 </div>
               </div>
             </div>
@@ -293,6 +318,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ language }) => {
                         )}
                       </button>
                     </div>
+
+                    {submitError && (
+                      <p role="alert" className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs font-semibold text-red-700">
+                        {submitError}
+                      </p>
+                    )}
 
                     <p className="text-center text-[11px] text-[#71877e] pt-1">
                       {language === 'en'

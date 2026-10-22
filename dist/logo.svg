@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="100%" height="100%">
+  <!-- EcoAce Leaf Monogram Icon -->
+  <g id="ecoace-icon">
+    <!-- Left Leaf -->
+    <path
+      d="M 500 150
+         C 460 210, 240 330, 208 695
+         C 200 680, 225 580, 290 470
+         C 355 360, 440 240, 500 150 Z"
+      fill="#009E49"
+    />
+    <!-- Left Leaf Outer Body -->
+    <path
+      d="M 500 150
+         C 420 220, 210 360, 208 695
+         C 220 540, 310 320, 500 150 Z"
+      fill="#00A852"
+    />
+    <!-- Left Leaf Vein -->
+    <path
+      d="M 245 660
+         C 270 540, 350 360, 425 250"
+      stroke="#FFFFFF"
+      stroke-width="12"
+      stroke-linecap="round"
+      fill="none"
+    />
+
+    <!-- Right Leaf Body -->
+    <path
+      d="M 500 150
+         C 580 220, 790 360, 792 695
+         C 780 540, 690 320, 500 150 Z"
+      fill="#009E49"
+    />
+    <!-- Right Leaf Vein -->
+    <path
+      d="M 755 660
+         C 730 540, 650 360, 575 250"
+      stroke="#FFFFFF"
+      stroke-width="12"
+      stroke-linecap="round"
+      fill="none"
+    />
+
+    <!-- Central Leaf Arch / Crossbar of 'A' -->
+    <path
+      d="M 320 620
+         C 380 530, 460 480, 590 525
+         C 530 500, 430 515, 360 595
+         C 340 615, 330 622, 320 620 Z"
+      fill="#008A40"
+    />
+    <path
+      d="M 330 610
+         C 390 530, 480 480, 620 535
+         C 540 505, 440 515, 360 610 Z"
+      fill="#00A852"
+    />
+  </g>
+
+  <!-- EcoAce Wordmark -->
+  <g id="ecoace-wordmark" transform="translate(110, 880)">
+    <text
+      x="0"
+      y="0"
+      font-family="'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif"
+      font-size="185"
+      font-weight="900"
+      letter-spacing="-4"
+    >
+      <tspan fill="#00A852">Eco</tspan><tspan fill="#0E5832">Ace</tspan>
+    </text>
+  </g>
+</svg>

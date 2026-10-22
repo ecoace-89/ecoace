@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { FEATURE_ITEMS } from '../data/content';
 import { Layers, Zap, Radio, ShieldCheck, Tv, DownloadCloud } from 'lucide-react';
 import { Language } from '../types';
@@ -17,6 +17,7 @@ const featureIcons: Record<string, React.FC<{ className?: string }>> = {
 };
 
 export const FeatureGrid: React.FC<FeatureGridProps> = ({ language }) => {
+  const [openCard, setOpenCard] = useState<number | null>(null);
   return (
     <section id="features" className="py-24 bg-gradient-to-b from-[#f4faf6] to-white relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -54,14 +55,16 @@ export const FeatureGrid: React.FC<FeatureGridProps> = ({ language }) => {
             const isWide = idx === 0 || idx === 3 || idx === 4;
 
             return (
-              <div
+              <article
                 key={idx}
-                className={`p-8 rounded-3xl border border-[#d6e8de] flex flex-col justify-between transition-all duration-300 hover:shadow-[0_14px_40px_rgba(4,89,52,0.08)] ${
+                className={`feature-flip-card ${openCard === idx ? 'is-flipped' : ''} ${
                   isWide
-                    ? 'md:col-span-7 bg-gradient-to-br from-white to-[#eaf8f0]'
-                    : 'md:col-span-5 bg-white'
+                    ? 'md:col-span-7'
+                    : 'md:col-span-5'
                 }`}
               >
+                <div className="feature-flip-card__inner">
+                  <div className="feature-flip-card__face feature-flip-card__front">
                 <div>
                   {/* Icon Box */}
                   <div className="w-12 h-12 rounded-2xl bg-[#dff5e8] text-[#087a46] flex items-center justify-center mb-6 shadow-sm">
@@ -85,7 +88,36 @@ export const FeatureGrid: React.FC<FeatureGridProps> = ({ language }) => {
                     {feature.badge[language]}
                   </span>
                 </div>
-              </div>
+                  <button
+                    type="button"
+                    className="feature-flip-card__toggle"
+                    onClick={() => setOpenCard(idx)}
+                    aria-label={language === 'vi' ? `Xem chi tiết ${feature.title.vi}` : `View details for ${feature.title.en}`}
+                  >
+                    +
+                  </button>
+                  </div>
+
+                  <div className="feature-flip-card__face feature-flip-card__back">
+                    <div>
+                      <span className="text-xs font-black tracking-[0.16em] text-[#c9f45b] uppercase">{feature.badge[language]}</span>
+                      <h3 className="text-2xl font-black text-white mt-4 mb-4">{feature.title[language]}</h3>
+                      <p className="text-sm text-[#d9eee4] leading-relaxed">{feature.description[language]}</p>
+                    </div>
+                    <p className="text-xs text-white/65 mt-6">
+                      {language === 'vi' ? 'Tư vấn cấu hình theo quy mô và điều lệ riêng của giải.' : 'Configured around your tournament scale and rules.'}
+                    </p>
+                    <button
+                      type="button"
+                      className="feature-flip-card__toggle is-close"
+                      onClick={() => setOpenCard(null)}
+                      aria-label={language === 'vi' ? 'Đóng chi tiết' : 'Close details'}
+                    >
+                      ×
+                    </button>
+                  </div>
+                </div>
+              </article>
             );
           })}
         </div>

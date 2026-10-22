@@ -40,6 +40,7 @@ export const Footer: React.FC<FooterProps> = ({ language, onOpenContact }) => {
                 <div>Domain: <a href="https://ecoace.io.vn/" target="_blank" rel="noreferrer" className="text-[#087a46] hover:underline font-semibold">ecoace.io.vn</a></div>
                 <div>{language === 'vi' ? 'Địa chỉ' : 'Location'}: <span className="font-semibold text-[#102d23]">Ecopark - Văn Giang - Hưng Yên</span></div>
                 <div>Hotline: <a href="tel:0983397262" className="text-[#087a46] hover:underline font-bold">0983.397.262</a></div>
+                <div>Email: <a href="mailto:support.ecoace@gmail.com" className="text-[#087a46] hover:underline font-semibold">support.ecoace@gmail.com</a></div>
               </div>
             </div>
 

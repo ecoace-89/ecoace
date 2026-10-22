@@ -18,6 +18,8 @@ import { TestimonialsSection } from './components/TestimonialsSection';
 import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { EngagementMarquee } from './components/EngagementMarquee';
+import { QuickActions } from './components/QuickActions';
 import { Language } from './types';
 
 export default function App() {
@@ -79,6 +81,8 @@ export default function App() {
         {/* 4 Proof Signals Bar */}
         <SignalBar language={language} />
 
+        <EngagementMarquee language={language} />
+
         {/* Pain Points (The Excel & Manual Scheduling Bottleneck) */}
         <PainPoints language={language} />
 
@@ -112,6 +116,7 @@ export default function App() {
 
       {/* Footer and Mobile Action Bar */}
       <Footer language={language} onOpenContact={handleOpenContact} />
+      <QuickActions language={language} onOpenContact={handleOpenContact} />
     </div>
   );
 }

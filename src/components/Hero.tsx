@@ -27,13 +27,24 @@ export const Hero: React.FC<HeroProps> = ({ language, onOpenContact }) => {
   };
 
   return (
-    <section className="relative overflow-hidden pt-8 pb-16 lg:pt-14 lg:pb-24 bg-gradient-to-b from-[#fbfefc] to-[#f1f9f5]">
+    <section
+      className="hero-cinematic relative overflow-hidden pt-8 pb-16 lg:pt-14 lg:pb-24 bg-gradient-to-b from-[#fbfefc] to-[#f1f9f5]"
+      onPointerMove={(event) => {
+        const bounds = event.currentTarget.getBoundingClientRect();
+        event.currentTarget.style.setProperty('--pointer-x', `${event.clientX - bounds.left}px`);
+        event.currentTarget.style.setProperty('--pointer-y', `${event.clientY - bounds.top}px`);
+      }}
+    >
       {/* Decorative background ambient glows and court lines */}
       <div className="absolute top-10 right-[-10%] w-[500px] h-[500px] rounded-full bg-[#00a85d]/10 blur-3xl pointer-events-none" />
       <div className="absolute bottom-[-10%] left-[-5%] w-[450px] h-[450px] rounded-full bg-[#c9f45b]/15 blur-3xl pointer-events-none" />
       
       {/* Pickleball subtle court line watermark */}
       <div className="absolute inset-0 pointer-events-none opacity-[0.035] bg-[radial-gradient(#073f2b_1px,transparent_1px)] [background-size:24px_24px]" />
+
+      <div className="hero-media-reveal" aria-hidden="true">
+        <img src="/ecoace-court-hero.webp" alt="" width="1920" height="1080" fetchPriority="high" />
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -51,7 +62,7 @@ export const Hero: React.FC<HeroProps> = ({ language, onOpenContact }) => {
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#073f2b] tracking-tight leading-[1.08] mb-5">
+            <h1 className="hero-heading text-4xl sm:text-5xl lg:text-6xl font-black text-[#073f2b] tracking-tight leading-[1.08] mb-5">
               {language === 'en' ? (
                 <>
                   Create Tournaments Fast,{' '}
@@ -119,7 +130,7 @@ export const Hero: React.FC<HeroProps> = ({ language, onOpenContact }) => {
             <div className="absolute -right-6 -bottom-6 w-72 h-72 rounded-full bg-[#c9f45b]/35 blur-[50px] pointer-events-none" />
             
             {/* Main Product Card */}
-            <div className="relative rounded-[28px] bg-white border border-[#a9d3bc]/70 p-5 sm:p-6 shadow-[0_24px_70px_rgba(4,89,52,0.14)] backdrop-blur-sm transition-transform hover:scale-[1.01]">
+            <div className="hero-product-card relative rounded-[28px] bg-white/95 border border-[#a9d3bc]/70 p-5 sm:p-6 shadow-[0_24px_70px_rgba(4,89,52,0.14)] backdrop-blur-sm transition-transform hover:scale-[1.01]">
               
               {/* Product Top Header */}
               <div className="flex items-center justify-between pb-4 border-b border-[#eff8f3]">

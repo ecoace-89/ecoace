@@ -8,13 +8,9 @@ interface TestimonialsSectionProps {
 }
 
 export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ language }) => {
-  const trustLogos = [
-    { name: 'Metro Pickleball League', label: 'LEAGUE PARTNER' },
-    { name: 'FPT Software Sports Club', label: 'ENTERPRISE CUP' },
-    { name: 'Saigon Smashers Club', label: 'WEEKLY LADDER' },
-    { name: 'Vietnam Youth Pickleball Series', label: 'INVITATIONAL' },
-    { name: 'Hanoi Pickleball Community', label: 'REGIONAL NETWORK' },
-  ];
+  const proofPoints = language === 'vi'
+    ? ['Không trùng lịch VĐV', 'Cập nhật tỷ số tức thời', 'Theo dõi trên mọi thiết bị', 'Lưu lịch sử giải đấu']
+    : ['Conflict-free schedules', 'Instant live scoring', 'Works on every device', 'Permanent tournament archive'];
 
   return (
     <section id="testimonials" className="py-24 bg-[#eff8f3] relative overflow-hidden">
@@ -89,21 +85,21 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ langua
           ))}
         </div>
 
-        {/* Trust Logos / Badges Bar */}
+        {/* Verified product principles — partner logos are only added after approval */}
         <div className="bg-white/80 backdrop-blur-sm rounded-2xl border border-[#d6e8de] p-6 sm:p-8">
           <div className="text-center text-xs font-black uppercase tracking-wider text-[#4c665d] mb-6">
             {language === 'en'
-              ? 'POWERING TOURNAMENTS & CLUBS NATIONWIDE'
-              : 'ĐỒNG HÀNH CÙNG CÁC GIẢI ĐẤU VÀ CÂU LẠC BỘ'}
+              ? 'BUILT AROUND REAL TOURNAMENT OPERATIONS'
+              : 'THIẾT KẾ THEO NHU CẦU VẬN HÀNH THỰC TẾ'}
           </div>
           <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10">
-            {trustLogos.map((club, idx) => (
+            {proofPoints.map((point, idx) => (
               <div
                 key={idx}
                 className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#f7fbf8] border border-[#d6e8de] text-xs font-bold text-[#073f2b]"
               >
-                <Trophy className="w-3.5 h-3.5 text-[#087a46]" />
-                <span>{club.name}</span>
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#087a46]" />
+                <span>{point}</span>
               </div>
             ))}
           </div>
