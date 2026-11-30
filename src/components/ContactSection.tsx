@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Send, CheckCircle2, Sparkles, Calendar, Phone, Mail, User, Building, Trophy, Clock, MapPin } from 'lucide-react';
 import { Language, DemoFormData } from '../types';
 import { submitLead } from '../lib/leads';
+import { CutReveal } from './effects';
 
 interface ContactSectionProps {
   language: Language;
@@ -88,7 +89,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ language }) => {
                 {language === 'en' ? 'START WITH ECOACE' : 'BẮT ĐẦU CÙNG ECOACE'}
               </span>
 
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight mb-5 leading-tight">
+              <h2 className="text-[30px] leading-[1.15] sm:text-4xl lg:text-[44px] font-black tracking-tight text-balance text-white mb-5"><CutReveal>
                 {language === 'en' ? (
                   <>
                     Try EcoAce{' '}
@@ -97,9 +98,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ language }) => {
                 ) : (
                   <>
                     Dùng thử EcoAce{' '}
-                    <span className="text-[#c9f45b]">cho giải của bạn.</span>
+                    <span className="block text-[#c9f45b]">cho giải của bạn.</span>
                   </>
-                )}
+                )}</CutReveal>
               </h2>
 
               <p className="text-base sm:text-lg text-[#d9eee4] leading-relaxed mb-8">
@@ -287,7 +288,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ language }) => {
                     <p className="text-center text-[11px] text-[#71877e] pt-1">
                       {language === 'en'
                         ? 'Your details are only used by EcoAce to contact you about your tournament.'
-                        : 'Thông tin chỉ dùng để EcoAce liên hệ tư vấn giải đấu của bạn.'}
+                        : 'Thông tin chỉ dùng để EcoAce liên hệ tư vấn giải đấu của bạn.'}{' '}<a href="/chinh-sach-bao-mat/" className="underline underline-offset-2 hover:text-[#087a46]">{language === 'en' ? 'Privacy policy' : 'Chính sách bảo mật'}</a>
                     </p>
 
                   </form>

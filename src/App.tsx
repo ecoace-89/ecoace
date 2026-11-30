@@ -72,7 +72,7 @@ export default function App() {
       />
 
       {/* Hero Section with Official Branding & Live Score Simulator */}
-      <main id="main-content">
+      <main id="main-content" className="relative z-10 bg-[#f7fbf8] lg:rounded-b-[2.5rem] lg:shadow-[0_30px_60px_rgba(7,63,43,0.14)]">
         <Hero language={language} onOpenContact={handleOpenContact} />
 
         <HowItWorks language={language} />

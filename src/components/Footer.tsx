@@ -36,7 +36,7 @@ export const Footer: React.FC<FooterProps> = ({ language, onOpenContact }) => {
 
   return (
     <>
-      <footer className="bg-white border-t border-[#d6e8de] pt-16 pb-12">
+      <footer className="bg-white border-t border-[#d6e8de] pt-16 pb-12 lg:sticky lg:bottom-0 lg:z-0 lg:-mt-10 lg:pt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 mb-12">
@@ -54,7 +54,7 @@ export const Footer: React.FC<FooterProps> = ({ language, onOpenContact }) => {
               </p>
 
               <div className="text-xs text-[#71877e] space-y-1.5">
-                <div>Domain: <a href="https://ecoace.io.vn/" target="_blank" rel="noreferrer" className="text-[#087a46] hover:underline font-semibold">ecoace.io.vn</a></div>
+                <div>{language === 'vi' ? 'Website' : 'Website'}: <a href="https://ecoace.io.vn/" target="_blank" rel="noreferrer" className="text-[#087a46] hover:underline font-semibold">ecoace.io.vn</a></div>
                 <div>{language === 'vi' ? 'Địa chỉ' : 'Location'}: <span className="font-semibold text-[#102d23]">Ecopark - Văn Giang - Hưng Yên</span></div>
                 <div>Hotline: <a href="tel:0983397262" className="text-[#087a46] hover:underline font-bold">0983.397.262</a></div>
                 <div>Email: <a href="mailto:support.ecoace@gmail.com" className="text-[#087a46] hover:underline font-semibold">support.ecoace@gmail.com</a></div>
@@ -64,43 +64,43 @@ export const Footer: React.FC<FooterProps> = ({ language, onOpenContact }) => {
             {/* Column 2: Solutions (3 cols) */}
             <div className="md:col-span-3">
               <h4 className="text-xs font-black uppercase tracking-wider text-[#073f2b] mb-4">
-                {language === 'en' ? 'Solutions' : 'Giải pháp'}
+                {language === 'en' ? 'Product' : 'Sản phẩm'}
               </h4>
               <ul className="space-y-2.5 text-sm text-[#4c665d]">
                 <li>
                   <a
-                    href="#formats"
-                    onClick={(e) => handleNavClick(e, '#formats')}
+                    href="#how"
+                    onClick={(e) => handleNavClick(e, '#how')}
                     className="hover:text-[#087a46] transition-colors"
                   >
-                    {language === 'en' ? '6 Tournament Formats' : 'Thể thức thi đấu'}
+                    {language === 'en' ? 'How it works' : 'Quy trình 4 bước'}
                   </a>
                 </li>
                 <li>
                   <a
-                    href="#workflow"
-                    onClick={(e) => handleNavClick(e, '#workflow')}
+                    href="#roles"
+                    onClick={(e) => handleNavClick(e, '#roles')}
                     className="hover:text-[#087a46] transition-colors"
                   >
-                    {language === 'en' ? '5-Step Operations' : 'Quy trình vận hành'}
+                    {language === 'en' ? 'Screens for every role' : 'Màn hình cho từng vai trò'}
                   </a>
                 </li>
                 <li>
                   <a
-                    href="#simulator"
-                    onClick={(e) => handleNavClick(e, '#simulator')}
+                    href="#pain"
+                    onClick={(e) => handleNavClick(e, '#pain')}
                     className="hover:text-[#087a46] transition-colors"
                   >
-                    {language === 'en' ? 'Live Tournament Simulator' : 'Mô phỏng giải đấu'}
+                    {language === 'en' ? 'Why not Excel' : 'Vì sao không dùng Excel'}
                   </a>
                 </li>
                 <li>
                   <a
-                    href="#features"
-                    onClick={(e) => handleNavClick(e, '#features')}
+                    href="#contact"
+                    onClick={(e) => handleNavClick(e, '#contact')}
                     className="hover:text-[#087a46] transition-colors"
                   >
-                    {language === 'en' ? 'Operations Suite' : 'Tính năng cốt lõi'}
+                    {language === 'en' ? 'Request a demo' : 'Đăng ký dùng thử'}
                   </a>
                 </li>
               </ul>
@@ -154,10 +154,10 @@ export const Footer: React.FC<FooterProps> = ({ language, onOpenContact }) => {
               © {new Date().getFullYear()} EcoAce. {language === 'en' ? 'Pickleball Tournament Management Software.' : 'Phần mềm tổ chức giải Pickleball.'}
             </p>
             <div className="flex items-center gap-4">
-              <span>Privacy Policy</span>
-              <span>•</span>
-              <span>Terms of Service</span>
-              <span>•</span>
+              <a href="/chinh-sach-bao-mat/" className="hover:text-[#087a46] hover:underline">
+                {language === 'en' ? 'Privacy policy' : 'Chính sách bảo mật'}
+              </a>
+              <span aria-hidden="true">•</span>
               <span className="text-[#087a46] font-semibold">ecoace.io.vn</span>
             </div>
           </div>

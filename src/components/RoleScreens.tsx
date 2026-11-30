@@ -1,6 +1,7 @@
 import React from 'react';
 import { Gavel, CalendarClock, Trophy, Radio } from 'lucide-react';
 import { Language } from '../types';
+import { CutReveal } from './effects';
 import { PhoneFrame, SCREENS } from './DeviceFrames';
 
 interface RoleScreensProps {
@@ -22,7 +23,7 @@ const ROLES = [
   },
   {
     icon: CalendarClock,
-    screen: SCREENS.publicSchedule,
+    screen: SCREENS.athlete,
     vi: { who: 'Vận động viên', text: 'Tra trận của mình theo tên, biết sân và giờ.' },
     en: { who: 'Players', text: 'Find your matches by name, with court and time.' },
   },
@@ -55,13 +56,13 @@ export const RoleScreens: React.FC<RoleScreensProps> = ({ language }) => (
   <section id="roles" className="relative overflow-hidden bg-[#073f2b] py-20 text-white lg:py-24">
     <div className="absolute bottom-0 left-0 h-[480px] w-[480px] rounded-full bg-[#c9f45b]/10 blur-[120px] pointer-events-none" />
     <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-2xl text-center">
-        <h2 className="text-3xl font-black tracking-tight sm:text-4xl">
+      <div className="mx-auto max-w-3xl text-center">
+        <h2 className="text-[30px] leading-[1.15] sm:text-4xl lg:text-[44px] font-black tracking-tight text-balance"><CutReveal>
           {language === 'vi' ? (
-            <>Mỗi người một màn hình, <span className="text-[#c9f45b]">ngay trên điện thoại</span></>
+            <>Mỗi người một màn hình,{' '}<span className="block text-[#c9f45b]">ngay trên điện thoại</span></>
           ) : (
             <>Everyone gets their own screen, <span className="text-[#c9f45b]">right on their phone</span></>
-          )}
+          )}</CutReveal>
         </h2>
         <p className="mt-3 text-base text-[#bed7cc] sm:text-lg">
           {language === 'vi' ? 'Mở link là dùng, không cần cài app.' : 'Open the link and go, nothing to install.'}
@@ -81,11 +82,11 @@ export const RoleScreens: React.FC<RoleScreensProps> = ({ language }) => (
               >
                 <PhoneFrame {...role.screen} alt={`EcoAce · ${copy.who}`} />
               </div>
-              <h3 className="mt-5 inline-flex items-center gap-2 text-base font-black sm:text-lg">
+              <h3 className="mt-5 inline-flex items-center gap-2 text-lg font-black sm:text-xl">
                 <Icon className="h-5 w-5 text-[#c9f45b]" />
                 {copy.who}
               </h3>
-              <p className="mx-auto mt-1 max-w-[15rem] text-xs text-[#d9eee4] sm:text-sm">{copy.text}</p>
+              <p className="mx-auto mt-1.5 max-w-[16rem] text-sm leading-relaxed text-[#d9eee4] sm:text-base">{copy.text}</p>
             </div>
           );
         })}
