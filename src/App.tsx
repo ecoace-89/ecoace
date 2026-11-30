@@ -14,6 +14,7 @@ import { WorkflowSection } from './components/WorkflowSection';
 import { FeatureGrid } from './components/FeatureGrid';
 import { ComparisonSection } from './components/ComparisonSection';
 import { AudienceSection } from './components/AudienceSection';
+import { ScrollProgress } from './components/ScrollProgress';
 // TestimonialsSection is hidden until real, consented customer quotes exist.
 import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
@@ -64,6 +65,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#f7fbf8] text-[#102d23] selection:bg-[#c9f45b] selection:text-[#073f2b]">
+      <ScrollProgress />
+
       {/* Top anchor */}
       <span id="top" className="block -mt-20 h-20 pointer-events-none" />
 

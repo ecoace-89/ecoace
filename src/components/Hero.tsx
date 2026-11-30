@@ -2,6 +2,12 @@ import React, { useState } from 'react';
 import { Trophy, ArrowRight, Play, CheckCircle2, Sparkles, RefreshCw, Zap, Shield, Users } from 'lucide-react';
 import { Language } from '../types';
 import { EcoAceLogo } from './EcoAceLogo';
+import { Typewriter } from './Typewriter';
+
+const TYPED_FORMATS = {
+  vi: ['Ghép cặp theo trình độ', 'Cá nhân xoay cặp', 'Chia bảng → Loại trực tiếp', 'Ghép Nam / Nữ', 'Tỷ số trực tiếp trên điện thoại'],
+  en: ['Skill-balanced pairing', 'Rotating partners', 'Groups → Knockout', 'Mixed doubles pairing', 'Live scores on any phone'],
+};
 
 interface HeroProps {
   language: Language;
@@ -79,6 +85,12 @@ export const Hero: React.FC<HeroProps> = ({ language, onOpenContact }) => {
                 </>
               )}
             </h1>
+
+            {/* Typed list of what EcoAce handles (headline stays static for SEO) */}
+            <p className="mb-5 flex min-h-[1.75rem] flex-wrap items-baseline gap-x-2 text-base sm:text-lg font-bold text-[#073f2b]">
+              <span className="text-[#4c665d] font-semibold">{language === 'en' ? 'Built-in:' : 'Có sẵn:'}</span>
+              <Typewriter key={language} phrases={TYPED_FORMATS[language]} className="text-[#087a46]" />
+            </p>
 
             {/* Sub-headline / Copy */}
             <p className="text-lg sm:text-xl text-[#4c665d] leading-relaxed max-w-2xl mb-8 font-normal">

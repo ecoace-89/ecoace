@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { WORKFLOW_STEPS } from '../data/content';
 import { Sliders, UserPlus, Calendar, Activity, Trophy, Check } from 'lucide-react';
 import { Language } from '../types';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
 
 interface WorkflowSectionProps {
   language: Language;
@@ -18,6 +18,10 @@ const stepIcons: Record<string, React.FC<{ className?: string }>> = {
 
 export const WorkflowSection: React.FC<WorkflowSectionProps> = ({ language }) => {
   const reduceMotion = useReducedMotion();
+  const timelineRef = useRef<HTMLDivElement>(null);
+  // The connector between steps draws itself as the timeline scrolls through the viewport.
+  const { scrollYProgress } = useScroll({ target: timelineRef, offset: ['start 85%', 'end 55%'] });
+  const lineProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
   return (
     <section id="workflow" className="py-24 bg-white relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -48,10 +52,15 @@ export const WorkflowSection: React.FC<WorkflowSectionProps> = ({ language }) =>
         </div>
 
         {/* 5-Step Desktop Timeline / Mobile Stack */}
-        <div className="relative">
-          
-          {/* Connecting gradient line behind step nodes (desktop) */}
-          <div className="hidden lg:block absolute top-7 left-[8%] right-[8%] h-[3px] bg-gradient-to-r from-[#087a46] via-[#00a85d] to-[#c9f45b] z-0" />
+        <div ref={timelineRef} className="relative">
+
+          {/* Connecting line behind step nodes (desktop): faint track + line drawn on scroll */}
+          <div className="hidden lg:block absolute top-7 left-[8%] right-[8%] h-[3px] rounded-full bg-[#d6e8de] z-0" />
+          <motion.div
+            aria-hidden="true"
+            className="hidden lg:block absolute top-7 left-[8%] right-[8%] h-[3px] rounded-full origin-left bg-gradient-to-r from-[#087a46] via-[#00a85d] to-[#c9f45b] z-0"
+            style={{ scaleX: reduceMotion ? 1 : lineProgress }}
+          />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 relative z-10">
             {WORKFLOW_STEPS.map((stepItem, idx) => {

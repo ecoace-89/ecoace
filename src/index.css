@@ -365,3 +365,52 @@ textarea {
   .marquee-item[aria-hidden='true'] { display: none; }
 }
 
+
+/* Typewriter caret */
+.typewriter-caret { animation: caret-blink 1s steps(1) infinite; }
+@keyframes caret-blink { 50% { opacity: 0; } }
+
+/* 3D tilt cards (FormatExplorer): pointer-driven via CSS variables */
+.tilt-card {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --glare-x: 50%;
+  --glare-y: 50%;
+  transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out, background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+  will-change: transform;
+}
+.tilt-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--glare-x) var(--glare-y), rgba(201, 244, 91, 0.16), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+}
+.tilt-card:hover::after { opacity: 1; }
+
+/* Flip cards (PainPoints) */
+.flip-card { perspective: 1200px; }
+.flip-card-inner {
+  position: relative;
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.flip-card-inner > .flip-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-card-inner > .flip-back { transform: rotateY(180deg); }
+.flip-card[data-flipped='true'] .flip-card-inner { transform: rotateY(180deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .typewriter-caret { animation: none; }
+  .tilt-card { transform: none !important; transition: none; }
+  .flip-card-inner { transition: none; }
+}

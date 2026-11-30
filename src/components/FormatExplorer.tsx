@@ -8,6 +8,25 @@ interface FormatExplorerProps {
   onOpenContact: (source?: string) => void;
 }
 
+// Mouse-only 3D tilt: writes CSS variables read by .tilt-card (disabled for reduced motion in CSS).
+const handleTilt = (event: React.PointerEvent<HTMLDivElement>) => {
+  if (event.pointerType !== 'mouse') return;
+  const card = event.currentTarget;
+  const rect = card.getBoundingClientRect();
+  const x = (event.clientX - rect.left) / rect.width;
+  const y = (event.clientY - rect.top) / rect.height;
+  card.style.setProperty('--tilt-x', `${((0.5 - y) * 8).toFixed(2)}deg`);
+  card.style.setProperty('--tilt-y', `${((x - 0.5) * 10).toFixed(2)}deg`);
+  card.style.setProperty('--glare-x', `${(x * 100).toFixed(1)}%`);
+  card.style.setProperty('--glare-y', `${(y * 100).toFixed(1)}%`);
+};
+
+const resetTilt = (event: React.PointerEvent<HTMLDivElement>) => {
+  const card = event.currentTarget;
+  card.style.setProperty('--tilt-x', '0deg');
+  card.style.setProperty('--tilt-y', '0deg');
+};
+
 const formatIcons: Record<string, React.FC<{ className?: string }>> = {
   Users,
   Shuffle,
@@ -64,7 +83,9 @@ export const FormatExplorer: React.FC<FormatExplorerProps> = ({ language, onOpen
               <div
                 key={format.id}
                 onClick={() => setSelectedFormatId(format.id)}
-                className={`group cursor-pointer p-7 rounded-3xl border transition-all duration-300 relative flex flex-col justify-between ${
+                onPointerMove={handleTilt}
+                onPointerLeave={resetTilt}
+                className={`tilt-card group cursor-pointer p-7 rounded-3xl border relative flex flex-col justify-between ${
                   isSelected
                     ? 'bg-white/15 border-[#c9f45b] shadow-[0_12px_40px_rgba(201,244,91,0.15)] ring-1 ring-[#c9f45b]'
                     : 'bg-white/[0.06] border-white/15 hover:bg-white/[0.1] hover:border-white/30'
