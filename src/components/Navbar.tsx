@@ -30,7 +30,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     { href: '#workflow', label: language === 'vi' ? 'Quy trình' : 'Workflow' },
     { href: '#simulator', label: language === 'vi' ? 'Mô phỏng giải' : 'Live Simulator' },
     { href: '#features', label: language === 'vi' ? 'Tính năng' : 'Features' },
-    { href: '#testimonials', label: language === 'vi' ? 'Đánh giá' : 'Testimonials' },
     { href: '#faq', label: language === 'vi' ? 'Hỏi đáp' : 'FAQ' },
   ];
 

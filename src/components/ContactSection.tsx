@@ -41,17 +41,28 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ language }) => {
         source: 'ecoace.io.vn',
         status: 'Mới',
       });
-      await fetch(formEndpoint, {
+      // Apps Script answers with CORS-readable JSON ({ ok, message }); only
+      // confirm to the visitor once the sheet actually recorded the lead.
+      const response = await fetch(formEndpoint, {
         method: 'POST',
-        mode: 'no-cors',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
         body: payload.toString(),
       });
+      let result: { ok?: boolean; message?: string } = {};
+      try {
+        result = await response.json();
+      } catch {
+        result = {};
+      }
+      if (!response.ok || result.ok !== true) {
+        throw new Error(result.message || `HTTP ${response.status}`);
+      }
       setIsSubmitted(true);
     } catch {
+      // Keep what the visitor typed so nothing is lost; offer direct contact.
       setSubmitError(language === 'vi'
-        ? 'Chưa thể gửi thông tin. Vui lòng gọi 0983.397.262 hoặc thử lại sau.'
-        : 'Unable to submit. Please call 0983.397.262 or try again.');
+        ? 'Chưa gửi được thông tin. Thông tin bạn nhập vẫn được giữ nguyên, vui lòng thử lại, hoặc gọi/Zalo 0983.397.262, hoặc email support.ecoace@gmail.com.'
+        : 'We could not send your details. What you typed is kept. Please try again, or call/Zalo 0983.397.262, or email support.ecoace@gmail.com.');
     } finally {
       setIsSubmitting(false);
     }
@@ -184,11 +195,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ language }) => {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {/* Name */}
                       <div>
-                        <label className="block text-xs font-black uppercase text-[#073f2b] mb-1.5">
+                        <label htmlFor="contact-fullName" className="block text-xs font-black uppercase text-[#073f2b] mb-1.5">
                           {language === 'en' ? 'Full Name' : 'Họ và tên'} <span className="text-red-500">*</span>
                         </label>
                         <div className="relative">
                           <input
+                            id="contact-fullName"
+                            name="fullName"
+                            autoComplete="name"
                             type="text"
                             required
                             placeholder={language === 'en' ? 'e.g. David Nguyen' : 'Nhập họ và tên của bạn'}
@@ -201,10 +215,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ language }) => {
 
                       {/* Phone */}
                       <div>
-                        <label className="block text-xs font-black uppercase text-[#073f2b] mb-1.5">
+                        <label htmlFor="contact-phone" className="block text-xs font-black uppercase text-[#073f2b] mb-1.5">
                           {language === 'en' ? 'Phone Number' : 'Số điện thoại'} <span className="text-red-500">*</span>
                         </label>
                         <input
+                          id="contact-phone"
+                          name="phone"
+                          autoComplete="tel"
                           type="tel"
                           required
                           placeholder={language === 'en' ? '0901 234 567' : 'Nhập số điện thoại'}
@@ -218,10 +235,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ language }) => {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {/* Email */}
                       <div>
-                        <label className="block text-xs font-black uppercase text-[#073f2b] mb-1.5">
+                        <label htmlFor="contact-email" className="block text-xs font-black uppercase text-[#073f2b] mb-1.5">
                           {language === 'en' ? 'Email Address' : 'Địa chỉ Email'}
                         </label>
                         <input
+                          id="contact-email"
+                          name="email"
+                          autoComplete="email"
                           type="email"
                           placeholder={language === 'en' ? 'director@pickleball.com' : 'email@domain.com'}
                           value={formData.email}
@@ -232,10 +252,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ language }) => {
 
                       {/* Organization / Club */}
                       <div>
-                        <label className="block text-xs font-black uppercase text-[#073f2b] mb-1.5">
+                        <label htmlFor="contact-organization" className="block text-xs font-black uppercase text-[#073f2b] mb-1.5">
                           {language === 'en' ? 'Club / Company' : 'Câu lạc bộ / Doanh nghiệp'}
                         </label>
                         <input
+                          id="contact-organization"
+                          name="organization"
+                          autoComplete="organization"
                           type="text"
                           placeholder={language === 'en' ? 'e.g. Apex Pickleball Club' : 'Tên đơn vị tổ chức'}
                           value={formData.organization}
@@ -247,10 +270,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ language }) => {
 
                     {/* Tournament Need Type */}
                     <div>
-                      <label className="block text-xs font-black uppercase text-[#073f2b] mb-1.5">
+                      <label htmlFor="contact-tournamentType" className="block text-xs font-black uppercase text-[#073f2b] mb-1.5">
                         {language === 'en' ? 'Tournament Scope & Type' : 'Nhu cầu tổ chức giải'}
                       </label>
                       <select
+                        id="contact-tournamentType"
+                        name="tournamentType"
                         value={formData.tournamentType}
                         onChange={(e) => setFormData({ ...formData, tournamentType: e.target.value })}
                         className="w-full px-3.5 py-2.5 rounded-xl border border-[#d6e8de] bg-[#fbfdfc] text-sm text-[#102d23] focus:outline-none focus:border-[#087a46] focus:ring-2 focus:ring-[#087a46]/20 transition-all"
@@ -273,10 +298,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ language }) => {
                     {/* Scale & Date */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-black uppercase text-[#073f2b] mb-1.5">
+                        <label htmlFor="contact-estimatedPlayers" className="block text-xs font-black uppercase text-[#073f2b] mb-1.5">
                           {language === 'en' ? 'Estimated Players' : 'Quy mô VĐV dự kiến'}
                         </label>
                         <select
+                          id="contact-estimatedPlayers"
+                          name="estimatedPlayers"
                           value={formData.estimatedPlayers}
                           onChange={(e) => setFormData({ ...formData, estimatedPlayers: e.target.value })}
                           className="w-full px-3.5 py-2.5 rounded-xl border border-[#d6e8de] bg-[#fbfdfc] text-sm text-[#102d23] focus:outline-none focus:border-[#087a46] focus:ring-2 focus:ring-[#087a46]/20 transition-all"
@@ -289,10 +316,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ language }) => {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-black uppercase text-[#073f2b] mb-1.5">
+                        <label htmlFor="contact-tournamentDate" className="block text-xs font-black uppercase text-[#073f2b] mb-1.5">
                           {language === 'en' ? 'Estimated Date' : 'Ngày dự kiến tổ chức'}
                         </label>
                         <input
+                          id="contact-tournamentDate"
+                          name="tournamentDate"
                           type="date"
                           value={formData.tournamentDate}
                           onChange={(e) => setFormData({ ...formData, tournamentDate: e.target.value })}
@@ -327,8 +356,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ language }) => {
 
                     <p className="text-center text-[11px] text-[#71877e] pt-1">
                       {language === 'en'
-                        ? '🔒 We respect your privacy. No spam. Instant tournament consultation.'
-                        : '🔒 Thông tin được bảo mật 100%. Tư vấn cấu hình chuyên nghiệp từ EcoAce.'}
+                        ? 'Your details are only used by EcoAce to contact you about your tournament.'
+                        : 'Thông tin chỉ dùng để EcoAce liên hệ tư vấn giải đấu của bạn.'}
                     </p>
 
                   </form>

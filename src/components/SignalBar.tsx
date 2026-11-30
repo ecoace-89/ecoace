@@ -1,5 +1,5 @@
 import React from 'react';
-import { Layers, Shuffle, Smartphone, Clock } from 'lucide-react';
+import { Layers, Shuffle, Smartphone, UserCog } from 'lucide-react';
 import { Language } from '../types';
 import { AnimatedNumber } from './AnimatedNumber';
 
@@ -28,10 +28,10 @@ export const SignalBar: React.FC<SignalBarProps> = ({ language }) => {
       icon: Smartphone,
     },
     {
-      metric: '99.8%',
-      title: language === 'en' ? 'On-Time Turnover' : 'Đúng giờ sân đấu',
-      subtitle: language === 'en' ? 'Automated court call & zero player overlap' : 'Chủ động điều phối sân & không lo trùng giờ',
-      icon: Clock,
+      metric: '05',
+      title: language === 'en' ? 'Staff Roles' : 'Vai trò phân quyền',
+      subtitle: language === 'en' ? 'Admin, coordinator, referee, check-in, reports' : 'Quản trị, điều phối, trọng tài, check-in, báo cáo',
+      icon: UserCog,
     },
   ];
 

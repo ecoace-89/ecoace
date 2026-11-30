@@ -248,7 +248,7 @@ export const Hero: React.FC<HeroProps> = ({ language, onOpenContact }) => {
                     {language === 'en' ? 'Scoring Sync' : 'Đồng bộ kết quả'}
                   </small>
                   <strong className="text-xs font-black text-[#087a46]">
-                    {language === 'en' ? 'Instant Real-time' : 'Trực tiếp 100%'}
+                    {language === 'en' ? 'Live updates' : 'Cập nhật trực tiếp'}
                   </strong>
                 </div>
               </div>

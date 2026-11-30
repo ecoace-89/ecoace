@@ -14,7 +14,7 @@ import { WorkflowSection } from './components/WorkflowSection';
 import { FeatureGrid } from './components/FeatureGrid';
 import { ComparisonSection } from './components/ComparisonSection';
 import { AudienceSection } from './components/AudienceSection';
-import { TestimonialsSection } from './components/TestimonialsSection';
+// TestimonialsSection is hidden until real, consented customer quotes exist.
 import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
@@ -103,9 +103,6 @@ export default function App() {
 
         {/* Audience Solutions (Enterprises, Clubs, Event Organizers) */}
         <AudienceSection language={language} onOpenContact={handleOpenContact} />
-
-        {/* Customer Reviews & Social Proof */}
-        <TestimonialsSection language={language} />
 
         {/* Frequently Asked Questions */}
         <FaqSection language={language} />
