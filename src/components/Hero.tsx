@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowRight, CheckCircle2, PlayCircle } from 'lucide-react';
 import { Language } from '../types';
 import { Typewriter } from './Typewriter';
-import { BrowserFrame, PhoneFrame, SCREENS } from './DeviceFrames';
+import { PhoneFrame, SCREENS } from './DeviceFrames';
 
 interface HeroProps {
   language: Language;
@@ -79,18 +79,18 @@ export const Hero: React.FC<HeroProps> = ({ language, onOpenContact }) => {
         </div>
 
         {/* Real app screens */}
-        <div className="relative pb-10 sm:pb-14 lg:pb-0">
-          <BrowserFrame
-            {...SCREENS.schedule}
+        <div className="relative mx-auto flex w-full max-w-[520px] items-end justify-center gap-4 sm:gap-6">
+          <PhoneFrame
+            {...SCREENS.publicResults}
             eager
-            alt={vi ? 'Màn hình lịch thi đấu theo sân trong EcoAce' : 'EcoAce court schedule screen'}
-            className="lg:mr-16"
+            alt={vi ? 'Trang khán giả xem tỷ số trực tiếp' : 'Spectator live score page'}
+            className="w-[44%] max-w-[230px] -rotate-3 translate-y-6"
           />
           <PhoneFrame
             {...SCREENS.referee}
             eager
             alt={vi ? 'Màn hình chấm điểm của trọng tài trên điện thoại' : 'Referee scoring screen on a phone'}
-            className="absolute -bottom-2 right-2 w-[34%] max-w-[210px] sm:right-6 lg:-bottom-10 lg:right-0"
+            className="w-[48%] max-w-[250px] rotate-2"
           />
         </div>
       </div>

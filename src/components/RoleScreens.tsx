@@ -1,5 +1,5 @@
 import React from 'react';
-import { Gavel, CalendarClock, Trophy } from 'lucide-react';
+import { Gavel, CalendarClock, Trophy, Radio } from 'lucide-react';
 import { Language } from '../types';
 import { PhoneFrame, SCREENS } from './DeviceFrames';
 
@@ -8,6 +8,12 @@ interface RoleScreensProps {
 }
 
 const ROLES = [
+  {
+    icon: Radio,
+    screen: SCREENS.operations,
+    vi: { who: 'Ban tổ chức', text: 'Điều phối sân, check-in VĐV, gọi trận theo lịch.' },
+    en: { who: 'Organisers', text: 'Run courts, check players in, call matches on time.' },
+  },
   {
     icon: Gavel,
     screen: SCREENS.referee,
@@ -62,7 +68,7 @@ export const RoleScreens: React.FC<RoleScreensProps> = ({ language }) => (
         </p>
       </div>
 
-      <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-6">
+      <div className="mx-auto mt-12 grid max-w-6xl grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-6">
         {ROLES.map((role) => {
           const Icon = role.icon;
           const copy = role[language];
@@ -71,15 +77,15 @@ export const RoleScreens: React.FC<RoleScreensProps> = ({ language }) => (
               <div
                 onPointerMove={handleTilt}
                 onPointerLeave={resetTilt}
-                className="tilt-card relative mx-auto w-[72%] max-w-[260px] rounded-[2rem] sm:w-full"
+                className="tilt-card relative mx-auto w-full max-w-[250px] rounded-[2rem]"
               >
                 <PhoneFrame {...role.screen} alt={`EcoAce · ${copy.who}`} />
               </div>
-              <h3 className="mt-6 inline-flex items-center gap-2 text-lg font-black">
+              <h3 className="mt-5 inline-flex items-center gap-2 text-base font-black sm:text-lg">
                 <Icon className="h-5 w-5 text-[#c9f45b]" />
                 {copy.who}
               </h3>
-              <p className="mx-auto mt-1 max-w-[16rem] text-sm text-[#d9eee4]">{copy.text}</p>
+              <p className="mx-auto mt-1 max-w-[15rem] text-xs text-[#d9eee4] sm:text-sm">{copy.text}</p>
             </div>
           );
         })}

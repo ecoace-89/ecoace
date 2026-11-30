@@ -54,14 +54,15 @@ export const PhoneFrame: React.FC<ShotProps> = ({ src, alt, width, height, eager
   </figure>
 );
 
-/** Real screenshot sizes (captured at 2x). */
+/** Real phone screenshots of the EcoAce app (390×844 captured at 2x). */
+const phone = (name: string) => ({ src: `/screens/${name}.webp`, width: 780, height: 1688 });
 export const SCREENS = {
-  overview: { src: '/screens/admin-overview.webp', width: 2360, height: 1520 },
-  grouping: { src: '/screens/admin-grouping.webp', width: 2360, height: 1520 },
-  schedule: { src: '/screens/admin-schedule.webp', width: 2360, height: 1520 },
-  results: { src: '/screens/admin-results.webp', width: 2360, height: 1520 },
-  operations: { src: '/screens/admin-operations.webp', width: 2360, height: 1520 },
-  referee: { src: '/screens/referee-mobile.webp', width: 780, height: 1688 },
-  publicSchedule: { src: '/screens/public-schedule-mobile.webp', width: 780, height: 1688 },
-  publicResults: { src: '/screens/public-results-mobile.webp', width: 780, height: 1688 },
+  overview: phone('m-overview'),
+  grouping: phone('m-grouping'),
+  schedule: phone('m-schedule'),
+  results: phone('m-results'),
+  operations: phone('m-operations'),
+  referee: phone('m-referee'),
+  publicSchedule: phone('m-public-schedule'),
+  publicResults: phone('m-public-results'),
 } as const;
