@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { Send, CheckCircle2, Sparkles, Calendar, Phone, Mail, User, Building, Trophy, Clock, MapPin } from 'lucide-react';
 import { Language, DemoFormData } from '../types';
+import { submitLead } from '../lib/leads';
 
 interface ContactSectionProps {
   language: Language;
 }
 
 export const ContactSection: React.FC<ContactSectionProps> = ({ language }) => {
-  const formEndpoint = 'https://script.google.com/macros/s/AKfycbyJ3N9Pg-dwjH6OeIq9kmyI006WYPoZirNXQYpO02KndCTkjhc7eFN7_B1_t4-aq6YQ/exec';
   const [formData, setFormData] = useState<DemoFormData>({
     fullName: '',
     phone: '',
@@ -28,41 +28,28 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ language }) => {
     setIsSubmitting(true);
     setSubmitError('');
 
+    const contactFallback = language === 'vi'
+      ? 'Thông tin bạn nhập vẫn được giữ nguyên. Vui lòng thử lại, hoặc gọi/Zalo 0983.397.262, hoặc email support.ecoace@gmail.com.'
+      : 'What you typed is kept. Please try again, or call/Zalo 0983.397.262, or email support.ecoace@gmail.com.';
+    const englishByCode: Record<string, string> = {
+      INVALID_NAME: 'Please enter your full name (2–120 characters).',
+      INVALID_PHONE: 'Please check the phone number format.',
+      INVALID_EMAIL: 'Please check the email format.',
+      RATE_LIMITED: 'You have sent this several times. EcoAce will contact you shortly.',
+    };
     try {
-      const payload = new URLSearchParams({
-        fullName: formData.fullName,
-        phone: formData.phone,
-        email: formData.email,
-        organization: formData.organization,
-        tournamentType: formData.tournamentType,
-        estimatedPlayers: formData.estimatedPlayers,
-        tournamentDate: formData.tournamentDate,
-        notes: formData.notes,
-        source: 'ecoace.io.vn',
-        status: 'Mới',
-      });
-      // Apps Script answers with CORS-readable JSON ({ ok, message }); only
-      // confirm to the visitor once the sheet actually recorded the lead.
-      const response = await fetch(formEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-        body: payload.toString(),
-      });
-      let result: { ok?: boolean; message?: string } = {};
-      try {
-        result = await response.json();
-      } catch {
-        result = {};
+      // Only confirm once Supabase has actually stored the lead.
+      const result = await submitLead(formData, language);
+      if (result.ok) {
+        setIsSubmitted(true);
+      } else if (result.code && result.code in englishByCode) {
+        // Validation or rate-limit message the visitor can act on.
+        setSubmitError(language === 'vi' ? result.message || contactFallback : englishByCode[result.code]);
+      } else {
+        setSubmitError(`${language === 'vi' ? 'Chưa gửi được thông tin.' : 'We could not send your details.'} ${contactFallback}`);
       }
-      if (!response.ok || result.ok !== true) {
-        throw new Error(result.message || `HTTP ${response.status}`);
-      }
-      setIsSubmitted(true);
     } catch {
-      // Keep what the visitor typed so nothing is lost; offer direct contact.
-      setSubmitError(language === 'vi'
-        ? 'Chưa gửi được thông tin. Thông tin bạn nhập vẫn được giữ nguyên, vui lòng thử lại, hoặc gọi/Zalo 0983.397.262, hoặc email support.ecoace@gmail.com.'
-        : 'We could not send your details. What you typed is kept. Please try again, or call/Zalo 0983.397.262, or email support.ecoace@gmail.com.');
+      setSubmitError(`${language === 'vi' ? 'Chưa gửi được thông tin.' : 'We could not send your details.'} ${contactFallback}`);
     } finally {
       setIsSubmitting(false);
     }
