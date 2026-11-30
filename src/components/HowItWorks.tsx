@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
 import { Language } from '../types';
+import { CutReveal } from './effects';
 import { PhoneFrame, SCREENS } from './DeviceFrames';
 
 interface HowItWorksProps {
@@ -58,8 +59,8 @@ export const HowItWorks: React.FC<HowItWorksProps> = ({ language }) => {
     <section id="how" className="bg-white py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-black tracking-tight text-[#073f2b] sm:text-4xl">
-            {language === 'vi' ? 'Cả giải đấu trong 4 bước' : 'A whole tournament in 4 steps'}
+          <h2 className="text-[30px] leading-[1.15] sm:text-4xl lg:text-[44px] font-black tracking-tight text-balance text-[#073f2b]"><CutReveal>
+            {language === 'vi' ? 'Cả giải đấu trong 4 bước' : 'A whole tournament in 4 steps'}</CutReveal>
           </h2>
           <p className="mt-3 text-base text-[#4c665d] sm:text-lg">
             {language === 'vi' ? 'Ảnh chụp từ app thật trên điện thoại.' : 'Real screenshots of the app on a phone.'}
@@ -94,7 +95,7 @@ export const HowItWorks: React.FC<HowItWorksProps> = ({ language }) => {
                     </span>
                     <span className="min-w-0">
                       <span className={`block text-base font-black ${selected ? 'text-[#073f2b]' : 'text-[#4c665d]'}`}>{copy.title}</span>
-                      <span className="mt-1 hidden text-sm leading-snug text-[#4c665d] lg:block">{copy.text}</span>
+                      <span className="mt-1 hidden text-base leading-snug text-[#4c665d] lg:block">{copy.text}</span>
                     </span>
                   </button>
                 );

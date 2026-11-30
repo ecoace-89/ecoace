@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { FAQS } from '../data/content';
 import { Plus, Minus, HelpCircle } from 'lucide-react';
 import { Language } from '../types';
+import { CutReveal } from './effects';
 
 interface FaqSectionProps {
   language: Language;
@@ -23,10 +24,10 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ language }) => {
           <span className="text-xs font-black uppercase tracking-widest text-[#087a46] bg-[#eff8f3] px-3.5 py-1.5 rounded-full border border-[#d6e8de]">
             {language === 'en' ? 'FREQUENTLY ASKED QUESTIONS' : 'CÂU HỎI THƯỜNG GẶP'}
           </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-[#073f2b] tracking-tight mt-4 mb-4">
+          <h2 className="text-[30px] leading-[1.15] sm:text-4xl lg:text-[44px] font-black tracking-tight text-balance text-[#073f2b] mt-4 mb-4"><CutReveal>
             {language === 'en'
               ? 'Frequently asked questions'
-              : 'Câu hỏi thường gặp'}
+              : 'Câu hỏi thường gặp'}</CutReveal>
           </h2>
         </div>
 
@@ -59,7 +60,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ language }) => {
                 </button>
 
                 {isOpen && (
-                  <div className="px-6 pb-6 pt-1 text-sm text-[#4c665d] leading-relaxed border-t border-[#d6e8de]/40">
+                  <div className="px-6 pb-6 pt-1 text-base text-[#4c665d] leading-relaxed border-t border-[#d6e8de]/40">
                     <p>{faq.answer[language]}</p>
                   </div>
                 )}

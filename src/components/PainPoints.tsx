@@ -1,15 +1,13 @@
-import React, { useState } from 'react';
-import { CalendarX, SlidersHorizontal, MessageSquareWarning, ArrowRight, RotateCcw, CheckCircle2 } from 'lucide-react';
+import React from 'react';
+import { CalendarX, SlidersHorizontal, MessageSquareWarning, CheckCircle2 } from 'lucide-react';
 import { Language } from '../types';
+import { CutReveal, Highlight } from './effects';
 
 interface PainPointsProps {
   language: Language;
 }
 
 export const PainPoints: React.FC<PainPointsProps> = ({ language }) => {
-  // Cards flip only on an explicit button press, so the state is predictable for mouse, touch and keyboard.
-  const [flipped, setFlipped] = useState<Record<number, boolean>>({});
-  const toggle = (idx: number) => setFlipped((current) => ({ ...current, [idx]: !current[idx] }));
   const painCards = [
     {
       icon: CalendarX,
@@ -53,7 +51,7 @@ export const PainPoints: React.FC<PainPointsProps> = ({ language }) => {
   ];
 
   return (
-    <section className="py-20 bg-white">
+    <section id="pain" className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
@@ -61,7 +59,7 @@ export const PainPoints: React.FC<PainPointsProps> = ({ language }) => {
           <span className="text-xs font-black uppercase tracking-widest text-[#087a46] bg-[#eff8f3] px-3.5 py-1.5 rounded-full border border-[#d6e8de]">
             {language === 'en' ? 'THE ORGANIZER BOTTLENECK' : 'ĐIỂM NGHẼN CỦA BAN TỔ CHỨC'}
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#073f2b] tracking-tight mt-4 mb-5 leading-tight">
+          <h2 className="text-[30px] leading-[1.15] sm:text-4xl lg:text-[44px] font-black tracking-tight text-balance text-[#073f2b] mt-4 mb-5"><CutReveal>
             {language === 'en' ? (
               <>
                 The more flexible your tournament,{' '}
@@ -70,75 +68,42 @@ export const PainPoints: React.FC<PainPointsProps> = ({ language }) => {
             ) : (
               <>
                 Giải đấu càng linh hoạt,{' '}
-                <span className="text-[#087a46]">Excel càng khó theo kịp.</span>
+                <span className="block text-[#087a46]"><Highlight tone="soft">Excel càng khó theo kịp.</Highlight></span>
               </>
-            )}
+            )}</CutReveal>
           </h2>
         </div>
 
-        {/* 3 Pain Grid Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {/* Stacking cards: each problem sticks, the next one slides over it while scrolling. */}
+        <div className="mx-auto max-w-5xl space-y-6 md:space-y-10">
           {painCards.map((card, idx) => {
             const Icon = card.icon;
             return (
-              <div key={idx} className="flip-card" data-flipped={flipped[idx] ? 'true' : 'false'}>
-                <div className="flip-card-inner h-full">
-                  {/* Front: the problem */}
-                  <div
-                    className="flip-face group relative p-8 rounded-3xl bg-[#f7fbf8] border border-[#d6e8de] flex flex-col justify-between"
-                    aria-hidden={flipped[idx] ? 'true' : undefined}
-                  >
-                    <div>
-                      <div className="w-12 h-12 rounded-2xl bg-[#eff8f3] border border-[#d6e8de] flex items-center justify-center text-[#087a46] mb-6 shadow-sm">
-                        <Icon className="w-6 h-6" />
-                      </div>
-                      <span className="inline-block text-[11px] font-black uppercase tracking-wider text-[#075c39] bg-[#e5f8ed] px-2.5 py-0.5 rounded mb-3">
-                        {card.tag}
-                      </span>
-                      <h3 className="text-xl font-bold text-[#073f2b] mb-3 tracking-tight">
-                        {card.title}
-                      </h3>
-                      <p className="text-sm text-[#4c665d] leading-relaxed">
-                        {card.description}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => toggle(idx)}
-                      tabIndex={flipped[idx] ? -1 : 0}
-                      aria-expanded={!!flipped[idx]}
-                      className="mt-6 inline-flex min-h-11 items-center gap-2 self-start rounded-xl bg-white border border-[#d6e8de] px-4 text-sm font-bold text-[#087a46] hover:border-[#087a46]"
-                    >
-                      {language === 'en' ? 'See how EcoAce solves it' : 'Xem EcoAce giải quyết'}
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
+              <article
+                key={idx}
+                className="sticky grid overflow-hidden rounded-3xl border border-[#d6e8de] bg-white shadow-[0_18px_50px_rgba(7,63,43,0.12)] md:grid-cols-2"
+                style={{ top: `${88 + idx * 20}px` }}
+              >
+                <div className="flex flex-col p-6 sm:p-8">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#d6e8de] bg-[#eff8f3] text-[#087a46]">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="text-xs font-black uppercase tracking-wider text-[#075c39]">
+                      {String(idx + 1).padStart(2, '0')} · {card.tag}
+                    </span>
                   </div>
-
-                  {/* Back: how EcoAce solves it */}
-                  <div
-                    className="flip-face flip-back relative p-8 rounded-3xl bg-gradient-to-br from-[#073f2b] to-[#075c39] text-white border border-[#087a46] flex flex-col justify-between"
-                    aria-hidden={flipped[idx] ? undefined : 'true'}
-                  >
-                    <div>
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#073f2b] bg-[#c9f45b] px-2.5 py-1 rounded mb-4">
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        {language === 'en' ? 'EcoAce solution' : 'EcoAce giải quyết'}
-                      </span>
-                      <h3 className="text-xl font-bold mb-3 tracking-tight">{card.title}</h3>
-                      <p className="text-sm text-[#d9eee4] leading-relaxed">{card.solution}</p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => toggle(idx)}
-                      tabIndex={flipped[idx] ? 0 : -1}
-                      className="mt-6 inline-flex min-h-11 items-center gap-2 self-start rounded-xl bg-white/10 border border-white/20 px-4 text-sm font-bold text-white hover:bg-white/15"
-                    >
-                      <RotateCcw className="w-4 h-4" />
-                      {language === 'en' ? 'Back to the problem' : 'Xem lại vấn đề'}
-                    </button>
-                  </div>
+                  <h3 className="mt-5 text-xl font-black tracking-tight text-[#073f2b] sm:text-2xl">{card.title}</h3>
+                  <p className="mt-3 text-base leading-relaxed text-[#4c665d]">{card.description}</p>
                 </div>
-              </div>
+                <div className="flex flex-col bg-gradient-to-br from-[#073f2b] to-[#075c39] p-6 text-white sm:p-8">
+                  <span className="inline-flex items-center gap-1.5 self-start rounded-md bg-[#c9f45b] px-2.5 py-1 text-xs font-black uppercase tracking-wider text-[#073f2b]">
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    {language === 'en' ? 'How EcoAce solves it' : 'EcoAce giải quyết'}
+                  </span>
+                  <p className="mt-4 text-base leading-relaxed text-[#d9eee4] sm:text-lg">{card.solution}</p>
+                </div>
+              </article>
             );
           })}
         </div>

@@ -122,7 +122,7 @@ export const EcoAceLogo: React.FC<EcoAceLogoProps> = ({
             theme === 'dark' ? 'text-[#bed7cc]' : 'text-[#4c665d]'
           }`}
         >
-          Pickleball Platform
+          Giải đấu Pickleball
         </span>
       </div>
     </div>

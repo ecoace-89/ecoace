@@ -37,22 +37,31 @@ export const BrowserFrame: React.FC<ShotProps & { url?: string; cropOnMobile?: b
   </figure>
 );
 
-/** Phone bezel around a real mobile screenshot. */
-export const PhoneFrame: React.FC<ShotProps> = ({ src, alt, width, height, eager, className = '' }) => (
-  <figure className={`rounded-[2rem] border-[6px] border-[#0f2a20] bg-[#0f2a20] shadow-[0_24px_60px_rgba(7,63,43,0.25)] ${className}`}>
-    <div className="overflow-hidden rounded-[1.55rem] bg-white">
-      <img
-        src={src}
-        alt={alt}
-        width={width}
-        height={height}
-        loading={eager ? 'eager' : 'lazy'}
-        decoding="async"
-        className="block h-auto w-full"
-      />
-    </div>
-  </figure>
-);
+/** Phone bezel around a real mobile screenshot; tinted placeholder until the image arrives. */
+export const PhoneFrame: React.FC<ShotProps> = ({ src, alt, width, height, eager, className = '' }) => {
+  const [loaded, setLoaded] = React.useState(false);
+  const ref = React.useCallback((img: HTMLImageElement | null) => {
+    if (img?.complete && img.naturalWidth > 0) setLoaded(true);
+  }, []);
+  return (
+    <figure className={`rounded-[2rem] border-[6px] border-[#0f2a20] bg-[#0f2a20] shadow-[0_24px_60px_rgba(7,63,43,0.25)] ${className}`}>
+      <div className="phone-shot overflow-hidden rounded-[1.55rem]" style={{ aspectRatio: `${width} / ${height}` }}>
+        <img
+          ref={ref}
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+          {...(eager ? { fetchPriority: 'high' as const } : {})}
+          onLoad={() => setLoaded(true)}
+          className={`block h-auto w-full ${loaded ? 'is-loaded' : ''}`}
+        />
+      </div>
+    </figure>
+  );
+};
 
 /** Real phone screenshots of the EcoAce app (390×844 captured at 2x). */
 const phone = (name: string) => ({ src: `/screens/${name}.webp`, width: 780, height: 1688 });
@@ -64,5 +73,6 @@ export const SCREENS = {
   operations: phone('m-operations'),
   referee: phone('m-referee'),
   publicSchedule: phone('m-public-schedule'),
+  athlete: phone('m-athlete'),
   publicResults: phone('m-public-results'),
 } as const;
