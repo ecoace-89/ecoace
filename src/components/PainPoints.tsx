@@ -74,11 +74,6 @@ export const PainPoints: React.FC<PainPointsProps> = ({ language }) => {
               </>
             )}
           </h2>
-          <p className="text-base sm:text-lg text-[#4c665d] leading-relaxed">
-            {language === 'en'
-              ? 'Organizing a pickleball tournament is more than recording points. The hardest challenge is converting real-world tournament rules into a smooth schedule without double-booking players or causing venue delays.'
-              : 'Vấn đề không chỉ là nhập điểm số. Khó nhất là biến luật riêng của từng giải thành lịch thi đấu rõ ràng, không trùng người, bảo đảm thời gian hồi phục thể lực và dễ dàng điều hành.'}
-          </p>
         </div>
 
         {/* 3 Pain Grid Cards */}

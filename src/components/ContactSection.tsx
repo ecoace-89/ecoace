@@ -13,7 +13,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ language }) => {
     phone: '',
     email: '',
     organization: '',
-    tournamentType: 'corporate',
+    tournamentType: '',
     estimatedPlayers: '32-64',
     tournamentDate: '',
     notes: '',
@@ -62,7 +62,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ language }) => {
       phone: '',
       email: '',
       organization: '',
-      tournamentType: 'corporate',
+      tournamentType: '',
       estimatedPlayers: '32-64',
       tournamentDate: '',
       notes: '',
@@ -91,21 +91,21 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ language }) => {
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight mb-5 leading-tight">
                 {language === 'en' ? (
                   <>
-                    Bring your tournament onto{' '}
-                    <span className="text-[#c9f45b]">one clear operational stream.</span>
+                    Try EcoAce{' '}
+                    <span className="text-[#c9f45b]">for your tournament.</span>
                   </>
                 ) : (
                   <>
-                    Đưa thể thức giải của bạn lên{' '}
-                    <span className="text-[#c9f45b]">một luồng vận hành rõ ràng.</span>
+                    Dùng thử EcoAce{' '}
+                    <span className="text-[#c9f45b]">cho giải của bạn.</span>
                   </>
                 )}
               </h2>
 
               <p className="text-base sm:text-lg text-[#d9eee4] leading-relaxed mb-8">
                 {language === 'en'
-                  ? 'Leave your basic tournament details. Our tournament operations team will consult with you on formats, pairing formulas, and the optimal court schedule before game day.'
-                  : 'Để lại thông tin cơ bản. EcoAce sẽ cùng bạn rà soát nội dung thi, cách ghép cặp, tính toán số sân và lên phương án triển khai trọn vẹn.'}
+                  ? 'Leave your name and phone. We will help you set up the first tournament.'
+                  : 'Để lại tên và số điện thoại, EcoAce sẽ giúp bạn dựng giải đầu tiên.'}
               </p>
 
               {/* Perks List */}
@@ -166,8 +166,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ language }) => {
                     </h3>
                     <p className="text-sm text-[#4c665d] max-w-sm mb-6 leading-relaxed">
                       {language === 'en'
-                        ? `Thank you ${formData.fullName || 'Organizer'}! Our tournament consultant will reach out via ${formData.phone || formData.email} within 2 hours with a tailor-made schedule plan.`
-                        : `Cảm ơn ${formData.fullName || 'bạn'}! Chuyên viên giải đấu của EcoAce sẽ liên hệ qua ${formData.phone || formData.email} trong vòng 2 giờ để đồng hành cấu hình giải.`}
+                        ? `Thank you ${formData.fullName || 'Organizer'}! EcoAce will call you at ${formData.phone} soon to set up your tournament.`
+                        : `Cảm ơn ${formData.fullName || 'bạn'}! EcoAce sẽ gọi lại cho bạn qua số ${formData.phone} sớm nhất để cùng cấu hình giải.`}
                     </p>
                     <button
                       onClick={handleReset}
@@ -219,24 +219,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ language }) => {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {/* Email */}
-                      <div>
-                        <label htmlFor="contact-email" className="block text-xs font-black uppercase text-[#073f2b] mb-1.5">
-                          {language === 'en' ? 'Email Address' : 'Địa chỉ Email'}
-                        </label>
-                        <input
-                          id="contact-email"
-                          name="email"
-                          autoComplete="email"
-                          type="email"
-                          placeholder={language === 'en' ? 'director@pickleball.com' : 'email@domain.com'}
-                          value={formData.email}
-                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-[#d6e8de] bg-[#fbfdfc] text-sm text-[#102d23] focus:outline-none focus:border-[#087a46] focus:ring-2 focus:ring-[#087a46]/20 transition-all"
-                        />
-                      </div>
-
+                    <div>
                       {/* Organization / Club */}
                       <div>
                         <label htmlFor="contact-organization" className="block text-xs font-black uppercase text-[#073f2b] mb-1.5">
@@ -255,35 +238,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ language }) => {
                       </div>
                     </div>
 
-                    {/* Tournament Need Type */}
+                    {/* Scale */}
                     <div>
-                      <label htmlFor="contact-tournamentType" className="block text-xs font-black uppercase text-[#073f2b] mb-1.5">
-                        {language === 'en' ? 'Tournament Scope & Type' : 'Nhu cầu tổ chức giải'}
-                      </label>
-                      <select
-                        id="contact-tournamentType"
-                        name="tournamentType"
-                        value={formData.tournamentType}
-                        onChange={(e) => setFormData({ ...formData, tournamentType: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-[#d6e8de] bg-[#fbfdfc] text-sm text-[#102d23] focus:outline-none focus:border-[#087a46] focus:ring-2 focus:ring-[#087a46]/20 transition-all"
-                      >
-                        <option value="corporate">
-                          {language === 'en' ? 'Internal Corporate Tournament (Giải nội bộ công ty)' : 'Tổ chức giải nội bộ công ty'}
-                        </option>
-                        <option value="club">
-                          {language === 'en' ? 'Club League or Social Mixer (Giải câu lạc bộ phong trào)' : 'Tổ chức giải câu lạc bộ phong trào'}
-                        </option>
-                        <option value="invitational">
-                          {language === 'en' ? 'Open Invitational Championship (Giải mở rộng quy mô lớn)' : 'Giải mở rộng / Đơn vị tổ chức chuyên nghiệp'}
-                        </option>
-                        <option value="partnership">
-                          {language === 'en' ? 'Software Partnership & Integration (Tìm hiểu hợp tác)' : 'Tìm hiểu hợp tác phần mềm EcoAce'}
-                        </option>
-                      </select>
-                    </div>
-
-                    {/* Scale & Date */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label htmlFor="contact-estimatedPlayers" className="block text-xs font-black uppercase text-[#073f2b] mb-1.5">
                           {language === 'en' ? 'Estimated Players' : 'Quy mô VĐV dự kiến'}
@@ -302,19 +258,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ language }) => {
                         </select>
                       </div>
 
-                      <div>
-                        <label htmlFor="contact-tournamentDate" className="block text-xs font-black uppercase text-[#073f2b] mb-1.5">
-                          {language === 'en' ? 'Estimated Date' : 'Ngày dự kiến tổ chức'}
-                        </label>
-                        <input
-                          id="contact-tournamentDate"
-                          name="tournamentDate"
-                          type="date"
-                          value={formData.tournamentDate}
-                          onChange={(e) => setFormData({ ...formData, tournamentDate: e.target.value })}
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-[#d6e8de] bg-[#fbfdfc] text-sm text-[#102d23] focus:outline-none focus:border-[#087a46] focus:ring-2 focus:ring-[#087a46]/20 transition-all"
-                        />
-                      </div>
                     </div>
 
                     {/* Submit Button */}

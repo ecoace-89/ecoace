@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Trophy, ArrowRight, Mail, Phone, Globe, Shield, Heart } from 'lucide-react';
 import { Language } from '../types';
 import { EcoAceLogo } from './EcoAceLogo';
@@ -9,6 +9,23 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ language, onOpenContact }) => {
+  // The sticky mobile CTA appears only after the hero (which has its own CTA)
+  // has scrolled away, and hides again once the contact form is on screen.
+  const [showSticky, setShowSticky] = useState(false);
+  useEffect(() => {
+    const update = () => {
+      const contact = document.getElementById('contact');
+      const contactVisible = contact ? contact.getBoundingClientRect().top < window.innerHeight : false;
+      setShowSticky(window.scrollY > window.innerHeight * 0.9 && !contactVisible);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     const target = document.querySelector(href);
@@ -149,10 +166,14 @@ export const Footer: React.FC<FooterProps> = ({ language, onOpenContact }) => {
       </footer>
 
       {/* Floating Mobile Sticky CTA Bar (Authentic to ecoace.io.vn) */}
-      <div className="sm:hidden fixed bottom-3 left-3 right-3 z-40">
+      <div
+        className={`sm:hidden fixed bottom-3 left-3 right-3 z-40 transition-all duration-300 ${showSticky ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-6 opacity-0'}`}
+        aria-hidden={showSticky ? undefined : 'true'}
+      >
         <div className="bg-white/95 backdrop-blur-md border border-[#d6e8de] rounded-2xl p-2.5 shadow-[0_12px_36px_rgba(4,89,52,0.22)]">
           <button
             onClick={() => onOpenContact('mobile-floating-bar')}
+            tabIndex={showSticky ? 0 : -1}
             className="w-full py-3.5 px-4 rounded-xl font-extrabold text-sm text-white bg-gradient-to-r from-[#087a46] to-[#075c39] shadow-md flex items-center justify-center gap-2 active:scale-98"
           >
             <span>{language === 'en' ? 'Register Tournament Demo' : 'Đăng ký trải nghiệm giải'}</span>

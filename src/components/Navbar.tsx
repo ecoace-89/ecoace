@@ -26,10 +26,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, []);
 
   const navLinks = [
-    { href: '#formats', label: language === 'vi' ? 'Thể thức' : 'Formats' },
-    { href: '#workflow', label: language === 'vi' ? 'Quy trình' : 'Workflow' },
-    { href: '#simulator', label: language === 'vi' ? 'Mô phỏng giải' : 'Live Simulator' },
-    { href: '#features', label: language === 'vi' ? 'Tính năng' : 'Features' },
+    { href: '#how', label: language === 'vi' ? 'Cách hoạt động' : 'How it works' },
+    { href: '#roles', label: language === 'vi' ? 'Màn hình app' : 'App screens' },
     { href: '#faq', label: language === 'vi' ? 'Hỏi đáp' : 'FAQ' },
   ];
 

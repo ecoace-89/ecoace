@@ -15,7 +15,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ language }) => {
   };
 
   return (
-    <section id="faq" className="py-24 bg-white relative">
+    <section id="faq" className="py-20 bg-white relative">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
@@ -25,14 +25,9 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ language }) => {
           </span>
           <h2 className="text-3xl sm:text-4xl font-black text-[#073f2b] tracking-tight mt-4 mb-4">
             {language === 'en'
-              ? 'Key details before hosting your tournament.'
-              : 'Thông tin cần biết trước khi tổ chức giải.'}
+              ? 'Frequently asked questions'
+              : 'Câu hỏi thường gặp'}
           </h2>
-          <p className="text-base text-[#4c665d]">
-            {language === 'en'
-              ? 'Everything you need to know about setup, scoring rules, court display, and on-site support.'
-              : 'Tất cả câu trả lời về khả năng hỗ trợ thể thức, quyền truy cập và cách thức vận hành.'}
-          </p>
         </div>
 
         {/* FAQ Accordion List */}

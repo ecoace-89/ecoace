@@ -6,20 +6,14 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { SignalBar } from './components/SignalBar';
 import { PainPoints } from './components/PainPoints';
-import { FormatExplorer } from './components/FormatExplorer';
-import { InteractiveBracketDemo } from './components/InteractiveBracketDemo';
-import { WorkflowSection } from './components/WorkflowSection';
-import { FeatureGrid } from './components/FeatureGrid';
-import { ComparisonSection } from './components/ComparisonSection';
-import { AudienceSection } from './components/AudienceSection';
+import { HowItWorks } from './components/HowItWorks';
+import { RoleScreens } from './components/RoleScreens';
 import { ScrollProgress } from './components/ScrollProgress';
 // TestimonialsSection is hidden until real, consented customer quotes exist.
 import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { EngagementMarquee } from './components/EngagementMarquee';
 import { QuickActions } from './components/QuickActions';
 import { Language } from './types';
 
@@ -81,31 +75,27 @@ export default function App() {
       <main id="main-content">
         <Hero language={language} onOpenContact={handleOpenContact} />
 
-        {/* 4 Proof Signals Bar */}
-        <SignalBar language={language} />
+        <HowItWorks language={language} />
 
-        <EngagementMarquee language={language} />
+        <RoleScreens language={language} />
+
+        {/* 4 Proof Signals Bar */}
+
 
         {/* Pain Points (The Excel & Manual Scheduling Bottleneck) */}
         <PainPoints language={language} />
 
         {/* 6 Formats Explorer */}
-        <FormatExplorer language={language} onOpenContact={handleOpenContact} />
 
         {/* Interactive Live Tournament Simulator & Match Operations */}
-        <InteractiveBracketDemo language={language} onOpenContact={handleOpenContact} />
 
         {/* 5-Step Unified Workflow */}
-        <WorkflowSection language={language} />
 
         {/* Real-World Operational Features Suite */}
-        <FeatureGrid language={language} />
 
         {/* Traditional Excel vs. Unified EcoAce Comparison */}
-        <ComparisonSection language={language} />
 
         {/* Audience Solutions (Enterprises, Clubs, Event Organizers) */}
-        <AudienceSection language={language} onOpenContact={handleOpenContact} />
 
         {/* Frequently Asked Questions */}
         <FaqSection language={language} />
