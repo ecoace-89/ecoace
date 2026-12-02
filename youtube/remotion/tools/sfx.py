@@ -668,6 +668,42 @@ LIB.update({"carpass": carpass, "backup": backup, "zap": zap, "tvon": tvon, "cra
             "gavel": gavel, "powerdown": powerdown, "shutter": shutter})
 
 
+# ---------------- bổ sung cho Chương 6 ----------------
+def creak(d=0.9):
+    """cửa gỗ kẽo kẹt: chuỗi xung ma sát cao độ trượt"""
+    tt = t(d)
+    rate = 38 + 26 * np.sin(2 * np.pi * 1.3 * tt) + 14 * tt / d
+    ph = np.cumsum(rate) / SR
+    pulses = (np.sin(2 * np.pi * ph) > 0.97).astype(float)
+    body = bandpass(pulses + noise(d) * 0.04, 500, 2600)
+    e = np.minimum(1, tt / 0.05) * np.minimum(1, (d - tt) / 0.15)
+    return norm(body * e, 0.6)
+
+
+def typing(n=12, gap=0.085):
+    """gõ phím: các tiếng tách nhỏ không đều"""
+    d = n * gap + 0.2
+    out = np.zeros(int(SR * d))
+    for i in range(n):
+        k = bandpass(noise(0.03), 1200, 6000) * env(int(SR * 0.03), 0.0003, 0.008)
+        out += at(k * rng.uniform(0.5, 1.0), i * gap + rng.uniform(0, 0.03), d)
+    return norm(out, 0.6)
+
+
+def dominoes(n=16, d=1.4):
+    """hộp đổ dây chuyền: tiếng lách cách dày dần rồi thưa"""
+    out = np.zeros(int(SR * d))
+    for i in range(n):
+        tt_ = (i / n) ** 0.8 * (d - 0.15)
+        k = bandpass(noise(0.05), 300 + rng.uniform(0, 400), 3500) * env(int(SR * 0.05), 0.0005, 0.02)
+        out += at(k * rng.uniform(0.5, 1.0), tt_, d)
+    thud = lowpass(noise(0.3), 300) * env(int(SR * 0.3), 0.002, 0.1)
+    return norm(mix(out, at(thud, d - 0.32, d) * 1.5), 0.8)
+
+
+LIB.update({"creak": creak, "typing": typing, "dominoes": dominoes})
+
+
 def write(name, x):
     x = np.clip(x, -1, 1)
     # fade-out 10ms chống tiếng bụp

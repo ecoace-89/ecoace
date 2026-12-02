@@ -27,8 +27,8 @@ Chromium đã cấu hình trong `remotion.config.ts`. Kiểm tra âm: `ffprobe` 
 | `character/Cast.tsx` | `Rival` · `Board shade prop(clipboard/glasses/hardhat/none) grin scream angry talk` (cao ~540; `scream` = mắt tròn trợn + miệng O; `angry` = mặt đỏ, mày chau, bốc hơi) |
 | `character/Animals.tsx` | `Elephant x y s f` (voi đeo cà vạt đỏ = bạn, quay trái; lật bằng `scale(-1 1)`) · `Ant x y s f look sweat` (kiến đeo ba lô phong bì đỏ = startup, quay phải) |
 | `geo.ts` | `WORLD` (đa giác lục địa phác hoạ, [kinh, vĩ]; `WORLD[0]` = Bắc Mỹ) · `smoothPath(pts)` (đường cong khép kín) |
-| `Sfx.tsx` | `Cue = [frame, tên, volume, ghi chú]` · `HOOK_SFX`, `CH1_SFX`…`CH5_SFX` |
-| `Ch1Empire.tsx` … `Ch5Fall.tsx` | Mẫu chương hoàn chỉnh để sao chép cấu trúc. Ch3: House, Mailbox, `Step` overlay. Ch4: Bill, Flame, Safe, MoneyBag, StormCloud, EnvelopeRex; đèn rọi bằng `clipPath` (F16); bản đồ + mũi tên quay đầu + `Freeze`/`MarkerNote` (F19–F20). Ch5: `Car` (xe nhìn ngang, `open` = mui trần, `spin` âm = đi lùi), `Kiosk` đỏ, bảng gãy đôi bằng 2 `clipPath` (G05), bản đồ chấm tắt dần + vòng radar (G08), polaroid (G10) |
+| `Sfx.tsx` | `Cue = [frame, tên, volume, ghi chú]` · `HOOK_SFX`, `CH1_SFX`…`CH6_SFX` |
+| `Ch1Empire.tsx` … `Ch6Lesson.tsx` | Mẫu chương hoàn chỉnh để sao chép cấu trúc. Ch3: House, Mailbox, `Step` overlay. Ch4: Bill, Flame, Safe, MoneyBag, StormCloud, EnvelopeRex; đèn rọi bằng `clipPath` (F16); bản đồ + mũi tên quay đầu + `Freeze`/`MarkerNote` (F19–F20). Ch5: `Car` (xe nhìn ngang, `open` = mui trần, `spin` âm = đi lùi), `Kiosk` đỏ, bảng gãy đôi bằng 2 `clipPath` (G05), bản đồ chấm tắt dần + vòng radar (G08), polaroid (G10). Ch6: `Door` (cửa phối cảnh, `open` 0..1, bản lề trái/phải), `ProtoCam` (máy ảnh số nguyên mẫu), `Shelf`+`FilmBox` (kệ hộp phim đổ domino qua `topple`), `ChannelTitle` (tên kênh HTML cho cảnh kết), montage callback 4 nhịp × 54 frame (H03–H06) |
 
 ## Tư thế YOU (`BodyPose`)
 stand · point · shrug · fistPump · armsCrossed · holdPaper · seatLeanBack (ngả lưng, tay sau gáy) · seatForward (nhoài, chống cằm) · seatHeadHands (ôm đầu) · seatRub (xoa tay) · seatSlump (sụp, che mặt).
@@ -61,10 +61,12 @@ stand · point · shrug · fistPump · armsCrossed · holdPaper · seatLeanBack 
 - Lớp nền trời ở `Layer depth<1` phải đủ cao để không hở khe đen dưới đường chân trời khi parallax.
 - SVG `rotate(a)` dương = quay **theo chiều kim đồng hồ** (trục y hướng xuống): vật chỉ xuống dưới, quay +a sẽ lệch sang **trái**.
 - Người thật phát biểu: không tự đặt câu trích trong bóng thoại; để nguyên văn kịch bản ở phụ đề, trên hình chỉ ghi `Source`.
+- Cảnh kết tập: ghế đỏ + `ChannelTitle` ở trên, ~165 frame, giữ trống hai góc dưới cho end screen YouTube.
+- Montage dồn nhịp ("You saw… You built… You were winning…"): mỗi nhịp 1 shot 50–55 frame, mở bằng `whip`, mỗi shot là một callback hình ảnh đã có ở chương trước.
 - Khung đóng băng cuối chương: chừa ≥ 20 frame sau khi `MarkerNote` hiện đủ chữ (chữ đầy đủ ở `at + 20`).
 
 ## Âm thanh có sẵn (`public/sfx`)
-hit_low · boom · impact · whoosh · whoosh_long · whip · pop · pop_hi · tick · click · ticktock · street · door_slam · steps · run · paper · paper_tear · slide · wahwah · ding · riser · stamp · crackle · scratch · clunk · drone · rewind · vault · sparkle · coins · tap · freeze · marker · snap · pfft · trumpet · modem · scream · crickets · cheer · fanfare · thunder · smash · flip · printer · vortex · deflate · grumble · spin · boing · flash · radar · stomp · screech · carpass · backup · zap · tvon · crack · gavel · powerdown · shutter.
+hit_low · boom · impact · whoosh · whoosh_long · whip · pop · pop_hi · tick · click · ticktock · street · door_slam · steps · run · paper · paper_tear · slide · wahwah · ding · riser · stamp · crackle · scratch · clunk · drone · rewind · vault · sparkle · coins · tap · freeze · marker · snap · pfft · trumpet · modem · scream · crickets · cheer · fanfare · thunder · smash · flip · printer · vortex · deflate · grumble · spin · boing · flash · radar · stomp · screech · carpass · backup · zap · tvon · crack · gavel · powerdown · shutter · creak · typing · dominoes.
 Âm lượng gợi ý: nhấn mạnh 0,6–0,9 · nền/tiếng nhỏ 0,2–0,4 (chừa chỗ cho giọng đọc). `wahwah` to, nên để ≤0,22.
 
 ## Mẫu một shot
