@@ -69,8 +69,36 @@ const YouBack: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }
 
 /* ======================= 20 CẢNH QUAY ======================= */
 
-// 1 · EST góc thấp: skyline + toà tháp, tilt lên + push
+// 1 · MCU góc thấp: nhân vật + quyền lực ngay khung hình đầu tiên (hook thị giác)
 const Sh01 = () => {
+  const f = useCurrentFrame();
+  return (
+    <Svg>
+      <Camera keys={[[0, { x: 960, y: 470, z: 1.75, r: 2 }], [45, { x: 960, y: 450, z: 1.95, r: 2 }, EASE.smooth]]}>
+        <Layer depth={0.7}>
+          <g filter="url(#dofSoft)">
+            <OfficeInterior frame={f} />
+          </g>
+        </Layer>
+        <Layer>
+          <CeoChair x={960} />
+          <g transform="translate(960 820)">
+            <You seated expression="confident" blink={useBlink(30)} bob={useBob()} headTilt={-3} />
+          </g>
+        </Layer>
+        <Layer depth={1.3}>
+          <CeoDesk y={900} />
+          <Envelope x={1330} y={880} s={0.5} r={-12} />
+        </Layer>
+      </Camera>
+      <YearTag year="2000" />
+      <FilmLook tone="warm" />
+    </Svg>
+  );
+};
+
+// 2 · EST góc thấp: toà tháp trụ sở lúc hoàng hôn, tilt lên + push
+const Sh02 = () => {
   const f = useCurrentFrame();
   return (
     <Svg>
@@ -91,70 +119,54 @@ const Sh01 = () => {
           <Skyline x0={1400} x1={2400} base={1160} seed={6} scale={1.3} />
         </Layer>
       </Camera>
-      <FilmLook />
+      <FilmLook tone="warm" />
     </Svg>
   );
 };
 
-// 2 · Văn phòng LS → MS, push-in
-const Sh02 = () => {
-  const f = useCurrentFrame();
-  return (
-    <Svg>
-      <Camera keys={[[0, { x: 960, y: 560, z: 0.92 }], [45, { x: 960, y: 520, z: 1.35 }, EASE.smooth]]}>
-        <Layer depth={1}>
-          <OfficeInterior frame={f + 60} />
-          <CeoChair x={960} />
-          <g transform="translate(960 820)">
-            <You seated expression="confident" blink={useBlink()} bob={useBob()} />
-          </g>
-          <CeoDesk y={860} />
-        </Layer>
-      </Camera>
-      <YearTag year="2000" />
-      <FilmLook />
-    </Svg>
-  );
-};
-
-// 3 · Top shot bản đồ, pull-out + bộ đếm
+// 3 · MS: YOU đứng cạnh bản đồ treo tường, cửa hàng mọc lên (nhân vật luôn trong khung)
 const Sh03 = () => {
   const f = useCurrentFrame();
-  const shown = Math.floor(interpolate(f, [0, 30], [0, 80], clamp));
+  const shown = Math.floor(interpolate(f, [0, 30], [0, 70], clamp));
   const n = Math.round(interpolate(f, [0, 30], [0, 9000], clamp));
   return (
-    <Svg bg="#9FD3E8">
-      <Camera keys={[[0, { x: 960, y: 540, z: 1.5 }], [36, { x: 960, y: 560, z: 1.0 }, EASE.out]]}>
+    <Svg>
+      <Camera keys={[[0, { x: 900, y: 520, z: 1.25 }], [36, { x: 960, y: 540, z: 1.05 }, EASE.out]]}>
         <Layer>
-          <rect x={-500} y={-500} width={2900} height={2100} fill="#9FD3E8" />
-          {Array.from({ length: 30 }).map((_, i) => (
-            <path key={i} d={`M${-400 + i * 100},-500 L${-400 + i * 100},1600`} stroke="#8CC4DB" strokeWidth={3} />
-          ))}
-          <path
-            d="M300,420 Q380,240 640,260 Q820,180 1060,230 Q1320,200 1520,280 Q1660,360 1600,520 Q1560,700 1360,760 Q1100,800 880,760 Q600,780 440,680 Q280,580 300,420 Z"
-            fill="#D8EFC9"
-            stroke={C.ink}
-            strokeWidth={8}
-          />
-          <path d="M600,300 Q700,500 640,740 M1000,240 Q980,500 1100,780 M1300,260 Q1350,500 1280,760" stroke="#B5D8A3" strokeWidth={10} fill="none" />
-          {Array.from({ length: shown }).map((_, i) => {
-            const x = 440 + rnd(i, 1) * 1080;
-            const y = 320 + rnd(i, 2) * 400;
-            return (
-              <g key={i} transform={`translate(${x} ${y})`}>
-                <rect x={-16} y={-14} width={32} height={26} rx={4} fill={C.store} stroke={C.ink} strokeWidth={4} />
-                <rect x={-16} y={-14} width={32} height={8} fill={C.storeYellow} stroke={C.ink} strokeWidth={3} />
-              </g>
-            );
-          })}
+          <rect x={-400} y={-300} width={2800} height={1700} fill="#E7D7BC" />
+          <rect x={-400} y={820} width={2800} height={400} fill="#8C5A3C" />
+          <line x1={-400} y1={820} x2={2400} y2={820} stroke={C.ink} strokeWidth={8} />
+          <rect x={180} y={90} width={1180} height={680} rx={12} fill="#F3E2BF" stroke={C.ink} strokeWidth={10} />
+          <rect x={200} y={110} width={1140} height={640} fill="none" stroke="#C9A66B" strokeWidth={4} strokeDasharray="14 10" />
+          <g transform="translate(-40 -60) scale(0.95)">
+            <path
+              d="M300,420 Q380,240 640,260 Q820,180 1060,230 Q1320,200 1520,280 Q1600,360 1540,520 Q1500,700 1300,760 Q1100,800 880,760 Q600,780 440,680 Q280,580 300,420 Z"
+              fill="#D9C58F"
+              stroke={C.ink}
+              strokeWidth={7}
+            />
+            {Array.from({ length: shown }).map((_, i) => {
+              const x = 420 + rnd(i, 1) * 1060;
+              const y = 320 + rnd(i, 2) * 400;
+              return (
+                <g key={i} transform={`translate(${x} ${y})`}>
+                  <circle r={13} fill={C.store} stroke={C.ink} strokeWidth={4} />
+                  <circle r={5} fill={C.storeYellow} />
+                </g>
+              );
+            })}
+          </g>
+          <g transform="translate(1580 830)">
+            <You expression="confident" pose="pointCamera" blink={useBlink(12)} look={-1} headTilt={-4} />
+          </g>
         </Layer>
       </Camera>
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 40 }}>
-        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 120, color: C.ink, background: "#fffbe9", border: `6px solid ${C.ink}`, borderRadius: 24, padding: "0 40px" }}>
-          {n.toLocaleString("en-US")} <span style={{ fontSize: 56 }}>STORES</span>
+      <AbsoluteFill style={{ alignItems: "flex-start", padding: "40px 60px" }}>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 104, color: C.ink, background: "#FFF7E6", border: `7px solid ${C.ink}`, borderRadius: 22, padding: "0 34px", transform: "rotate(-3deg)" }}>
+          {n.toLocaleString("en-US")} <span style={{ fontSize: 50 }}>STORES</span>
         </div>
       </AbsoluteFill>
-      <FilmLook vignette={0.25} />
+      <FilmLook tone="warm" />
     </Svg>
   );
 };
@@ -183,7 +195,7 @@ const Sh04 = () => {
       <AbsoluteFill style={{ alignItems: "flex-start", padding: 48 }}>
         <div style={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 800, fontSize: 40, color: "#FFE58A", background: "rgba(20,18,28,0.85)", padding: "6px 18px", borderRadius: 10 }}>FRIDAY · 8:14 PM</div>
       </AbsoluteFill>
-      <FilmLook vignette={0.5} />
+      <FilmLook tone="night" vignette={0.5} />
     </Svg>
   );
 };
@@ -211,7 +223,7 @@ const Sh05 = () => {
           <polygon points={`${660 + 600 * (1 - open)},1160 1260,1160 1700,1500 400,1500`} fill="#FFF3C4" opacity={0.35 * open} />
         </Layer>
       </Camera>
-      <FilmLook vignette={0.6} />
+      <FilmLook tone="warm" vignette={0.6} />
     </Svg>
   );
 };
@@ -227,7 +239,7 @@ const Sh06 = () => {
           <OfficeInterior frame={f + 120} />
           <rect x={-330} y={250} width={300} height={570} fill="#FFF3C4" stroke={C.ink} strokeWidth={8} />
           {[0, 1, 2].map((i) => (
-            <Extra key={i} x={-120 + walk - i * 140} y={880} s={1.05} shirt={["#F4A261", "#90BE6D", "#A8DADC"][i]} walk={f * 0.5 + i} hair={i === 1} />
+            <Extra key={i} x={-120 + walk - i * 140} y={880} s={1.05} shirt={["#F4A261", "#90BE6D", "#A8DADC"][i]} walk={f * 0.5 + i} hair={i === 1} glasses={i === 1} />
           ))}
           <CeoChair x={1500} />
           <g transform="translate(1500 820)">
@@ -235,77 +247,83 @@ const Sh06 = () => {
           </g>
         </Layer>
       </Camera>
-      <FilmLook />
+      <FilmLook tone="warm" />
     </Svg>
   );
 };
 
-// 7 · Whip-pan: phong bì đỏ bay qua ống kính + hòm thư
+// 7 · LS văn phòng: phong bì đỏ bay ùa vào qua cửa sổ, YOU giật mình (whip-pan vào cảnh)
 const Sh07 = () => {
   const f = useCurrentFrame();
   return (
-    <Svg bg="#FFE8D6">
-      <Camera keys={[[0, { x: 600, y: 540, z: 1 }], [10, { x: 960, y: 540, z: 1 }, EASE.out], [45, { x: 1000, y: 540, z: 1.12 }]]}>
-        <Layer depth={0.4}>
-          <rect x={-800} y={-400} width={3600} height={1900} fill="#FFE8D6" />
-          {Array.from({ length: 16 }).map((_, i) => (
-            <rect key={i} x={-600 + i * 240} y={-400} width={120} height={1900} fill="#FDDCC4" />
-          ))}
-        </Layer>
+    <Svg>
+      <Camera keys={[[0, { x: 500, y: 520, z: 1.15 }], [8, { x: 960, y: 520, z: 1.15 }, EASE.out], [45, { x: 1000, y: 540, z: 1.25 }]]}>
         <Layer>
-          {/* hòm thư */}
-          <g transform="translate(960 640)">
-            <rect x={-120} y={0} width={240} height={420} fill={C.navy} stroke={C.ink} strokeWidth={8} />
-            <path d="M-170,0 L-170,-120 Q0,-260 170,-120 L170,0 Z" fill={C.store} stroke={C.ink} strokeWidth={8} />
-            <rect x={-110} y={-90} width={220} height={26} rx={10} fill={C.ink} />
+          <OfficeInterior frame={f + 200} />
+          <CeoChair x={1250} />
+          <g transform={`translate(1250 ${820 + Math.sin(f * 0.8) * 4})`}>
+            <You seated expression="shocked" look={-1} headTilt={interpolate(f, [6, 14], [0, 12], clamp)} />
           </g>
-          {Array.from({ length: 9 }).map((_, i) => {
+          {Array.from({ length: 10 }).map((_, i) => {
             const t = f - i * 3;
-            const x = interpolate(t, [0, 26], [-300 + rnd(i) * 300, 960], clamp);
-            const y = interpolate(t, [0, 26], [100 + rnd(i, 2) * 300, 560], clamp);
-            const s = interpolate(t, [0, 26], [1.4, 0.3], clamp);
-            return t > 0 && t < 26 ? <Envelope key={i} x={x} y={y} r={t * 12} s={s} /> : null;
+            if (t < 0 || t > 30) return null;
+            const x = interpolate(t, [0, 30], [700 + rnd(i) * 300, 2100], clamp);
+            const y = interpolate(t, [0, 30], [260 + rnd(i, 2) * 200, 200 + rnd(i, 3) * 700], clamp);
+            return <Envelope key={i} x={x} y={y} r={t * 14} s={0.55 + rnd(i, 4) * 0.4} />;
           })}
         </Layer>
-        <Layer depth={1.8}>
-          {f < 14 && <g filter="url(#dof)"><Envelope x={interpolate(f, [0, 14], [-200, 2400])} y={520} s={3} r={-15} /></g>}
+        <Layer depth={1.7}>
+          {f < 16 && (
+            <g filter="url(#dof)">
+              <Envelope x={interpolate(f, [0, 16], [-200, 2400])} y={480} s={3} r={-15} />
+            </g>
+          )}
         </Layer>
       </Camera>
-      <FilmLook vignette={0.25} />
+      <FilmLook tone="warm" />
     </Svg>
   );
 };
 
-// 8 · CU góc nghiêng (Dutch): biểu đồ lao dốc, push-in
+// 8 · Dutch + shot/reverse: vị khách cầm biểu đồ lao dốc, YOU khoanh tay nghi ngờ (nhân vật + thông tin cùng khung)
 const Sh08 = () => {
   const f = useCurrentFrame();
-  const d = interpolate(f, [4, 36], [0, 1], { ...clamp, easing: EASE.in });
+  const d = interpolate(f, [4, 34], [0, 1], { ...clamp, easing: EASE.in });
   const pts = [
-    [120, 160],
-    [400, 190],
-    [680, 230 + 120 * d],
-    [960, 260 + 260 * d],
-    [1240, 280 + 380 * d],
+    [60, 120],
+    [220, 140],
+    [380, 170 + 90 * d],
+    [540, 190 + 190 * d],
+    [700, 200 + 260 * d],
   ];
   return (
-    <Svg bg="#1E1B2E">
-      <Camera keys={[[0, { x: 960, y: 540, z: 1.0, r: 0 }], [45, { x: 1060, y: 600, z: 1.3, r: -8 }, EASE.smooth]]}>
+    <Svg>
+      <Camera keys={[[0, { x: 900, y: 540, z: 1.15, r: 0 }], [45, { x: 960, y: 560, z: 1.32, r: -6 }, EASE.smooth]]}>
+        <Layer depth={0.8}>
+          <g filter="url(#dofSoft)">
+            <OfficeInterior frame={f} />
+          </g>
+        </Layer>
         <Layer>
-          <g transform="translate(260 140)">
-            <rect x={0} y={0} width={1400} height={800} rx={24} fill="#fff" stroke={C.ink} strokeWidth={10} />
-            {[200, 350, 500, 650].map((y) => (
-              <line key={y} x1={60} y1={y} x2={1340} y2={y} stroke="#E5E5E5" strokeWidth={4} />
+          <Extra x={420} y={1000} s={1.25} shirt="#90BE6D" hair hairColor="#3A2E2A" glasses />
+          <g transform="translate(160 160) rotate(-3)">
+            <rect x={0} y={0} width={780} height={560} rx={18} fill="#fff" stroke={C.ink} strokeWidth={9} />
+            {[160, 270, 380, 490].map((y) => (
+              <line key={y} x1={40} y1={y} x2={740} y2={y} stroke="#EEE" strokeWidth={4} />
             ))}
-            <text x={60} y={90} fontFamily={FONT} fontWeight={900} fontSize={56} fill={C.ink}>
-              PROFIT · RED ENVELOPE INC.
+            <text x={40} y={74} fontFamily={FONT} fontWeight={900} fontSize={46} fill={C.ink}>
+              PROFIT
             </text>
-            <polyline points={pts.map((p) => p.join(",")).join(" ")} fill="none" stroke={C.red} strokeWidth={22} strokeLinejoin="round" strokeLinecap="round" />
-            <circle cx={pts[4][0]} cy={pts[4][1]} r={22} fill={C.red} stroke={C.ink} strokeWidth={6} />
+            <polyline points={pts.map((p) => p.join(",")).join(" ")} fill="none" stroke={C.red} strokeWidth={18} strokeLinejoin="round" strokeLinecap="round" />
+            <circle cx={pts[4][0]} cy={pts[4][1]} r={18} fill={C.red} stroke={C.ink} strokeWidth={5} />
+          </g>
+          <g transform="translate(1450 1060)">
+            <You expression="skeptical" pose="armsCrossed" look={-1} blink={useBlink(8)} scale={1.25} />
           </g>
         </Layer>
       </Camera>
-      <Slam text="-$$$" at={30} size={150} y={-300} />
-      <FilmLook vignette={0.5} />
+      <Slam text="-$$$" at={30} size={140} y={-330} />
+      <FilmLook tone="warm" />
     </Svg>
   );
 };
@@ -324,7 +342,7 @@ const Sh09 = () => {
         </Layer>
         <Layer>
           {[0, 1, 2].map((i) => (
-            <Extra key={i} x={700 + i * 250} y={900} s={1.15} shirt={["#F4A261", "#90BE6D", "#A8DADC"][i]} hair={i === 1} />
+            <Extra key={i} x={700 + i * 250} y={900} s={1.15} shirt={["#F4A261", "#90BE6D", "#A8DADC"][i]} hair={i === 1} glasses={i === 1} />
           ))}
           {/* mặt bàn nhìn chéo */}
           <path d="M100,760 L1820,760 L2100,1200 L-180,1200 Z" fill="#7A4E2D" stroke={C.ink} strokeWidth={8} />
@@ -339,7 +357,7 @@ const Sh09 = () => {
           <YouBack x={360} y={900} s={2.1} />
         </Layer>
       </Camera>
-      <FilmLook />
+      <FilmLook tone="warm" />
     </Svg>
   );
 };
@@ -360,7 +378,7 @@ const Sh10 = () => (
         <path d="M1200,790 Q1300,720 1380,800 Q1450,860 1560,770" stroke="#2B3A67" strokeWidth={8} fill="none" strokeLinecap="round" />
       </Layer>
     </Camera>
-    <FilmLook vignette={0.35} />
+    <FilmLook tone="warm" vignette={0.35} />
   </Svg>
 );
 
@@ -369,7 +387,7 @@ const Sh11 = () => {
   const f = useCurrentFrame();
   return (
     <Svg>
-      <Camera keys={[[0, { x: 960, y: 380, z: 2.3 }], [15, { x: 960, y: 375, z: 2.4 }]]}>
+      <Camera keys={[[0, { x: 960, y: 500, z: 2.3 }], [15, { x: 960, y: 496, z: 2.4 }]]}>
         <Layer depth={0.6}>
           <g filter="url(#dof)">
             <OfficeInterior frame={f} />
@@ -381,7 +399,7 @@ const Sh11 = () => {
           </g>
         </Layer>
       </Camera>
-      <FilmLook />
+      <FilmLook tone="warm" />
     </Svg>
   );
 };
@@ -391,7 +409,7 @@ const Sh12 = () => {
   const f = useCurrentFrame();
   return (
     <Svg>
-      <Camera keys={[[0, { x: 960, y: 400, z: 2.0 }], [30, { x: 960, y: 380, z: 2.35 }, EASE.smooth]]}>
+      <Camera keys={[[0, { x: 960, y: 510, z: 2.0 }], [30, { x: 960, y: 495, z: 2.35 }, EASE.smooth]]}>
         <Layer depth={0.6}>
           <g filter="url(#dof)">
             <OfficeInterior frame={f} />
@@ -403,7 +421,7 @@ const Sh12 = () => {
           </g>
         </Layer>
       </Camera>
-      <FilmLook vignette={0.45} />
+      <FilmLook tone="warm" vignette={0.45} />
     </Svg>
   );
 };
@@ -436,27 +454,30 @@ const Sh13 = () => {
         </Layer>
       </Camera>
       <Slam text="NO." at={14} size={260} />
-      <FilmLook vignette={0.4} />
+      <FilmLook tone="warm" vignette={0.4} />
     </Svg>
   );
 };
 
-// 14 · Phố đêm, đèn từng cửa hàng tắt, pull-out — nén thời gian
+// 14 · YOU ngồi buồn bên vỉa hè, đèn cửa hàng tắt dần sau lưng, pull-out (nén thời gian + cảm xúc)
 const Sh14 = () => {
   const f = useCurrentFrame();
   const lit = interpolate(f, [8, 64], [1, 0.1], clamp);
   return (
     <Svg>
-      <Camera keys={[[0, { x: 960, y: 520, z: 1.35 }], [75, { x: 1100, y: 560, z: 0.72 }, EASE.smooth]]}>
+      <Camera keys={[[0, { x: 960, y: 620, z: 1.5 }], [75, { x: 1000, y: 560, z: 0.8 }, EASE.smooth]]}>
         <Layer depth={0.1}>
           <Sky night x={-2000} y={-1600} w={6000} h={3200} id="s14" />
         </Layer>
         <Layer>
           <Street frame={f} litFrac={lit} count={10} />
+          <g transform="translate(960 800)">
+            <You seated expression="sad" blink={useBlink(20)} headTilt={6} look={-0.5} />
+          </g>
         </Layer>
       </Camera>
       <YearTag year={f < 25 ? "2005" : f < 50 ? "2008" : "2010"} />
-      <FilmLook vignette={0.55} />
+      <FilmLook tone="night" vignette={0.55} />
     </Svg>
   );
 };
@@ -519,20 +540,28 @@ const Paper: React.FC<{ title: string; line1: string; line2: string }> = ({ titl
   </g>
 );
 
-// 16 · INS: tờ báo xoay vào
+// 16 · MS: YOU cầm tờ báo, chỉ còn đôi mắt ló lên (nhân vật đọc tin về chính mình)
 const Sh16 = () => {
   const f = useCurrentFrame();
-  const p = interpolate(f, [0, 16], [0, 1], { ...clamp, easing: EASE.out });
+  const p = interpolate(f, [0, 10], [0, 1], { ...clamp, easing: EASE.out });
   return (
-    <Svg bg={C.dark}>
-      <Camera keys={[[0, { x: 960, y: 540, z: 1 }], [36, { x: 960, y: 520, z: 1.12 }]]}>
+    <Svg>
+      <Camera keys={[[0, { x: 960, y: 660, z: 1.75 }], [36, { x: 960, y: 650, z: 1.9 }]]}>
+        <Layer depth={0.7}>
+          <g filter="url(#dof)">
+            <OfficeInterior frame={f} night />
+          </g>
+        </Layer>
         <Layer>
-          <g transform={`translate(960 520) rotate(${(1 - p) * 540}) scale(${p})`}>
+          <g transform="translate(960 900)">
+            <You expression="sad" pose="holdPaper" blink={useBlink(15)} look={0.3} />
+          </g>
+          <g transform={`translate(960 ${interpolate(p, [0, 1], [1250, 765])}) scale(0.5) rotate(-2)`}>
             <Paper title="THE DAILY BUSINESS" line1="THE DUMBEST DEAL" line2="IN HISTORY?" />
           </g>
         </Layer>
       </Camera>
-      <FilmLook vignette={0.5} />
+      <FilmLook tone="night" vignette={0.5} />
     </Svg>
   );
 };
@@ -562,7 +591,7 @@ const Sh17 = () => {
           })}
         </Layer>
       </Camera>
-      <FilmLook vignette={0.5} />
+      <FilmLook tone="night" vignette={0.5} />
     </Svg>
   );
 };
@@ -570,7 +599,7 @@ const Sh17 = () => {
 // 18 · Smash cut: nền vàng, MCU YOU nhìn thẳng camera (phá bức tường thứ 4)
 const Sh18 = () => (
   <Svg bg={C.storeYellow}>
-    <Camera keys={[[0, { x: 960, y: 500, z: 2.3 }], [30, { x: 960, y: 495, z: 2.45 }]]}>
+    <Camera keys={[[0, { x: 960, y: 620, z: 2.3 }], [30, { x: 960, y: 615, z: 2.45 }]]}>
       <Layer depth={0.5}>
         {Array.from({ length: 24 }).map((_, i) => (
           <polygon key={i} points={`960,420 ${960 + Math.cos((i / 24) * 6.283) * 2400},${420 + Math.sin((i / 24) * 6.283) * 2400} ${960 + Math.cos(((i + 0.5) / 24) * 6.283) * 2400},${420 + Math.sin(((i + 0.5) / 24) * 6.283) * 2400}`} fill="#FFD54A" />
@@ -582,7 +611,7 @@ const Sh18 = () => (
         </g>
       </Layer>
     </Camera>
-    <FilmLook vignette={0.2} />
+    <FilmLook tone="punch" vignette={0.2} />
   </Svg>
 );
 
@@ -591,7 +620,7 @@ const Sh19 = () => {
   const shake = useShake(8, 16, 10);
   return (
     <Svg bg={C.storeYellow}>
-      <Camera keys={[[0, { x: 960, y: 500, z: 2.3 }], [8, { x: 960, y: 470, z: 4.2 }, EASE.crash], [45, { x: 960, y: 470, z: 4.4 }]]} shake={shake}>
+      <Camera keys={[[0, { x: 960, y: 620, z: 2.3 }], [8, { x: 960, y: 600, z: 4.2 }, EASE.crash], [45, { x: 960, y: 600, z: 4.4 }]]} shake={shake}>
         <Layer>
           <g transform="translate(960 900)">
             <You expression="skeptical" headTilt={4} />
@@ -599,7 +628,7 @@ const Sh19 = () => {
         </Layer>
       </Camera>
       <Slam text="WRONG." at={10} size={230} y={-330} />
-      <FilmLook vignette={0.3} />
+      <FilmLook tone="punch" vignette={0.3} />
     </Svg>
   );
 };
@@ -633,7 +662,7 @@ const Sh20 = () => {
         </div>
         <div style={{ fontFamily: FONT, fontWeight: 600, fontSize: 42, color: "#ddd", opacity: t }}>You're in charge. Don't blow it.</div>
       </AbsoluteFill>
-      <FilmLook vignette={0.6} />
+      <FilmLook tone="night" vignette={0.6} />
     </Svg>
   );
 };

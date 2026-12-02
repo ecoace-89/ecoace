@@ -46,17 +46,17 @@ export const Subtitle: React.FC<{ text: string; highlight?: string }> = ({ text,
   const p = useIn(0, 20);
   const parts = highlight ? text.split(highlight) : [text];
   return (
-    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 70 }}>
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 46 }}>
       <div
         style={{
           fontFamily: FONT,
           fontWeight: 800,
-          fontSize: 50,
+          fontSize: 44,
           color: "#fff",
-          background: "rgba(20,18,28,0.82)",
-          padding: "14px 34px",
-          borderRadius: 18,
-          maxWidth: 1500,
+          WebkitTextStroke: "9px #14121C",
+          paintOrder: "stroke fill",
+          textShadow: "0 4px 0 rgba(0,0,0,0.35)",
+          maxWidth: 1400,
           textAlign: "center",
           lineHeight: 1.25,
           transform: `translateY(${(1 - p) * 30}px)`,
@@ -101,8 +101,8 @@ export const YearTag: React.FC<{ year: string; light?: boolean }> = ({ year, lig
   );
 };
 
-/** Người que phụ (không cà vạt) — dùng cho đám đông, đối tác */
-export const Extra: React.FC<{ x: number; y: number; s?: number; shirt?: string; bob?: number; walk?: number; hair?: boolean }> = ({
+/** Nhân vật phụ chibi (cùng phong cách với YOU, không cà vạt) */
+export const Extra: React.FC<{ x: number; y: number; s?: number; shirt?: string; bob?: number; walk?: number; hair?: boolean; glasses?: boolean; hairColor?: string }> = ({
   x,
   y,
   s = 1,
@@ -110,20 +110,40 @@ export const Extra: React.FC<{ x: number; y: number; s?: number; shirt?: string;
   bob = 0,
   walk = 0,
   hair = false,
+  glasses = false,
+  hairColor = "#5A3B2A",
 }) => {
-  const sw = Math.sin(walk) * 18;
+  const sw = Math.sin(walk) * 14;
   return (
-    <g transform={`translate(${x} ${y + bob}) scale(${s})`}>
-      <path d={`M-12,-130 L${-24 - sw},0`} stroke={C.ink} strokeWidth={12} strokeLinecap="round" />
-      <path d={`M12,-130 L${24 + sw},0`} stroke={C.ink} strokeWidth={12} strokeLinecap="round" />
-      <rect x={-38} y={-250} width={76} height={128} rx={30} fill={shirt} stroke={C.ink} strokeWidth={6} />
-      <path d={`M-36,-232 L${-60 + sw},-150`} stroke={C.ink} strokeWidth={12} strokeLinecap="round" />
-      <path d={`M36,-232 L${60 - sw},-150`} stroke={C.ink} strokeWidth={12} strokeLinecap="round" />
-      <circle cx={0} cy={-300} r={56} fill={C.skin} stroke={C.ink} strokeWidth={6} />
-      {hair && <path d="M-50,-320 Q0,-380 50,-320 Q0,-340 -50,-320 Z" fill={C.ink} />}
-      <ellipse cx={-18} cy={-304} rx={6} ry={9} fill={C.ink} />
-      <ellipse cx={18} cy={-304} rx={6} ry={9} fill={C.ink} />
-      <path d="M-12,-276 Q0,-268 12,-276" stroke={C.ink} strokeWidth={5} fill="none" strokeLinecap="round" />
+    <g transform={`translate(${x} ${y + bob}) scale(${s * 0.8})`}>
+      <ellipse cx={0} cy={4} rx={80} ry={12} fill="#000" opacity={0.15} />
+      <path d={`M-18,-90 L${-22 - sw},-8`} stroke="#3D3A50" strokeWidth={26} strokeLinecap="round" />
+      <path d={`M18,-90 L${22 + sw},-8`} stroke="#2E2B3F" strokeWidth={26} strokeLinecap="round" />
+      <ellipse cx={-24 - sw} cy={-4} rx={26} ry={11} fill={C.ink} />
+      <ellipse cx={24 + sw} cy={-4} rx={26} ry={11} fill={C.ink} />
+      <path d="M-52,-200 Q-62,-120 -44,-84 L44,-84 Q62,-120 52,-200 Q0,-216 -52,-200 Z" fill={shirt} stroke={C.ink} strokeWidth={7} strokeLinejoin="round" />
+      <path d="M14,-206 Q50,-200 52,-200 Q62,-120 44,-84 L20,-84 Z" fill="#000" opacity={0.12} />
+      <path d={`M-48,-180 Q${-72 + sw},-140 ${-64 + sw},-104`} stroke={C.ink} strokeWidth={26} fill="none" strokeLinecap="round" />
+      <path d={`M-48,-180 Q${-72 + sw},-140 ${-64 + sw},-104`} stroke={shirt} strokeWidth={16} fill="none" strokeLinecap="round" />
+      <path d={`M48,-180 Q${72 - sw},-140 ${64 - sw},-104`} stroke={C.ink} strokeWidth={26} fill="none" strokeLinecap="round" />
+      <path d={`M48,-180 Q${72 - sw},-140 ${64 - sw},-104`} stroke={shirt} strokeWidth={16} fill="none" strokeLinecap="round" />
+      <circle cx={-64 + sw} cy={-102} r={14} fill="#FFE6CC" stroke={C.ink} strokeWidth={5} />
+      <circle cx={64 - sw} cy={-102} r={14} fill="#FFE6CC" stroke={C.ink} strokeWidth={5} />
+      <ellipse cx={0} cy={-286} rx={92} ry={86} fill="#FFE6CC" stroke={C.ink} strokeWidth={7} />
+      <path d="M-92,-300 Q-96,-372 0,-376 Q96,-372 92,-300 Q60,-340 0,-336 Q-60,-340 -92,-300 Z" fill={hair ? hairColor : "#3A2E2A"} stroke={C.ink} strokeWidth={5} />
+      {hair && <path d="M-92,-300 Q-110,-240 -84,-200 L-70,-290 Z" fill={hairColor} stroke={C.ink} strokeWidth={5} />}
+      <ellipse cx={-30} cy={-282} rx={10} ry={14} fill={C.ink} />
+      <ellipse cx={30} cy={-282} rx={10} ry={14} fill={C.ink} />
+      <circle cx={-27} cy={-287} r={3.5} fill="#fff" />
+      <circle cx={33} cy={-287} r={3.5} fill="#fff" />
+      {glasses && (
+        <g fill="none" stroke={C.ink} strokeWidth={5}>
+          <circle cx={-30} cy={-282} r={22} />
+          <circle cx={30} cy={-282} r={22} />
+          <line x1={-8} y1={-284} x2={8} y2={-284} />
+        </g>
+      )}
+      <path d="M-14,-244 Q0,-234 14,-244" stroke={C.ink} strokeWidth={6} fill="none" strokeLinecap="round" />
     </g>
   );
 };

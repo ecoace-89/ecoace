@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill } from "remotion";
+import { AbsoluteFill, Img, staticFile } from "remotion";
 import { Extra } from "./kit";
 import { C, FONT } from "./theme";
 
@@ -22,8 +22,8 @@ export const Sky: React.FC<{ night?: boolean; x?: number; y?: number; w?: number
   <g>
     <defs>
       <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor={night ? "#1B1838" : "#7EC8E8"} />
-        <stop offset="1" stopColor={night ? "#4B3B6B" : "#FDE7C7"} />
+        <stop offset="0" stopColor={night ? "#1B1838" : "#F3A47C"} />
+        <stop offset="1" stopColor={night ? "#4B3B6B" : "#FCE3B4"} />
       </linearGradient>
     </defs>
     <rect x={x} y={y} width={w} height={h} fill={`url(#${id})`} />
@@ -62,7 +62,7 @@ export const Skyline: React.FC<{ x0: number; x1: number; base: number; night?: b
   while (x < x1) {
     const w = (90 + rnd(i, seed) * 120) * scale;
     const h = (200 + rnd(i, seed + 1) * 420) * scale;
-    const fill = tone ?? (night ? ["#2E2A4A", "#3A3560", "#28243F"][i % 3] : ["#B9C7D9", "#A3B4CC", "#C9D3E0"][i % 3]);
+    const fill = tone ?? (night ? ["#2E2A4A", "#3A3560", "#28243F"][i % 3] : ["#C9A99A", "#B8968E", "#D6B9A6"][i % 3]);
     const cols = Math.max(2, Math.floor(w / (34 * scale)));
     const rows = Math.floor(h / (46 * scale));
     bs.push(
@@ -79,7 +79,7 @@ export const Skyline: React.FC<{ x0: number; x1: number; base: number; night?: b
               y={base - h + 18 * scale + cy * 46 * scale}
               width={14 * scale}
               height={22 * scale}
-              fill={night ? (on ? "#FFD97A" : "#1E1B33") : "#E8F1FA"}
+              fill={night ? (on ? "#FFD97A" : "#1E1B33") : "#FFF0D6"}
               opacity={night ? 1 : 0.85}
             />
           );
@@ -132,6 +132,8 @@ export const OfficeInterior: React.FC<{ frame: number; night?: boolean }> = ({ f
     <rect x={560} y={90} width={800} height={470} rx={10} fill="none" stroke={C.ink} strokeWidth={10} />
     <line x1={960} y1={90} x2={960} y2={560} stroke={C.ink} strokeWidth={10} />
     <line x1={560} y1={325} x2={1360} y2={325} stroke={C.ink} strokeWidth={6} />
+    {/* vệt nắng chiếu xiên từ cửa sổ */}
+    <polygon points="560,560 1360,560 1700,1100 300,1100" fill="#FFD9A0" opacity={night ? 0 : 0.22} />
     {/* rèm */}
     <path d="M520,70 Q560,320 530,580 L470,580 Q500,320 470,70 Z" fill="#9B2C2C" stroke={C.ink} strokeWidth={6} />
     <path d="M1400,70 Q1360,320 1390,580 L1450,580 Q1420,320 1450,70 Z" fill="#9B2C2C" stroke={C.ink} strokeWidth={6} />
@@ -319,7 +321,22 @@ export const Street: React.FC<{ frame: number; litFrac?: number; queue?: boolean
 
 /* ================= LỚP PHỦ ĐIỆN ẢNH ================= */
 
-/** Viền tối + hạt giấy nhẹ để hình bớt "phẳng" */
-export const FilmLook: React.FC<{ vignette?: number }> = ({ vignette = 0.35 }) => (
-  <AbsoluteFill style={{ pointerEvents: "none", background: `radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(10,8,20,${vignette}) 100%)` }} />
+export type Tone = "warm" | "night" | "neutral" | "punch";
+const TONES: Record<Tone, { tint: string; op: number }> = {
+  warm: { tint: "#FFB070", op: 0.22 },
+  night: { tint: "#4B5BD6", op: 0.2 },
+  neutral: { tint: "#FFD9A8", op: 0.1 },
+  punch: { tint: "#FFE08A", op: 0.08 },
+};
+
+/**
+ * Lớp "đồ họa điện ảnh" thống nhất cho MỌI cảnh:
+ * tông màu chung (color grade) + hạt giấy + viền tối.
+ */
+export const FilmLook: React.FC<{ vignette?: number; tone?: Tone }> = ({ vignette = 0.35, tone = "warm" }) => (
+  <AbsoluteFill style={{ pointerEvents: "none" }}>
+    <AbsoluteFill style={{ backgroundColor: TONES[tone].tint, opacity: TONES[tone].op, mixBlendMode: "soft-light" }} />
+    <Img src={staticFile("paper.png")} style={{ position: "absolute", width: "100%", height: "100%", mixBlendMode: "overlay", opacity: 0.22 }} />
+    <AbsoluteFill style={{ background: `radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(30,14,10,${vignette}) 100%)` }} />
+  </AbsoluteFill>
 );
