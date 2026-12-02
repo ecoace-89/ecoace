@@ -14,7 +14,7 @@ import { Cloud, FilmLook, HQTower, OfficeInterior, rnd, Skyline, Storefront } fr
 import { Board } from "./character/Cast";
 import { Hand } from "./character/parts";
 import { HotSeat } from "./HotSeat";
-import { ChapterCard, Coin, GOLD, MONO, Pill, Rays } from "./overlays";
+import { Bubble, ChapterCard, Coin, FootPlate, GOLD, MONO, Pill, Rays, Source } from "./overlays";
 import { CH2_SFX } from "./Sfx";
 import { chapterFrames, ChapterTrack, clamp, Line, Me, overlay, Seat, Slam, Svg } from "./stage";
 
@@ -28,23 +28,6 @@ const GUESTS = [
 const Guest: React.FC<{ i: number; x: number; y: number; s?: number; walk?: number; bob?: number; mood?: "calm" | "happy" | "angry" | "panic" }> = ({ i, x, y, s = 1, walk = 0, bob = 0, mood = "calm" }) => {
   const g = GUESTS[i];
   return <Extra x={x} y={y} s={s} shirt={g.shirt} hair={g.hair} glasses={g.glasses} hairColor="#3A2E2A" walk={walk} bob={bob} mood={mood} />;
-};
-
-/** Thẻ tên kiểu game đối kháng đặt trên đầu nhân vật (nằm trong thế giới, đi theo máy quay; tránh vùng phụ đề) */
-const FootPlate: React.FC<{ x: number; y: number; name: string; role: string; t: number }> = ({ x, y, name, role, t }) => {
-  if (t < 0) return null;
-  const p = Math.min(1, t / 8);
-  return (
-    <g transform={`translate(${x - (1 - p) * 300} ${y})`} opacity={p}>
-      <path d="M-230,0 L240,0 L210,96 L-260,96 Z" fill={C.ink} stroke={GOLD} strokeWidth={6} strokeLinejoin="round" />
-      <text x={-10} y={50} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={46} fill={GOLD}>
-        {name}
-      </text>
-      <text x={-20} y={84} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill="#fff">
-        {role}
-      </text>
-    </g>
-  );
 };
 
 /** Mảnh ghép puzzle 300×300 — `tab`: mấu lồi bên phải · `slot`: hốc lõm bên trái */
@@ -132,30 +115,6 @@ const Ant: React.FC<{ x: number; y: number; s?: number; f: number; look?: number
     </g>
   );
 };
-
-const Bubble: React.FC<{ x: number; y: number; text: string; t: number; w?: number; size?: number; tail?: "left" | "right" | "down" }> = ({ x, y, text, t, w = 300, size = 44, tail = "down" }) => {
-  if (t < 0) return null;
-  const p = Math.min(1, t / 6) * (t < 6 ? 1.15 - (t / 6) * 0.15 : 1);
-  return (
-    <g transform={`translate(${x} ${y}) scale(${p})`}>
-      <rect x={-w / 2} y={-60} width={w} height={96} rx={44} fill="#fff" stroke={C.ink} strokeWidth={6} />
-      <polygon points={tail === "down" ? "-20,32 20,32 0,70" : tail === "left" ? `${-w / 2 + 30},30 ${-w / 2 + 70},30 ${-w / 2 - 10},70` : `${w / 2 - 70},30 ${w / 2 - 30},30 ${w / 2 + 10},70`} fill="#fff" stroke={C.ink} strokeWidth={6} strokeLinejoin="round" />
-      <rect x={-w / 2 + 6} y={20} width={w - 12} height={12} fill="#fff" />
-      <text x={0} y={2} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={size} fill={C.ink}>
-        {text}
-      </text>
-    </g>
-  );
-};
-
-const Source = overlay(({ text, at = 10 }: { text: string; at?: number }) => {
-  const f = useCurrentFrame();
-  return (
-    <div style={{ position: "absolute", left: 50, top: 50, opacity: interpolate(f, [at, at + 8], [0, 1], clamp), fontFamily: MONO, fontWeight: 700, fontSize: 26, color: "#fff", background: "rgba(20,18,28,0.78)", padding: "6px 16px", borderRadius: 8 }}>
-      {text}
-    </div>
-  );
-});
 
 /* ======================= 16 CẢNH ======================= */
 

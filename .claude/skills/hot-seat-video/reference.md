@@ -1,0 +1,75 @@
+# The Hot Seat — tra cứu nhanh (Remotion 4.0.548, `youtube/remotion/src`)
+
+## Lệnh
+```bash
+cd youtube/remotion
+npx tsc -p .                                                    # kiểm tra kiểu
+npx remotion still src/index.ts ChN<Tên> <file>.png --frame=120 --scale=0.5
+npx remotion render src/index.ts ChN<Tên> <scratchpad>/chN.mp4 --scale=0.5   # bản nháp
+npx remotion render src/index.ts Pilot out/pilot.mp4            # ghép đầy đủ (khi được yêu cầu)
+python3 tools/sfx.py                                            # tạo lại public/sfx/*.wav
+```
+Chromium đã cấu hình trong `remotion.config.ts`. Kiểm tra âm: `ffprobe` (có stream aac) và đo RMS từng giây bằng `ffmpeg -f f32le`.
+
+## File
+| File | Nội dung |
+|---|---|
+| `theme.ts` | `C` (ink #1F1D2B, red #E63946, navy, store #2F5DA8, storeYellow #F6C445, envelope, green), `FONT`, W 1920, H 1080, FPS 30 |
+| `camera.tsx` | `Camera keys={[[f,{x,y,z,r?},EASE.*],…]} shake` · `Layer depth` (<1 xa, >1 tiền cảnh) · `EASE` smooth/out/in/crash/linear · `useShake(at,power,dur)` |
+| `stage.tsx` | `Svg bg` (tự tách overlay HTML) · `overlay(Comp)` · `Seat x y heat face pose tilt blink s` · `Me x y face pose s flip view era tilt blink` · `Slam text at size y color rot` · `clamp` · `Line` · `ChapterTrack` · `chapterFrames` |
+| `overlays.tsx` | `ChapterCard num title at out` · `FootPlate x y name role t` (SVG) · `Bubble x y text t w size tail` (SVG) · `Source text at` · `NameTag name sub` · `Counter value label sub` · `LateYear year at` · `Rewind from to dur` · `Stamp text at` · `Pill text x y at bg color size rot` · `Coin` · `Rays` · `VhsBox` · `GOLD`, `MONO`, `PAL` |
+| `HotSeat.tsx` | `HotSeat question options=[{label,sub,color},…] dur face heat=[a,b]` |
+| `kit.tsx` | `Subtitle` · `YearTag` · `Extra x y s shirt hair glasses hairColor walk bob mood(calm/angry/happy/panic)` · `Envelope` · `useBlink` |
+| `world.tsx` | `Sky night` · `Cloud` · `Skyline` · `HQTower` · `OfficeInterior frame night` · `CeoDesk y` · `Storefront x lit i` (gốc 0..400, đáy y=740) · `Street frame litFrac queue count` · `FilmLook tone vignette` · `rnd(i,seed)` |
+| `character/YouV2.tsx` | `YouV2 face pose era view headTilt blink frame` · `BEATS` · `Face = {brow, eyes, mouth, symbols?, look?, lookY?, pupil?}` |
+| `character/parts.tsx` | Brow: neutral raised angry worried skeptical smug · Eyes: normal wide squint happy halfLid dollar · Mouth: flat smile grin smirk o frown wavy shout puff · Symbol: sweat vein fear sparkle blush steam tears · `Hand x y angle(rad) style(open/fist/point/palmUp) s` |
+| `character/Chair.tsx` | `RedChair heat frame s` (gốc = sàn, lưng ghế cao ~560) |
+| `character/Cast.tsx` | `Rival` · `Board shade prop(clipboard/glasses/hardhat/none) grin` (cao ~540) |
+| `Sfx.tsx` | `Cue = [frame, tên, volume, ghi chú]` · `HOOK_SFX`, `CH1_SFX`, `CH2_SFX`… |
+| `Ch1Empire.tsx`, `Ch2Meeting.tsx` | Mẫu chương hoàn chỉnh để sao chép cấu trúc |
+
+## Tư thế YOU (`BodyPose`)
+stand · point · shrug · fistPump · armsCrossed · holdPaper · seatLeanBack (ngả lưng, tay sau gáy) · seatForward (nhoài, chống cằm) · seatHeadHands (ôm đầu) · seatRub (xoa tay) · seatSlump (sụp, che mặt).
+
+## 8 nhịp cảm xúc (`BEATS`)
+| Nhịp | Tư thế | Mặt | Ghế |
+|---|---|---|---|
+| hook | seatLeanBack | smug / halfLid / smirk | 0 |
+| info | seatForward | skeptical / squint / flat | 0 |
+| decide | seatHeadHands | worried / wide / wavy + sweat | 2 |
+| tempt | seatRub | smug / dollar / grin + sparkle | 1 |
+| fallout | seatSlump | worried / wide / o + fear, sweat | 3 |
+| twist | point | angry / normal / shout + vein | 0 |
+| cta | shrug | skeptical / normal / smirk | 0 |
+| win | fistPump | smug / happy / grin + blush, sparkle | 0 |
+
+## Bố cục màn hình (1920×1080)
+- Đáy ~140 px: phụ đề (2 dòng tối đa).
+- Góc phải trên: `YearTag` · góc trái trên: `Counter` / `Source` / đồng hồ.
+- Thẻ tên người thật: trên đầu nhân vật, đi theo máy quay.
+- Ngồi chuẩn: `Seat x={960} y={830}`; bàn `CeoDesk y={900}`.
+
+## Âm thanh có sẵn (`public/sfx`)
+hit_low · boom · impact · whoosh · whoosh_long · whip · pop · pop_hi · tick · click · ticktock · street · door_slam · steps · run · paper · paper_tear · slide · wahwah · ding · riser · stamp · crackle · scratch · clunk · drone · rewind · vault · sparkle · coins · tap · freeze · marker · snap · pfft · trumpet · modem.
+Âm lượng gợi ý: nhấn mạnh 0,6–0,9 · nền/tiếng nhỏ 0,2–0,4 (chừa chỗ cho giọng đọc). `wahwah` to, nên để ≤0,22.
+
+## Mẫu một shot
+```tsx
+// C08 · Két sắt mở, ánh vàng hắt lên mặt YOU (góc ¾)
+const C08 = () => {
+  const f = useCurrentFrame();                       // frame cục bộ của shot
+  const open = interpolate(f, [10, 42], [0, 1], { ...clamp, easing: EASE.out });
+  return (
+    <Svg>
+      <Camera keys={[[0, { x: 960, y: 560, z: 1.0 }], [120, { x: 900, y: 520, z: 1.14 }, EASE.smooth]]}>
+        <Layer>
+          {/* bối cảnh + đạo cụ (SVG) */}
+          <Me x={640} y={1010} s={0.95} view="threeQuarter" face={f > 46 ? { brow: "smug", eyes: "dollar", mouth: "grin" } : { brow: "neutral", eyes: "wide", mouth: "o" }} />
+        </Layer>
+      </Camera>
+      <Pill text="…" x={1380} y={500} at={40} />   {/* overlay HTML: để ngoài Camera */}
+      <FilmLook tone="warm" vignette={0.5} />
+    </Svg>
+  );
+};
+```

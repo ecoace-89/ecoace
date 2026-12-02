@@ -1,0 +1,58 @@
+---
+name: hot-seat-video
+description: Use when building, extending, fixing or rendering any video, chapter, scene, shot, thumbnail, sound effect or character for the faceless animated YouTube channel "The Hot Seat" ("You're the CEO" series) in youtube/remotion, or when starting a new episode script for it.
+---
+
+# The Hot Seat — dựng video hoạt hình bằng Remotion
+
+## Overview
+Kênh hoạt hình không lộ mặt, ngôi thứ hai ("You're Blockbuster's CEO…"). Toàn bộ hình + âm thanh là **code** (Remotion 4 · React/SVG · numpy SFX) trong `youtube/remotion/`. Nhất quán = dùng lại đúng nhân vật, thiết bị kể chuyện và quy trình dưới đây. Chi tiết API và thông số nhân vật: [reference.md](reference.md).
+
+## Quy trình mỗi chương (làm đúng thứ tự)
+1. **Đọc kịch bản** `youtube/scripts/<tập>.md`, lấy các cảnh của chương. Tính thời lượng: 150 từ/phút → **12 frame/từ** @30fps.
+2. **Lập shot list**: 1 câu thoại = 1–2 shot, mỗi shot **60–165 frame (2–5,5 s)**, không giữ khung quá 5–6 s. Mỗi shot ghi: cỡ cảnh, chuyển động máy, thiết bị kể chuyện. Lưu `youtube/docs/chN-shotlist.md`.
+3. **Viết `src/ChN<Tên>.tsx`**: mỗi shot là một component `() => <Svg>…</Svg>`, dùng `Camera` + `Layer`, kết thúc bằng `<FilmLook tone=… />`. Cuối file: `SHOTS: [Comp, frames][]`, `LINES: Line[]` (phụ đề, `highlight` = cụm từ khoá), `export const CHN_FRAMES = chapterFrames(SHOTS)`, `export const ChN = () => <ChapterTrack shots lines sfx />`.
+4. **SFX**: thêm `CHN_SFX: Cue[]` vào `src/Sfx.tsx` (frame tính từ đầu chương = frame bắt đầu shot + frame cục bộ). Âm mới: viết hàm trong `tools/sfx.py`, thêm vào `LIB`, chạy `python3 tools/sfx.py`.
+5. **Đăng ký** trong `src/Root.tsx`: thêm `<Composition id="ChN…">` và nối thêm `Series.Sequence` vào `Pilot`.
+6. **Kiểm tra**: `npx tsc -p .` → render nháp `--scale=0.5` vào scratchpad → trích ~24 frame ghép contact sheet → soát lỗi chồng chữ / che mặt → sửa → chụp lại frame đã sửa.
+7. **Lưu**: commit **chỉ code** (+ `public/sfx/*.wav`, docs). `out/` đã được git bỏ qua. Chỉ render bản đầy đủ khi người dùng yêu cầu.
+
+## Nhân vật (không được đổi)
+- **YOU V2**: semi-chibi ~3,4 đầu, **tóc vuốt keo, CÀ VẠT ĐỎ SIÊU DÀI**, hình khối tròn, nét `LINE=6`. Ngồi: `<Seat>` (đã kèm ghế đỏ, **không vẽ thêm RedChair**). Đứng: `<Me>`. Tỉ lệ chuẩn `K=0.75`. Có 3 góc `view`: front / threeQuarter / profile (lật trái bằng `flip`).
+- **Biểu cảm** chỉ ghép từ thư viện: mày × mắt × miệng + ký hiệu manga. Cảm xúc theo 8 nhịp (`BEATS`): hook, info, decide, tempt, fallout, twist, cta, win.
+- **Ghế đỏ = nhân vật thứ hai**, `heat` 0–3 = mức áp lực (bình tĩnh → bốc cháy).
+- **Dàn phụ theo hình khối**: đối thủ `Rival` (nhọn, tím/xanh lá) · hội đồng/kế toán/CEO khác `Board` (vuông, xám) · người thật = `Extra` chibi chung chung + **thẻ tên** (`FootPlate` đặt trên đầu, `NameTag`) · ẩn dụ động vật được phép (voi đeo cà vạt đỏ = bạn, kiến đeo ba lô phong bì đỏ = startup).
+- Trang phục theo thời đại: `era` 1975 / 1990 / 2000 / 2007.
+
+## Thiết bị kể chuyện lặp lại
+| Khi nào | Dùng |
+|---|---|
+| Mở mỗi chương | `ChapterCard` (CHAPTER N + tên) trên cảnh toàn |
+| Năm thay đổi | `YearTag` góc phải trên (xuất hiện trễ: `LateYear`) |
+| Quay về quá khứ | `Rewind` (tua băng VHS, năm cuộn ngược) |
+| Người xem phải quyết định | `HotSeat` (BUY/PASS…), mỗi tập 2–3 lần |
+| Từ đinh / cú đấm | `Slam` (chữ đập) · `Stamp` (mộc cao su) + `useShake` |
+| Số liệu | `Counter` (góc trái trên) · `Pill` · chú thích "*as reported" |
+| Trích sách / nguồn | `Source` (mono, góc trái trên) |
+| Cài chi tiết trả về sau | Đóng băng `Freeze` + khử màu + bút đỏ khoanh "REMEMBER THIS." |
+| Cuối chương | Câu hỏi / chữ to mồi chương sau (vd "WHAT NEXT?") |
+
+## Phong cách hình
+Bảng màu `C` (`theme.ts`) · chữ Inter 900 viền mực đậm · **máy quay luôn chuyển động** (push, pull, truck, tilt, crash zoom) với parallax `Layer depth` · mỗi shot có `FilmLook` (warm mặc định, night cho cảnh tối/căng thẳng, neutral cho đồ hoạ, punch cho cao trào) · DOF blur `#dof` / `#dofSoft` cho hậu cảnh.
+
+## Luật cứng
+- **Không logo hay kiểu chữ thương hiệu thật**, không vẽ giống người thật, không chép thiết kế nhân vật của kênh khác.
+- **Chỉ hiện con số có trong kịch bản** hoặc đã kiểm chứng; con số "reportedly" phải kèm chú thích.
+- **Không emoji trong chữ render** (Chromium headless không có font emoji).
+- API key (ElevenLabs…) chỉ nhập qua form bảo mật, không dán vào chat.
+
+## Lỗi hay gặp → cách tránh
+| Lỗi | Tránh |
+|---|---|
+| Chữ HTML biến mất | HTML không được nằm trong `<svg>`. `Svg` tự tách overlay; component HTML tự viết phải bọc `overlay(...)` |
+| Chữ / thẻ tên bị phụ đề che | Chừa ~140 px đáy cho phụ đề; thẻ tên đặt trên đầu nhân vật |
+| Tiêu đề chồng lên vật thể rối mắt | Dời chủ thể sang một bên hoặc cho tiêu đề xuất hiện muộn |
+| Mộc/chữ không đọc được trên nền tối | Không dùng `mix-blend-mode: multiply`; thêm nền sáng |
+| Tay / đạo cụ che chữ quan trọng | Đặt tay ở mép vật thể, kiểm tra trên contact sheet |
+| Lệch giờ SFX | Cue = frame bắt đầu shot + frame cục bộ của sự kiện |
+| `clipPath` lỗi | id chỉ dùng ký tự an toàn (không ngoặc, không khoảng trắng) |
