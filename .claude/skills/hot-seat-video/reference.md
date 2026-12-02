@@ -8,7 +8,9 @@ npx remotion still src/index.ts ChN<Tên> <file>.png --frame=120 --scale=0.5
 npx remotion render src/index.ts ChN<Tên> <scratchpad>/chN.mp4 --scale=0.5   # bản nháp
 npx remotion render src/index.ts Pilot out/pilot.mp4            # ghép đầy đủ (khi được yêu cầu)
 python3 tools/sfx.py                                            # tạo lại public/sfx/*.wav
+python3 tools/export_vo.py                                      # xuất lời dẫn theo chương → youtube/voiceover/*.txt (cho TTS)
 ```
+Giọng đọc: người dùng tự thu bằng TTS từ `youtube/voiceover/*.txt` (hướng dẫn trong README ở đó), gửi lại mỗi chương một file `NN-ten-chuong.mp3` → đặt vào `public/vo/` → đo khoảng lặng giữa các đoạn để khớp lại thời lượng shot + phụ đề + SFX.
 Chromium đã cấu hình trong `remotion.config.ts`. Kiểm tra âm: `ffprobe` (có stream aac) và đo RMS từng giây bằng `ffmpeg -f f32le`.
 
 ## File
