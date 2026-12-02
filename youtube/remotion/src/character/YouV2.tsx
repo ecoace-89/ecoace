@@ -22,7 +22,9 @@ export type BodyPose =
   | "seatForward" // nhoài người, tay chống cằm
   | "seatHeadHands" // ôm đầu
   | "seatRub" // xoa tay ranh mãnh
-  | "seatSlump"; // sụp xuống, úp tay lên mặt
+  | "seatSlump" // sụp xuống, úp tay lên mặt
+  | "armsCrossed"
+  | "holdPaper";
 
 export type Face = { brow: Brow; eyes: Eyes; mouth: Mouth; symbols?: Symbol[]; look?: number; lookY?: number; pupil?: number };
 
@@ -90,6 +92,8 @@ export const YouV2: React.FC<Props> = ({ face, pose = "stand", era = "2000", bli
     seatHeadHands: [{ e: [-sw - 60, s - 10], h: [-92, s - 112], front: true }, { e: [sw + 60, s - 10], h: [92, s - 112], front: true }],
     seatRub: [{ e: [-sw - 6, s + 110], h: [-14, s + 92] }, { e: [sw + 6, s + 110], h: [14, s + 92] }],
     seatSlump: [{ e: [-sw + 10, s + 70], h: [-26, s - 44], front: true }, { e: [sw + 20, s + 120], h: [sw + 36, s + 200] }],
+    armsCrossed: [{ e: [-sw + 4, s + 110], h: [46, s + 92], hand: "fist", front: true }, { e: [sw - 4, s + 100], h: [-44, s + 84], hand: "fist", front: true }],
+    holdPaper: [{ e: [-sw - 20, s + 90], h: [-70, s + 60], hand: "fist", front: true }, { e: [sw + 20, s + 90], h: [70, s + 60], hand: "fist", front: true }],
   };
   const [aL, aR] = A[pose];
 
@@ -124,29 +128,46 @@ export const YouV2: React.FC<Props> = ({ face, pose = "stand", era = "2000", bli
         </g>
       );
     }
+    // Ngồi nhìn chính diện: đùi hướng về camera nên bị "rút ngắn" (foreshortening),
+    // đầu gối to và nhô lên trước mép đệm, cẳng chân thả thẳng xuống sàn.
+    const thigh = (d: number, fill: string) => (
+      <g>
+        <path d={`M${d * 30},${hipY - 6} L${d * 50},${hipY + 34}`} stroke={INK} strokeWidth={52} strokeLinecap="round" />
+        <path d={`M${d * 30},${hipY - 6} L${d * 50},${hipY + 34}`} stroke={fill} strokeWidth={40} strokeLinecap="round" />
+        <ellipse cx={d * 52} cy={hipY + 40} rx={27} ry={22} fill={fill} stroke={INK} strokeWidth={5} />
+        <path d={`M${d * 52 - 12},${hipY + 30} q10,-6 20,0`} stroke={E.suitHi} strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.8} />
+      </g>
+    );
+    const shin = (d: number, fill: string, footX: number) => (
+      <g>
+        <path d={`M${d * 52},${hipY + 50} L${footX},-16`} stroke={INK} strokeWidth={36} strokeLinecap="round" />
+        <path d={`M${d * 52},${hipY + 50} L${footX},-16`} stroke={fill} strokeWidth={25} strokeLinecap="round" />
+        <ellipse cx={footX + d * 4} cy={-6} rx={36} ry={15} fill={INK} />
+        <ellipse cx={footX + d * 4 - 10} cy={-11} rx={11} ry={4} fill="#5B5670" />
+      </g>
+    );
     if (pose === "seatLeanBack") {
-      // bắt chéo chân: chân phải vắt qua chân trái
+      // bắt chéo: chân phải gác lên gối trái, cẳng chân phải thả chéo ra ngoài
       return (
         <g>
-          <path d={`M-34,${hipY + 10} L-40,${hipY + 40} L-44,-14`} stroke={INK} strokeWidth={36} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          <path d={`M-34,${hipY + 10} L-40,${hipY + 40} L-44,-14`} stroke={E.pants} strokeWidth={25} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          <ellipse cx={-52} cy={-6} rx={34} ry={14} fill={INK} />
-          <path d={`M30,${hipY + 10} L-30,${hipY + 30} L60,${hipY + 120}`} stroke={INK} strokeWidth={36} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          <path d={`M30,${hipY + 10} L-30,${hipY + 30} L60,${hipY + 120}`} stroke={E.suitSh} strokeWidth={25} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          <ellipse cx={76} cy={hipY + 128} rx={30} ry={13} fill={INK} transform={`rotate(30 76 ${hipY + 128})`} />
+          {shin(-1, E.pants, -60)}
+          {thigh(-1, E.pants)}
+          <path d={`M30,${hipY - 4} Q10,${hipY + 18} -40,${hipY + 22}`} stroke={INK} strokeWidth={52} fill="none" strokeLinecap="round" />
+          <path d={`M30,${hipY - 4} Q10,${hipY + 18} -40,${hipY + 22}`} stroke={E.suitSh} strokeWidth={40} fill="none" strokeLinecap="round" />
+          <ellipse cx={-46} cy={hipY + 22} rx={28} ry={23} fill={E.suitSh} stroke={INK} strokeWidth={5} />
+          <path d={`M-58,${hipY + 36} L-118,${hipY + 128}`} stroke={INK} strokeWidth={36} strokeLinecap="round" />
+          <path d={`M-58,${hipY + 36} L-118,${hipY + 128}`} stroke={E.suitSh} strokeWidth={25} strokeLinecap="round" />
+          <ellipse cx={-132} cy={hipY + 138} rx={34} ry={14} fill={INK} transform={`rotate(-30 -132 ${hipY + 138})`} />
         </g>
       );
     }
+    const spread = pose === "seatSlump" ? 1.25 : 1;
     return (
       <g>
-        {[-1, 1].map((d) => (
-          <g key={d}>
-            <path d={`M${d * 34},${hipY + 10} L${d * 48},${hipY + 46} L${d * 46},-14`} stroke={INK} strokeWidth={36} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            <path d={`M${d * 34},${hipY + 10} L${d * 48},${hipY + 46} L${d * 46},-14`} stroke={d < 0 ? E.pants : E.suitSh} strokeWidth={25} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            <circle cx={d * 48} cy={hipY + 40} r={20} fill={d < 0 ? E.suit : E.suitSh} stroke={INK} strokeWidth={5} />
-            <ellipse cx={d * 54} cy={-6} rx={34} ry={14} fill={INK} />
-          </g>
-        ))}
+        {shin(-1, E.pants, -56 * spread)}
+        {shin(1, E.suitSh, 56 * spread)}
+        {thigh(-1, E.pants)}
+        {thigh(1, E.suitSh)}
       </g>
     );
   })();

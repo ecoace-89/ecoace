@@ -4,7 +4,8 @@ import { Camera, EASE, Layer, useShake } from "./camera";
 import { Envelope, Extra, Subtitle, useBlink, useBob, YearTag } from "./kit";
 import { C, FONT, H, W } from "./theme";
 import { CeoChair, CeoDesk, Cloud, FilmLook, HQTower, OfficeInterior, rnd, Sky, Skyline, Street } from "./world";
-import { You } from "./You";
+import { RedChair } from "./character/Chair";
+import { BodyPose, Face, YouV2 } from "./character/YouV2";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -29,6 +30,38 @@ const Svg: React.FC<{ children: React.ReactNode; bg?: string }> = ({ children, b
     </svg>
     {all.filter(isOverlay)}
   </AbsoluteFill>
+  );
+};
+
+
+/* ---------- YOU V2 trong hook: tỉ lệ 0.75 để khớp bối cảnh ---------- */
+const K = 0.75;
+/** YOU ngồi trên THE HOT SEAT (ghế + nhân vật cùng gốc toạ độ) */
+const Seat: React.FC<{ x: number; y?: number; heat?: 0 | 1 | 2 | 3; face: Face; pose?: BodyPose; tilt?: number; blink?: number; s?: number }> = ({
+  x,
+  y = 830,
+  heat = 0,
+  face,
+  pose = "seatForward",
+  tilt = 0,
+  blink = 0,
+  s = K,
+}) => {
+  const f = useCurrentFrame();
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <RedChair heat={heat} frame={f} />
+      <YouV2 face={face} pose={pose} headTilt={tilt} blink={blink} frame={f} />
+    </g>
+  );
+};
+/** YOU đứng */
+const Me: React.FC<{ x: number; y: number; face: Face; pose?: BodyPose; s?: number; flip?: boolean; blink?: number; tilt?: number }> = ({ x, y, face, pose = "stand", s = K, flip, blink = 0, tilt = 0 }) => {
+  const f = useCurrentFrame();
+  return (
+    <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
+      <YouV2 face={face} pose={pose} blink={blink} headTilt={tilt} frame={f} />
+    </g>
   );
 };
 
@@ -74,17 +107,14 @@ const Sh01 = () => {
   const f = useCurrentFrame();
   return (
     <Svg>
-      <Camera keys={[[0, { x: 960, y: 470, z: 1.75, r: 2 }], [45, { x: 960, y: 450, z: 1.95, r: 2 }, EASE.smooth]]}>
+      <Camera keys={[[0, { x: 960, y: 560, z: 2.0, r: 2 }], [45, { x: 960, y: 540, z: 2.25, r: 2 }, EASE.smooth]]}>
         <Layer depth={0.7}>
           <g filter="url(#dofSoft)">
             <OfficeInterior frame={f} />
           </g>
         </Layer>
         <Layer>
-          <CeoChair x={960} />
-          <g transform="translate(960 820)">
-            <You seated expression="confident" blink={useBlink(30)} bob={useBob()} headTilt={-3} />
-          </g>
+          <Seat x={960} face={{ brow: "smug", eyes: "halfLid", mouth: "smirk" }} pose="seatLeanBack" blink={useBlink(30)} tilt={-3} />
         </Layer>
         <Layer depth={1.3}>
           <CeoDesk y={900} />
@@ -156,9 +186,7 @@ const Sh03 = () => {
               );
             })}
           </g>
-          <g transform="translate(1580 830)">
-            <You expression="confident" pose="pointCamera" blink={useBlink(12)} look={-1} headTilt={-4} />
-          </g>
+          <Me x={1580} y={830} flip face={{ brow: "smug", eyes: "normal", mouth: "grin", look: 1 }} pose="point" blink={useBlink(12)} />
         </Layer>
       </Camera>
       <AbsoluteFill style={{ alignItems: "flex-start", padding: "40px 60px" }}>
@@ -241,10 +269,7 @@ const Sh06 = () => {
           {[0, 1, 2].map((i) => (
             <Extra key={i} x={-120 + walk - i * 140} y={880} s={1.05} shirt={["#F4A261", "#90BE6D", "#A8DADC"][i]} walk={f * 0.5 + i} hair={i === 1} glasses={i === 1} />
           ))}
-          <CeoChair x={1500} />
-          <g transform="translate(1500 820)">
-            <You seated expression="skeptical" look={-1} headTilt={-6} blink={useBlink(30)} />
-          </g>
+          <Seat x={1500} face={{ brow: "skeptical", eyes: "squint", mouth: "flat", look: -1 }} pose="seatForward" />
         </Layer>
       </Camera>
       <FilmLook tone="warm" />
@@ -260,10 +285,7 @@ const Sh07 = () => {
       <Camera keys={[[0, { x: 500, y: 520, z: 1.15 }], [8, { x: 960, y: 520, z: 1.15 }, EASE.out], [45, { x: 1000, y: 540, z: 1.25 }]]}>
         <Layer>
           <OfficeInterior frame={f + 200} />
-          <CeoChair x={1250} />
-          <g transform={`translate(1250 ${820 + Math.sin(f * 0.8) * 4})`}>
-            <You seated expression="shocked" look={-1} headTilt={interpolate(f, [6, 14], [0, 12], clamp)} />
-          </g>
+          <Seat x={1250} y={830 + Math.sin(f * 0.8) * 4} heat={1} face={{ brow: "worried", eyes: "wide", mouth: "o", symbols: ["sweat"], look: -1, pupil: 0.7 }} pose="seatHeadHands" tilt={interpolate(f, [6, 14], [0, 8], clamp)} />
           {Array.from({ length: 10 }).map((_, i) => {
             const t = f - i * 3;
             if (t < 0 || t > 30) return null;
@@ -317,9 +339,7 @@ const Sh08 = () => {
             <polyline points={pts.map((p) => p.join(",")).join(" ")} fill="none" stroke={C.red} strokeWidth={18} strokeLinejoin="round" strokeLinecap="round" />
             <circle cx={pts[4][0]} cy={pts[4][1]} r={18} fill={C.red} stroke={C.ink} strokeWidth={5} />
           </g>
-          <g transform="translate(1450 1060)">
-            <You expression="skeptical" pose="armsCrossed" look={-1} blink={useBlink(8)} scale={1.25} />
-          </g>
+          <Me x={1450} y={1060} s={0.94} face={{ brow: "skeptical", eyes: "normal", mouth: "flat", look: -1 }} pose="armsCrossed" blink={useBlink(8)} />
         </Layer>
       </Camera>
       <Slam text="-$$$" at={30} size={140} y={-330} />
@@ -394,9 +414,7 @@ const Sh11 = () => {
           </g>
         </Layer>
         <Layer>
-          <g transform={`translate(960 ${820 + Math.sin(f * 1.4) * 3})`}>
-            <You seated expression="holdLaugh" />
-          </g>
+          <Seat x={960} y={830 + Math.sin(f * 1.4) * 3} face={{ brow: "raised", eyes: "happy", mouth: "flat", symbols: ["blush"] }} pose="seatForward" />
         </Layer>
       </Camera>
       <FilmLook tone="warm" />
@@ -416,9 +434,7 @@ const Sh12 = () => {
           </g>
         </Layer>
         <Layer>
-          <g transform="translate(960 820)">
-            <You seated expression="smirk" look={-0.6} blink={f > 18 && f < 22 ? 1 : 0} />
-          </g>
+          <Seat x={960} face={{ ...{ brow: "smug", eyes: "halfLid", mouth: "smirk" }, look: -0.6 }} pose="seatLeanBack" blink={f > 18 && f < 22 ? 1 : 0} />
         </Layer>
       </Camera>
       <FilmLook tone="warm" vignette={0.45} />
@@ -471,9 +487,7 @@ const Sh14 = () => {
         </Layer>
         <Layer>
           <Street frame={f} litFrac={lit} count={10} />
-          <g transform="translate(960 800)">
-            <You seated expression="sad" blink={useBlink(20)} headTilt={6} look={-0.5} />
-          </g>
+          <Seat x={960} heat={f < 25 ? 1 : f < 50 ? 2 : 3} face={{ brow: "worried", eyes: "normal", mouth: "frown", symbols: f > 50 ? ["fear"] : [] }} pose="seatSlump" />
         </Layer>
       </Camera>
       <YearTag year={f < 25 ? "2005" : f < 50 ? "2008" : "2010"} />
@@ -553,9 +567,7 @@ const Sh16 = () => {
           </g>
         </Layer>
         <Layer>
-          <g transform="translate(960 900)">
-            <You expression="sad" pose="holdPaper" blink={useBlink(15)} look={0.3} />
-          </g>
+          <Me x={960} y={900} face={{ brow: "worried", eyes: "wide", mouth: "frown", pupil: 0.7, look: 0.3 }} pose="holdPaper" blink={useBlink(15)} />
           <g transform={`translate(960 ${interpolate(p, [0, 1], [1250, 765])}) scale(0.5) rotate(-2)`}>
             <Paper title="THE DAILY BUSINESS" line1="THE DUMBEST DEAL" line2="IN HISTORY?" />
           </g>
@@ -599,16 +611,14 @@ const Sh17 = () => {
 // 18 · Smash cut: nền vàng, MCU YOU nhìn thẳng camera (phá bức tường thứ 4)
 const Sh18 = () => (
   <Svg bg={C.storeYellow}>
-    <Camera keys={[[0, { x: 960, y: 620, z: 2.3 }], [30, { x: 960, y: 615, z: 2.45 }]]}>
+    <Camera keys={[[0, { x: 960, y: 590, z: 2.3 }], [30, { x: 960, y: 585, z: 2.45 }]]}>
       <Layer depth={0.5}>
         {Array.from({ length: 24 }).map((_, i) => (
           <polygon key={i} points={`960,420 ${960 + Math.cos((i / 24) * 6.283) * 2400},${420 + Math.sin((i / 24) * 6.283) * 2400} ${960 + Math.cos(((i + 0.5) / 24) * 6.283) * 2400},${420 + Math.sin(((i + 0.5) / 24) * 6.283) * 2400}`} fill="#FFD54A" />
         ))}
       </Layer>
       <Layer>
-        <g transform="translate(960 900)">
-          <You expression="neutral" blink={useBlink(40)} />
-        </g>
+        <Me x={960} y={900} face={{ brow: "skeptical", eyes: "normal", mouth: "flat" }} blink={useBlink(40)} />
       </Layer>
     </Camera>
     <FilmLook tone="punch" vignette={0.2} />
@@ -620,11 +630,9 @@ const Sh19 = () => {
   const shake = useShake(8, 16, 10);
   return (
     <Svg bg={C.storeYellow}>
-      <Camera keys={[[0, { x: 960, y: 620, z: 2.3 }], [8, { x: 960, y: 600, z: 4.2 }, EASE.crash], [45, { x: 960, y: 600, z: 4.4 }]]} shake={shake}>
+      <Camera keys={[[0, { x: 960, y: 590, z: 2.3 }], [8, { x: 960, y: 555, z: 4.2 }, EASE.crash], [45, { x: 960, y: 555, z: 4.4 }]]} shake={shake}>
         <Layer>
-          <g transform="translate(960 900)">
-            <You expression="skeptical" headTilt={4} />
-          </g>
+          <Me x={960} y={900} face={{ brow: "angry", eyes: "normal", mouth: "shout", symbols: ["vein"], pupil: 1.2 }} pose="point" />
         </Layer>
       </Camera>
       <Slam text="WRONG." at={10} size={230} y={-330} />
@@ -653,7 +661,7 @@ const Sh20 = () => {
             <circle key={i} cx={760 + rnd(i, 4) * 400 + Math.sin(f * 0.03 + i) * 20} cy={100 + rnd(i, 5) * 700 - f * 0.4} r={2 + rnd(i, 6) * 3} fill="#FFF3C4" opacity={0.5 * light} />
           ))}
           <ellipse cx={960} cy={850} rx={420} ry={70} fill="url(#spot20)" />
-          <CeoChair x={960} />
+          <g transform="translate(960 830) scale(0.75)"><RedChair heat={1} frame={f} /></g>
         </Layer>
       </Camera>
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 80 }}>
