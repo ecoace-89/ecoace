@@ -42,6 +42,59 @@ export const HOOK_SFX: Cue[] = [
   [798, "riser", 0.4],
 ];
 
+/** Chương 1 · THE EMPIRE (frame tính từ đầu chương) */
+const C6_TEARS = (() => {
+  const t: number[] = [];
+  let at = 10;
+  let iv = 16;
+  while (at < 125) {
+    t.push(at);
+    at += iv;
+    iv = Math.max(3, iv * 0.84);
+  }
+  return t;
+})();
+export const CH1_SFX: Cue[] = [
+  [0, "whoosh_long", 0.4, "tilt lên ngai vàng"],
+  [14, "sparkle", 0.35],
+  [22, "hit_low", 0.55, "CHAPTER 1"],
+  [120, "rewind", 0.55, "tua ngược về 1985"],
+  [150, "pop", 0.6, "ghim rơi Dallas"],
+  [152, "hit_low", 0.35],
+  [195, "street", 0.3, "khai trương"],
+  [196, "sparkle", 0.25],
+  [255, "whip", 0.55, "thẻ tên THE BUILDER"],
+  [263, "impact", 0.45],
+  [345, "whoosh", 0.35, "tua nhanh"],
+  ...Array.from({ length: 16 }, (_, i): Cue => [355 + i * 6, i % 2 ? "pop_hi" : "pop", 0.22]),
+  [413, "impact", 0.6, "BUILD. FAST."],
+  [465, "ticktock", 0.3, "lịch xé"],
+  ...C6_TEARS.map((t, i): Cue => [465 + t, "paper_tear", Math.min(0.45, 0.25 + i * 0.01)]),
+  [600, "whoosh_long", 0.45, "kéo ra toàn cầu"],
+  ...Array.from({ length: 12 }, (_, i): Cue => [612 + i * 10, "tick", 0.3]),
+  [730, "ding", 0.45, "~9.000"],
+  [775, "vault", 0.6, "mở két"],
+  [811, "sparkle", 0.45, "mắt đô la"],
+  [885, "ticktock", 0.45, "đồng hồ hạn trả"],
+  [897, "whip", 0.35, "gạch giá thuê"],
+  [960, "run", 0.5, "chạy trả băng"],
+  [1008, "stamp", 0.85, "LATE"],
+  [1050, "coins", 0.55, "mưa xu"],
+  [1058, "impact", 0.55, "LATE FEES"],
+  [1090, "pop", 0.3, "thẻ số liệu"],
+  [1150, "coins", 0.4],
+  [1215, "whip", 0.45, "chia đôi màn hình"],
+  [1225, "whip", 0.35],
+  [1270, "ding", 0.4, "kế toán ting ting"],
+  [1355, "tap", 0.7, "gõ đồng xu"],
+  [1369, "tap", 0.7],
+  [1383, "tap", 0.7],
+  [1397, "tap", 0.7],
+  [1443, "freeze", 0.7, "ĐÓNG BĂNG"],
+  [1451, "marker", 0.6, "bút đỏ khoanh"],
+  [1465, "hit_low", 0.35],
+];
+
 export const SfxTrack: React.FC<{ cues: Cue[] }> = ({ cues }) => (
   <>
     {cues.map(([from, name, vol], i) => (

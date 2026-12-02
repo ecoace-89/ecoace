@@ -37,7 +37,7 @@ export const Rival: React.FC<{ s?: number; smirk?: boolean; tie?: string }> = ({
 );
 
 /** Cố vấn / kỹ sư / hội đồng quản trị — khối vuông, xám, khuôn mặt chung */
-export const Board: React.FC<{ s?: number; shade?: string; prop?: "clipboard" | "glasses" | "none" }> = ({ s = 1, shade = "#8D93A0", prop = "none" }) => (
+export const Board: React.FC<{ s?: number; shade?: string; prop?: "clipboard" | "glasses" | "none" | "hardhat"; grin?: boolean }> = ({ s = 1, shade = "#8D93A0", prop = "none", grin = false }) => (
   <g transform={`scale(${s})`}>
     <ellipse cx={0} cy={2} rx={90} ry={12} fill="#000" opacity={0.18} />
     <rect x={-44} y={-200} width={34} height={192} fill="#5C616D" stroke={INK} strokeWidth={6} />
@@ -55,7 +55,23 @@ export const Board: React.FC<{ s?: number; shade?: string; prop?: "clipboard" | 
     <rect x={-70} y={-540} width={140} height={34} rx={14} fill="#9AA0AC" stroke={INK} strokeWidth={6} />
     <rect x={-36} y={-470} width={14} height={14} fill={INK} />
     <rect x={22} y={-470} width={14} height={14} fill={INK} />
-    <line x1={-22} y1={-424} x2={22} y2={-424} stroke={INK} strokeWidth={6} strokeLinecap="round" />
+    {grin ? (
+      <path d="M-30,-432 L30,-432 Q26,-402 0,-400 Q-26,-402 -30,-432 Z" fill="#7A1E2B" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+    ) : (
+      <line x1={-22} y1={-424} x2={22} y2={-424} stroke={INK} strokeWidth={6} strokeLinecap="round" />
+    )}
+    {prop === "hardhat" && (
+      <g>
+        <path d="M-74,-530 Q-74,-612 0,-614 Q74,-612 74,-530 Z" fill="#F6C445" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        <rect x={-12} y={-612} width={24} height={82} fill="#E0A82E" stroke={INK} strokeWidth={4} />
+        <rect x={-92} y={-540} width={184} height={20} rx={8} fill="#F6C445" stroke={INK} strokeWidth={6} />
+        {/* cuộn bản vẽ */}
+        <g transform="translate(118 -250) rotate(-24)">
+          <rect x={-20} y={-90} width={40} height={180} rx={14} fill="#4A7BD0" stroke={INK} strokeWidth={5} />
+          <ellipse cx={0} cy={-90} rx={20} ry={8} fill="#BFD6F6" stroke={INK} strokeWidth={4} />
+        </g>
+      </g>
+    )}
     {prop === "glasses" && (
       <g fill="none" stroke={INK} strokeWidth={5}>
         <rect x={-48} y={-480} width={38} height={32} />

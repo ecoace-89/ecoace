@@ -273,6 +273,100 @@ LIB = {
 }
 
 
+# ---------------- bổ sung cho Chương 1 ----------------
+def rewind(d=1.0):
+    """tua băng VHS: mô-tơ rít cao + nhiễu băng, cao độ tăng dần"""
+    tt = t(d)
+    f = 900 + 1800 * (tt / d) ** 0.7 + 40 * np.sin(2 * np.pi * 23 * tt)
+    whine = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.35
+    hiss = bandpass(noise(d), 1500, 7000) * 0.6
+    flutter = 0.7 + 0.3 * np.sin(2 * np.pi * 11 * tt)
+    e = np.minimum(1, tt / 0.05) * np.minimum(1, (d - tt) / 0.08)
+    return norm((whine + hiss) * flutter * e, 0.6)
+
+
+def vault():
+    """cửa két nặng: tiếng chốt kim loại + rít bản lề dài"""
+    clank = mix(sweep(160, 70, 0.4) * env(int(SR * 0.4), 0.001, 0.15), (np.sin(2 * np.pi * 740 * t(0.6)) + 0.6 * np.sin(2 * np.pi * 1180 * t(0.6))) * env(int(SR * 0.6), 0.001, 0.25) * 0.35)
+    d = 1.4
+    tt = t(d)
+    creak = np.sign(np.sin(2 * np.pi * np.cumsum(70 + 25 * np.sin(2 * np.pi * 1.3 * tt)) / SR)) * 0.2
+    creak = bandpass(creak, 200, 1600) * np.sin(np.pi * tt / d)
+    return norm(mix(clank, at(creak, 0.25, 1.7)), 0.8)
+
+
+def sparkle():
+    """lấp lánh: chuỗi chuông cao đi lên"""
+    out = np.zeros(int(SR * 1.3))
+    for k, f in enumerate([1568, 1976, 2349, 2637, 3136, 3951]):
+        d = 0.7
+        b = (np.sin(2 * np.pi * f * t(d)) + 0.3 * np.sin(2 * np.pi * f * 2.01 * t(d))) * env(int(SR * d), 0.002, 0.25)
+        out += at(b * (0.9 - k * 0.08), k * 0.07, 1.3)
+    return norm(out, 0.6)
+
+
+def ticktock(n=6, gap=0.42):
+    tk = bandpass(noise(0.02), 2500, 7000) * env(int(SR * 0.02), 0.0003, 0.006)
+    tc = bandpass(noise(0.025), 900, 3000) * env(int(SR * 0.025), 0.0003, 0.008)
+    total = n * gap + 0.1
+    return norm(sum(at(tk if i % 2 == 0 else tc, i * gap, total) for i in range(n)), 0.7)
+
+
+def coins(d=2.4, n=70):
+    out = np.zeros(int(SR * d))
+    for i in range(n):
+        f = rng.uniform(3000, 6500)
+        dd = 0.18
+        c = (np.sin(2 * np.pi * f * t(dd)) + 0.5 * np.sin(2 * np.pi * f * 1.48 * t(dd))) * env(int(SR * dd), 0.0005, 0.05)
+        c = c + highpass(noise(dd), 3000) * env(int(SR * dd), 0.0003, 0.01) * 0.5
+        st = (i / n) ** 0.8 * (d - 0.2)
+        out += at(c * rng.uniform(0.3, 1), st, d)
+    return norm(out, 0.6)
+
+
+def tap():
+    """gõ ngón tay lên mặt bàn gỗ"""
+    d = 0.12
+    knock = sweep(420, 260, d) * env(int(SR * d), 0.0005, 0.03)
+    tick_ = bandpass(noise(0.01), 2000, 6000) * env(int(SR * 0.01), 0.0002, 0.003)
+    return norm(mix(knock, tick_ * 0.5), 0.8)
+
+
+def freeze():
+    """đóng băng khung hình: tiếng màn trập + băng dừng tụt cao độ"""
+    shut = mix(bandpass(noise(0.03), 1500, 8000) * env(int(SR * 0.03), 0.0003, 0.006), at(bandpass(noise(0.03), 800, 5000) * env(int(SR * 0.03), 0.0003, 0.008), 0.06, 0.1))
+    d = 0.7
+    tt = t(d)
+    f = 520 * (1 - tt / d) ** 2 + 30
+    stop = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.3 * (1 - tt / d)
+    return norm(mix(shut, at(lowpass(stop, 2000), 0.05, 0.8)), 0.8)
+
+
+def marker():
+    """bút dạ cọ giấy"""
+    d = 0.55
+    tt = t(d)
+    sq = np.sin(2 * np.pi * np.cumsum(1700 + 500 * np.sin(2 * np.pi * 5 * tt)) / SR) * 0.15
+    scr = bandpass(noise(d), 2000, 7000) * (0.6 + 0.4 * np.sin(2 * np.pi * 9 * tt))
+    return norm((sq + scr) * np.sin(np.pi * tt / d) ** 0.5, 0.55)
+
+
+LIB.update(
+    {
+        "rewind": rewind,
+        "vault": vault,
+        "sparkle": sparkle,
+        "ticktock": ticktock,
+        "run": lambda: steps(8, 0.13),
+        "coins": coins,
+        "tap": tap,
+        "freeze": freeze,
+        "marker": marker,
+        "paper_tear": lambda: paper(0.25, 18),
+    }
+)
+
+
 def write(name, x):
     x = np.clip(x, -1, 1)
     # fade-out 10ms chống tiếng bụp

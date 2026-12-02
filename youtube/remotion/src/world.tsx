@@ -251,7 +251,7 @@ export const CeoDesk: React.FC<{ y?: number }> = ({ y = 700 }) => (
 
 /* ================= PHỐ ĐÊM & CỬA HÀNG ================= */
 
-const Storefront: React.FC<{ x: number; lit: boolean; i: number }> = ({ x, lit, i }) => (
+export const Storefront: React.FC<{ x: number; lit: boolean; i: number }> = ({ x, lit, i }) => (
   <g transform={`translate(${x} 0)`}>
     <rect x={0} y={260} width={400} height={480} fill={lit ? C.store : "#2D2B40"} stroke={C.ink} strokeWidth={7} />
     <rect x={20} y={290} width={360} height={80} rx={8} fill={lit ? C.storeYellow : "#3D3A52"} stroke={C.ink} strokeWidth={6} />

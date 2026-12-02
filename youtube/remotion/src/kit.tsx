@@ -102,7 +102,7 @@ export const YearTag: React.FC<{ year: string; light?: boolean }> = ({ year, lig
 };
 
 /** Nhân vật phụ chibi (cùng phong cách với YOU, không cà vạt) */
-export const Extra: React.FC<{ x: number; y: number; s?: number; shirt?: string; bob?: number; walk?: number; hair?: boolean; glasses?: boolean; hairColor?: string }> = ({
+export const Extra: React.FC<{ x: number; y: number; s?: number; shirt?: string; bob?: number; walk?: number; hair?: boolean; glasses?: boolean; hairColor?: string; mood?: "calm" | "angry" | "happy" | "panic" }> = ({
   x,
   y,
   s = 1,
@@ -112,8 +112,10 @@ export const Extra: React.FC<{ x: number; y: number; s?: number; shirt?: string;
   hair = false,
   glasses = false,
   hairColor = "#5A3B2A",
+  mood = "calm",
 }) => {
   const sw = Math.sin(walk) * 14;
+  const fr = useCurrentFrame();
   return (
     <g transform={`translate(${x} ${y + bob}) scale(${s * 0.8})`}>
       <ellipse cx={0} cy={4} rx={80} ry={12} fill="#000" opacity={0.15} />
@@ -132,10 +134,39 @@ export const Extra: React.FC<{ x: number; y: number; s?: number; shirt?: string;
       <ellipse cx={0} cy={-286} rx={92} ry={86} fill="#FFE6CC" stroke={C.ink} strokeWidth={7} />
       <path d="M-92,-300 Q-96,-372 0,-376 Q96,-372 92,-300 Q60,-340 0,-336 Q-60,-340 -92,-300 Z" fill={hair ? hairColor : "#3A2E2A"} stroke={C.ink} strokeWidth={5} />
       {hair && <path d="M-92,-300 Q-110,-240 -84,-200 L-70,-290 Z" fill={hairColor} stroke={C.ink} strokeWidth={5} />}
-      <ellipse cx={-30} cy={-282} rx={10} ry={14} fill={C.ink} />
-      <ellipse cx={30} cy={-282} rx={10} ry={14} fill={C.ink} />
-      <circle cx={-27} cy={-287} r={3.5} fill="#fff" />
-      <circle cx={33} cy={-287} r={3.5} fill="#fff" />
+      {mood === "angry" && <ellipse cx={0} cy={-270} rx={80} ry={60} fill="#FF4D4D" opacity={0.25} />}
+      {mood === "happy" ? (
+        <g stroke={C.ink} strokeWidth={7} fill="none" strokeLinecap="round">
+          <path d="M-44,-280 Q-30,-298 -16,-280" />
+          <path d="M16,-280 Q30,-298 44,-280" />
+        </g>
+      ) : (
+        <g>
+          <ellipse cx={-30} cy={-282} rx={mood === "panic" ? 14 : 10} ry={mood === "panic" ? 18 : 14} fill={mood === "panic" ? "#fff" : C.ink} stroke={C.ink} strokeWidth={mood === "panic" ? 5 : 0} />
+          <ellipse cx={30} cy={-282} rx={mood === "panic" ? 14 : 10} ry={mood === "panic" ? 18 : 14} fill={mood === "panic" ? "#fff" : C.ink} stroke={C.ink} strokeWidth={mood === "panic" ? 5 : 0} />
+          {mood === "panic" ? (
+            <g fill={C.ink}>
+              <circle cx={-30} cy={-280} r={5} />
+              <circle cx={30} cy={-280} r={5} />
+            </g>
+          ) : (
+            <g fill="#fff">
+              <circle cx={-27} cy={-287} r={3.5} />
+              <circle cx={33} cy={-287} r={3.5} />
+            </g>
+          )}
+        </g>
+      )}
+      {mood === "angry" && (
+        <g>
+          <path d="M-54,-316 L-12,-300 M54,-316 L12,-300" stroke={C.ink} strokeWidth={9} strokeLinecap="round" />
+          {[-1, 1].map((d) => {
+            const t = (fr * 2 + (d + 1) * 12) % 30;
+            return <path key={d} d={`M${d * 70},${-370 - t} q${d * 14},-14 0,-28 q${-d * 14},-14 0,-28`} stroke="#fff" strokeWidth={10} fill="none" strokeLinecap="round" opacity={1 - t / 30} />;
+          })}
+        </g>
+      )}
+      {mood === "panic" && <path d="M70,-320 q10,18 0,26 q-10,-8 0,-26 Z" fill="#7EC8E8" stroke={C.ink} strokeWidth={3} />}
       {glasses && (
         <g fill="none" stroke={C.ink} strokeWidth={5}>
           <circle cx={-30} cy={-282} r={22} />
@@ -143,7 +174,10 @@ export const Extra: React.FC<{ x: number; y: number; s?: number; shirt?: string;
           <line x1={-8} y1={-284} x2={8} y2={-284} />
         </g>
       )}
-      <path d="M-14,-244 Q0,-234 14,-244" stroke={C.ink} strokeWidth={6} fill="none" strokeLinecap="round" />
+      {mood === "calm" && <path d="M-14,-244 Q0,-234 14,-244" stroke={C.ink} strokeWidth={6} fill="none" strokeLinecap="round" />}
+      {mood === "angry" && <path d="M-22,-236 Q0,-252 22,-236" stroke={C.ink} strokeWidth={7} fill="none" strokeLinecap="round" />}
+      {mood === "happy" && <path d="M-28,-250 Q0,-250 28,-250 Q24,-216 0,-214 Q-24,-216 -28,-250 Z" fill="#7A1E2B" stroke={C.ink} strokeWidth={5} strokeLinejoin="round" />}
+      {mood === "panic" && <ellipse cx={0} cy={-238} rx={12} ry={16} fill="#7A1E2B" stroke={C.ink} strokeWidth={5} />}
     </g>
   );
 };

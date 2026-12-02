@@ -1,5 +1,6 @@
 import React from "react";
-import { Composition, Still } from "remotion";
+import { Composition, Series, Still } from "remotion";
+import { Ch1Empire, CH1_FRAMES } from "./Ch1Empire";
 import { Hook, HOOK_FRAMES } from "./Hook";
 import { HookV2, HOOK_V2_FRAMES } from "./HookV2";
 import { MascotSheet } from "./MascotSheet";
@@ -7,8 +8,22 @@ import { FPS, H, W } from "./theme";
 import { ThumbBurn, ThumbDare, ThumbSplit, ThumbWalk, THUMB_H, THUMB_W } from "./Thumbs";
 import { SheetBeats, SheetChairCast, SheetFaceLib, SheetProportion, SheetThumbTest, SheetTurnaround } from "./character/sheets";
 
+/** Ghép liên tục: Hook → Chương 1 (sẽ nối thêm các chương sau) */
+const Pilot: React.FC = () => (
+  <Series>
+    <Series.Sequence durationInFrames={HOOK_V2_FRAMES}>
+      <HookV2 />
+    </Series.Sequence>
+    <Series.Sequence durationInFrames={CH1_FRAMES}>
+      <Ch1Empire />
+    </Series.Sequence>
+  </Series>
+);
+
 export const Root: React.FC = () => (
   <>
+    <Composition id="Pilot" component={Pilot} durationInFrames={HOOK_V2_FRAMES + CH1_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="Ch1Empire" component={Ch1Empire} durationInFrames={CH1_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="HookV2" component={HookV2} durationInFrames={HOOK_V2_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="Hook" component={Hook} durationInFrames={HOOK_FRAMES} fps={FPS} width={W} height={H} />
     <Still id="MascotSheet" component={MascotSheet} width={W} height={H} />
