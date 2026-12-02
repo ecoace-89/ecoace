@@ -34,7 +34,7 @@ Kênh hoạt hình không lộ mặt, ngôi thứ hai ("You're Blockbuster's CEO
 | Từ đinh / cú đấm | `Slam` (chữ đập) · `Stamp` (mộc cao su) + `useShake` |
 | Số liệu | `Counter` (góc trái trên) · `Pill` · chú thích "*as reported" |
 | Trích sách / nguồn | `Source` (mono, góc trái trên) |
-| Cài chi tiết trả về sau | Đóng băng `Freeze` + khử màu + bút đỏ khoanh "REMEMBER THIS." |
+| Cài chi tiết / chốt sai lầm | Đóng băng `Freeze` + khử màu + `MarkerNote` bút đỏ khoanh ("REMEMBER THIS." Ch1, "THE REAL MISTAKE." Ch4) |
 | Cuối chương | Câu hỏi / chữ to mồi chương sau (vd "WHAT NEXT?") |
 
 ## Phong cách hình

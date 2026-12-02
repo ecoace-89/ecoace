@@ -6,6 +6,7 @@
  * Không vẽ giống người thật — chỉ gợi ý qua trang phục + chú thích.
  */
 import React from "react";
+import { useCurrentFrame } from "remotion";
 import { INK, SKIN } from "./parts";
 
 /** Kẻ cám dỗ / đối thủ — đầu kim cương, vai nhọn, cằm nhọn */
@@ -37,7 +38,9 @@ export const Rival: React.FC<{ s?: number; smirk?: boolean; tie?: string }> = ({
 );
 
 /** Cố vấn / kỹ sư / hội đồng quản trị — khối vuông, xám, khuôn mặt chung */
-export const Board: React.FC<{ s?: number; shade?: string; prop?: "clipboard" | "glasses" | "none" | "hardhat"; grin?: boolean; scream?: boolean }> = ({ s = 1, shade = "#8D93A0", prop = "none", grin = false, scream = false }) => (
+export const Board: React.FC<{ s?: number; shade?: string; prop?: "clipboard" | "glasses" | "none" | "hardhat"; grin?: boolean; scream?: boolean; angry?: boolean }> = ({ s = 1, shade = "#8D93A0", prop = "none", grin = false, scream = false, angry = false }) => {
+  const fr = useCurrentFrame();
+  return (
   <g transform={`scale(${s})`}>
     <ellipse cx={0} cy={2} rx={90} ry={12} fill="#000" opacity={0.18} />
     <rect x={-44} y={-200} width={34} height={192} fill="#5C616D" stroke={INK} strokeWidth={6} />
@@ -51,7 +54,7 @@ export const Board: React.FC<{ s?: number; shade?: string; prop?: "clipboard" | 
     <rect x={-118} y={-372} width={30} height={150} rx={10} fill={shade} stroke={INK} strokeWidth={6} />
     <rect x={88} y={-372} width={30} height={150} rx={10} fill={shade} stroke={INK} strokeWidth={6} />
     {/* đầu vuông + mặt chung */}
-    <rect x={-70} y={-540} width={140} height={150} rx={22} fill={SKIN} stroke={INK} strokeWidth={7} />
+    <rect x={-70} y={-540} width={140} height={150} rx={22} fill={angry ? "#F59A8C" : SKIN} stroke={INK} strokeWidth={7} />
     <rect x={-70} y={-540} width={140} height={34} rx={14} fill="#9AA0AC" stroke={INK} strokeWidth={6} />
     <rect x={-36} y={-470} width={14} height={14} fill={INK} />
     <rect x={22} y={-470} width={14} height={14} fill={INK} />
@@ -64,8 +67,19 @@ export const Board: React.FC<{ s?: number; shade?: string; prop?: "clipboard" | 
         <path d="M-50,-500 L-14,-508 M50,-500 L14,-508" stroke={INK} strokeWidth={6} strokeLinecap="round" />
       </g>
     )}
+    {angry && (
+      <g>
+        <path d="M-50,-496 L-14,-480 M50,-496 L14,-480" stroke={INK} strokeWidth={8} strokeLinecap="round" />
+        {[-1, 1].map((d) => {
+          const t = (fr * 2 + (d + 1) * 10) % 30;
+          return <path key={d} d={`M${d * 86},${-556 - t} q${d * 14},-14 0,-28 q${-d * 14},-14 0,-28`} stroke="#fff" strokeWidth={10} fill="none" strokeLinecap="round" opacity={1 - t / 30} />;
+        })}
+      </g>
+    )}
     {scream ? (
       <ellipse cx={0} cy={-418} rx={22} ry={30} fill="#7A1E2B" stroke={INK} strokeWidth={5} />
+    ) : angry ? (
+      <path d="M-26,-414 Q0,-438 26,-414" stroke={INK} strokeWidth={7} fill="none" strokeLinecap="round" />
     ) : grin ? (
       <path d="M-30,-432 L30,-432 Q26,-402 0,-400 Q-26,-402 -30,-432 Z" fill="#7A1E2B" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
     ) : (
@@ -100,4 +114,5 @@ export const Board: React.FC<{ s?: number; shade?: string; prop?: "clipboard" | 
       </g>
     )}
   </g>
-);
+  );
+};

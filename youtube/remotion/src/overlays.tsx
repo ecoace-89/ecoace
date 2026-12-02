@@ -10,6 +10,8 @@ import { clamp, overlay } from "./stage";
 export const MONO = "'JetBrains Mono', 'DejaVu Sans Mono', monospace";
 export const GOLD = "#F6C445";
 export const GOLD_D = "#C98E1C";
+/** Xanh "dịch vụ online của bạn" (phong bì xanh, Total Access) */
+export const BLUE = "#2F6FD6";
 export const PAL = ["#2F5DA8", "#E63946", "#3BA55C", "#F4A261", "#6C4AB6", "#2A9D8F", "#E9C46A"];
 
 /* ======================= ĐẠO CỤ ======================= */
@@ -229,3 +231,67 @@ export const StoreIcon = () => (
   </g>
 );
 
+
+/* ---------- Đạo cụ dùng chung (chuyển từ Chương 3) ---------- */
+/** Vương miện = đang thắng */
+export const Crown: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M-90,0 L-100,-90 L-50,-40 L0,-110 L50,-40 L100,-90 L90,0 Z" fill={GOLD} stroke={C.ink} strokeWidth={8} strokeLinejoin="round" />
+    <rect x={-92} y={-14} width={184} height={26} rx={6} fill="#E0A82E" stroke={C.ink} strokeWidth={6} />
+    {[-50, 0, 50].map((cx, i) => (
+      <circle key={i} cx={cx} cy={-2} r={8} fill={[C.red, BLUE, C.green][i]} stroke={C.ink} strokeWidth={3} />
+    ))}
+  </g>
+);
+
+/** Hộp DVD chung chung (không bìa phim thật) */
+export const DvdBox: React.FC<{ x: number; y: number; s?: number; c?: string; r?: number }> = ({ x, y, s = 1, c = "#6C4AB6", r = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
+    <rect x={-60} y={-84} width={120} height={168} rx={8} fill={c} stroke={C.ink} strokeWidth={6} />
+    <rect x={-46} y={-70} width={92} height={80} rx={4} fill="#F4A261" stroke={C.ink} strokeWidth={4} />
+    <circle cx={10} cy={-40} r={16} fill="#FFE29A" stroke={C.ink} strokeWidth={3} />
+    <rect x={-46} y={24} width={92} height={14} fill="#fff" opacity={0.7} />
+    <rect x={-46} y={46} width={60} height={10} fill="#fff" opacity={0.5} />
+  </g>
+);
+
+/** Laptop = kinh doanh online */
+export const Laptop: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <rect x={-90} y={-120} width={180} height={120} rx={10} fill="#555" stroke={C.ink} strokeWidth={6} />
+    <rect x={-78} y={-108} width={156} height={96} fill="#9FD3E8" />
+    <rect x={-60} y={-90} width={60} height={14} fill={BLUE} />
+    <rect x={-60} y={-66} width={110} height={10} fill="#fff" />
+    <path d="M-120,0 L120,0 L100,18 L-100,18 Z" fill="#777" stroke={C.ink} strokeWidth={6} strokeLinejoin="round" />
+  </g>
+);
+
+/**
+ * Bút đỏ khoanh vòng + mũi tên + chữ viết tay (đi kèm khung hình đóng băng — "REMEMBER THIS", "THE REAL MISTAKE"…).
+ * Toạ độ màn hình 1920×1080. (cx, cy, rx, ry) = vòng khoanh · (tx, ty) = góc trái-trên của chữ.
+ */
+export const MarkerNote = overlay(({ at, cx, cy, rx, ry, text, tx, ty, from, to }: { at: number; cx: number; cy: number; rx: number; ry: number; text: string[]; tx: number; ty: number; from?: [number, number]; to?: [number, number] }) => {
+  const f = useCurrentFrame() - at;
+  if (f < 0) return null;
+  const p = interpolate(f, [0, 14], [0, 1], { ...clamp, easing: EASE.out });
+  const t = interpolate(f, [12, 20], [0, 1], clamp);
+  const L = 2 * Math.PI * Math.max(rx, ry) * 1.25;
+  // vòng tay vẽ: hơi lệch, nét cuối vượt quá điểm đầu
+  const d = `M${cx + rx * 0.9},${cy - ry * 0.55} C${cx + rx * 1.1},${cy + ry * 0.9} ${cx - rx * 1.1},${cy + ry * 1.05} ${cx - rx},${cy} C${cx - rx * 0.95},${cy - ry * 1.1} ${cx + rx * 0.7},${cy - ry * 1.2} ${cx + rx * 1.05},${cy - ry * 0.2}`;
+  // mũi tên: mặc định từ góc dưới-trái chữ tới mép trên-phải vòng khoanh
+  const [ax, ay] = from ?? [tx + 60, ty + 150];
+  const [ex, ey] = to ?? [cx + rx * 0.75, cy - ry * 0.85];
+  return (
+    <AbsoluteFill>
+      <svg width={1920} height={1080}>
+        <path d={d} fill="none" stroke={C.red} strokeWidth={14} strokeLinecap="round" strokeDasharray={L} strokeDashoffset={L * (1 - p)} />
+        <path d={`M${ax},${ay} Q${(ax + ex) / 2 + 40},${(ay + ey) / 2 - 30} ${ex},${ey}`} stroke={C.red} strokeWidth={12} fill="none" strokeLinecap="round" opacity={t} />
+      </svg>
+      <div style={{ position: "absolute", left: tx, top: ty, fontFamily: "'Comic Sans MS', 'Marker Felt', " + FONT, fontWeight: 900, fontSize: 84, lineHeight: 1.0, color: C.red, transform: `rotate(-6deg) scale(${t})`, transformOrigin: "left bottom", textShadow: "3px 3px 0 #fff", whiteSpace: "nowrap" }}>
+        {text.map((s, i) => (
+          <div key={i}>{s}</div>
+        ))}
+      </div>
+    </AbsoluteFill>
+  );
+});

@@ -490,6 +490,109 @@ LIB.update({"scream": scream, "crickets": crickets, "cheer": cheer, "fanfare": f
             "thunder": thunder, "smash": smash, "flip": flip})
 
 
+# ---------------- bổ sung cho Chương 4 ----------------
+def printer(d=1.0):
+    """máy in hoá đơn: rè rè theo nhịp + tiếng xé giấy cuối"""
+    tt = t(d)
+    buzz = bandpass(noise(d), 1200, 4000) * (0.55 + 0.45 * np.sign(np.sin(2 * np.pi * 22 * tt)))
+    e = np.minimum(1, tt / 0.02) * np.where(tt < 0.8, 1.0, np.exp(-30 * (tt - 0.8)))
+    return norm(mix(buzz * e * 0.7, at(paper(0.18, 12), 0.82, d)), 0.6)
+
+
+def vortex(d=2.6):
+    """hố đen xoáy: gió trầm quay vòng"""
+    tt = t(d)
+    fc = 300 + 250 * np.sin(2 * np.pi * 1.4 * tt)
+    y = lowpass(noise(d), fc) * (0.7 + 0.3 * np.sin(2 * np.pi * 2.8 * tt))
+    hum = np.sin(2 * np.pi * 55 * tt) * 0.25
+    e = np.minimum(1, tt / 0.4) * np.minimum(1, (d - tt) / 0.6)
+    return norm(mix(y * 3, hum) * e, 0.7)
+
+
+def deflate(d=1.4):
+    """bóng bay xì hơi: rít cao độ dao động, nhỏ dần"""
+    tt = t(d)
+    f = 520 + 260 * np.sin(2 * np.pi * 9 * tt) * (1 - tt / d) + 300 * (1 - tt / d)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    tone = np.sign(np.sin(ph)) * 0.3 + np.sin(ph) * 0.5
+    air = bandpass(noise(d), 800, 5000) * 0.35
+    e = np.minimum(1, tt / 0.02) * (1 - tt / d) ** 0.7
+    return norm(bandpass(mix(tone, air) * e, 300, 6000), 0.6)
+
+
+def grumble(d=1.8):
+    """đám đông càu nhàu: nhiều giọng trầm rung, không thành chữ"""
+    tt = t(d)
+    out = np.zeros(len(tt))
+    for k in range(6):
+        f0 = 110 + 25 * k
+        f = f0 + 12 * np.sin(2 * np.pi * (3 + k * 0.7) * tt + k)
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        saw = sum(np.sin(h * ph) / h for h in range(1, 10))
+        am = 0.5 + 0.5 * np.sin(2 * np.pi * (4.3 + k * 0.9) * tt + k * 2) ** 2
+        out += saw * am
+    e = np.minimum(1, tt / 0.15) * np.minimum(1, (d - tt) / 0.4)
+    return norm(bandpass(out * e, 200, 1400), 0.6)
+
+
+def spin(d=0.9):
+    """ghế xoay tít: tiếng vù vù tăng tốc"""
+    tt = t(d)
+    rate = 6 + 20 * tt / d
+    am = 0.5 + 0.5 * np.sin(2 * np.pi * np.cumsum(rate) / SR)
+    y = bandpass(noise(d), 400, 3000) * am
+    e = np.minimum(1, tt / 0.05)
+    return norm(y * e, 0.6)
+
+
+def boing():
+    """lò xo bật: cao độ vọt lên rung rinh"""
+    d = 0.8
+    tt = t(d)
+    f = 180 + 520 * np.minimum(1, tt / 0.08) + 60 * np.sin(2 * np.pi * 14 * tt) * np.exp(-4 * tt)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    return norm(np.sin(ph) * np.exp(-4.5 * tt) + 0.3 * np.sin(2 * ph) * np.exp(-6 * tt), 0.75)
+
+
+def flash():
+    """đèn flash máy ảnh: tách + rít sạc pin"""
+    c = bandpass(noise(0.03), 2000, 8000) * env(int(SR * 0.03), 0.0003, 0.006)
+    whine = sweep(2500, 6000, 0.35, "lin") * np.linspace(0.25, 0, int(SR * 0.35))
+    return norm(mix(c, at(whine, 0.03, 0.4)), 0.6)
+
+
+def radar():
+    """sonar radar: ping trong veo + vọng"""
+    d = 1.2
+    tt = t(d)
+    p = np.sin(2 * np.pi * 1180 * tt) * np.exp(-5 * tt)
+    return norm(mix(p, at(p * 0.35, 0.25, d)), 0.6)
+
+
+def stomp():
+    """bước chân khủng long: dộng trầm + rung đất"""
+    d = 1.3
+    body = sweep(70, 30, d) * env(int(SR * d), 0.004, 0.5)
+    rum = lowpass(noise(d), 120) * env(int(SR * d), 0.01, 0.6) * 4
+    thud = lowpass(noise(0.06), 600) * env(int(SR * 0.06), 0.001, 0.03)
+    return norm(mix(body, rum, thud * 0.8), 0.9)
+
+
+def screech(d=0.9):
+    """lốp xe rít khi quay đầu"""
+    tt = t(d)
+    f = 1700 + 300 * np.sin(2 * np.pi * 5 * tt)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    tone = np.sin(ph) * 0.5 + np.sin(2.01 * ph) * 0.3
+    hiss = bandpass(noise(d), 1500, 6000) * 0.5
+    e = np.minimum(1, tt / 0.04) * np.minimum(1, (d - tt) / 0.25)
+    return norm(mix(tone, hiss) * e, 0.6)
+
+
+LIB.update({"printer": printer, "vortex": vortex, "deflate": deflate, "grumble": grumble, "spin": spin,
+            "boing": boing, "flash": flash, "radar": radar, "stomp": stomp, "screech": screech})
+
+
 def write(name, x):
     x = np.clip(x, -1, 1)
     # fade-out 10ms chống tiếng bụp

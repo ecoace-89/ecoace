@@ -15,11 +15,9 @@ import { Cloud, FilmLook, HQTower, OfficeInterior, rnd, Sky, Skyline, Storefront
 import { Ant, Elephant } from "./character/Animals";
 import { Board } from "./character/Cast";
 import { Hand } from "./character/parts";
-import { Bubble, ChapterCard, Coin, Counter, GOLD, MONO, NameTag, PAL, Pill, Rays, StoreIcon, VhsBox } from "./overlays";
+import { BLUE, Bubble, ChapterCard, Coin, Counter, Crown, DvdBox, GOLD, Laptop, MONO, NameTag, PAL, Pill, Rays, StoreIcon, VhsBox } from "./overlays";
 import { CH3_SFX } from "./Sfx";
 import { chapterFrames, ChapterTrack, clamp, Line, Me, overlay, Seat, Slam, Svg } from "./stage";
-
-const BLUE = "#2F6FD6";
 
 /* ======================= ĐẠO CỤ ======================= */
 
@@ -45,36 +43,6 @@ const Mailbox: React.FC<{ x: number; y: number; fill?: number; s?: number; open?
     <path d="M-60,-120 L-60,-170 Q-60,-200 -30,-200 L50,-200 Q60,-200 60,-170 L60,-120 Z" fill="#9AA0AC" stroke={C.ink} strokeWidth={6} />
     {open && <path d="M-60,-120 L-90,-100 L-90,-150 L-60,-170" fill="#7C828E" stroke={C.ink} strokeWidth={5} />}
     <rect x={56} y={-190} width={10} height={40} fill={C.red} stroke={C.ink} strokeWidth={3} />
-  </g>
-);
-
-const Crown: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d="M-90,0 L-100,-90 L-50,-40 L0,-110 L50,-40 L100,-90 L90,0 Z" fill={GOLD} stroke={C.ink} strokeWidth={8} strokeLinejoin="round" />
-    <rect x={-92} y={-14} width={184} height={26} rx={6} fill="#E0A82E" stroke={C.ink} strokeWidth={6} />
-    {[-50, 0, 50].map((cx, i) => (
-      <circle key={i} cx={cx} cy={-2} r={8} fill={[C.red, BLUE, C.green][i]} stroke={C.ink} strokeWidth={3} />
-    ))}
-  </g>
-);
-
-const DvdBox: React.FC<{ x: number; y: number; s?: number; c?: string; r?: number }> = ({ x, y, s = 1, c = "#6C4AB6", r = 0 }) => (
-  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
-    <rect x={-60} y={-84} width={120} height={168} rx={8} fill={c} stroke={C.ink} strokeWidth={6} />
-    <rect x={-46} y={-70} width={92} height={80} rx={4} fill="#F4A261" stroke={C.ink} strokeWidth={4} />
-    <circle cx={10} cy={-40} r={16} fill="#FFE29A" stroke={C.ink} strokeWidth={3} />
-    <rect x={-46} y={24} width={92} height={14} fill="#fff" opacity={0.7} />
-    <rect x={-46} y={46} width={60} height={10} fill="#fff" opacity={0.5} />
-  </g>
-);
-
-const Laptop: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <rect x={-90} y={-120} width={180} height={120} rx={10} fill="#555" stroke={C.ink} strokeWidth={6} />
-    <rect x={-78} y={-108} width={156} height={96} fill="#9FD3E8" />
-    <rect x={-60} y={-90} width={60} height={14} fill={BLUE} />
-    <rect x={-60} y={-66} width={110} height={10} fill="#fff" />
-    <path d="M-120,0 L120,0 L100,18 L-100,18 Z" fill="#777" stroke={C.ink} strokeWidth={6} strokeLinejoin="round" />
   </g>
 );
 
