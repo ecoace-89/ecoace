@@ -4,6 +4,7 @@ import { Ch1Empire, CH1_FRAMES } from "./Ch1Empire";
 import { Ch2Meeting, CH2_FRAMES } from "./Ch2Meeting";
 import { Ch3Comeback, CH3_FRAMES } from "./Ch3Comeback";
 import { Ch4Mistake, CH4_FRAMES } from "./Ch4Mistake";
+import { Ch5Fall, CH5_FRAMES } from "./Ch5Fall";
 import { Hook, HOOK_FRAMES } from "./Hook";
 import { HookV2, HOOK_V2_FRAMES } from "./HookV2";
 import { MascotSheet } from "./MascotSheet";
@@ -29,12 +30,16 @@ const Pilot: React.FC = () => (
     <Series.Sequence durationInFrames={CH4_FRAMES}>
       <Ch4Mistake />
     </Series.Sequence>
+    <Series.Sequence durationInFrames={CH5_FRAMES}>
+      <Ch5Fall />
+    </Series.Sequence>
   </Series>
 );
 
 export const Root: React.FC = () => (
   <>
-    <Composition id="Pilot" component={Pilot} durationInFrames={HOOK_V2_FRAMES + CH1_FRAMES + CH2_FRAMES + CH3_FRAMES + CH4_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="Pilot" component={Pilot} durationInFrames={HOOK_V2_FRAMES + CH1_FRAMES + CH2_FRAMES + CH3_FRAMES + CH4_FRAMES + CH5_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="Ch5Fall" component={Ch5Fall} durationInFrames={CH5_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="Ch4Mistake" component={Ch4Mistake} durationInFrames={CH4_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="Ch3Comeback" component={Ch3Comeback} durationInFrames={CH3_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="Ch2Meeting" component={Ch2Meeting} durationInFrames={CH2_FRAMES} fps={FPS} width={W} height={H} />

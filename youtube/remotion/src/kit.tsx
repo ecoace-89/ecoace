@@ -1,5 +1,6 @@
 import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { talkOpen } from "./character/parts";
 import { C, FONT, H, W } from "./theme";
 
 /** Khung SVG full màn hình 1920x1080 */
@@ -102,7 +103,7 @@ export const YearTag: React.FC<{ year: string; light?: boolean }> = ({ year, lig
 };
 
 /** Nhân vật phụ chibi (cùng phong cách với YOU, không cà vạt) */
-export const Extra: React.FC<{ x: number; y: number; s?: number; shirt?: string; bob?: number; walk?: number; hair?: boolean; glasses?: boolean; hairColor?: string; mood?: "calm" | "angry" | "happy" | "panic"; cross?: boolean }> = ({
+export const Extra: React.FC<{ x: number; y: number; s?: number; shirt?: string; bob?: number; walk?: number; hair?: boolean; glasses?: boolean; hairColor?: string; mood?: "calm" | "angry" | "happy" | "panic"; cross?: boolean; talk?: boolean; gesture?: "explain" | "wave" | "point" }> = ({
   x,
   y,
   s = 1,
@@ -114,13 +115,21 @@ export const Extra: React.FC<{ x: number; y: number; s?: number; shirt?: string;
   hairColor = "#5A3B2A",
   mood = "calm",
   cross = false,
+  talk = false,
+  gesture,
 }) => {
   const sw = Math.sin(walk) * 14;
+  const fr0 = useCurrentFrame();
+  const g1 = Math.sin(fr0 * 0.35) * 22;
+  const g2 = Math.sin(fr0 * 0.35 + 2) * 22;
+  const wv = Math.sin(fr0 * 0.6) * 22;
   // khoanh tay: cẳng tay vắt ngang ngực, tay phải nằm trên
-  const armL = cross ? "M-48,-180 Q-80,-116 40,-128" : `M-48,-180 Q${-72 + sw},-140 ${-64 + sw},-104`;
-  const armR = cross ? "M48,-180 Q80,-124 -40,-144" : `M48,-180 Q${72 - sw},-140 ${64 - sw},-104`;
-  const hL: [number, number] = cross ? [40, -128] : [-64 + sw, -102];
-  const hR: [number, number] = cross ? [-40, -144] : [64 - sw, -102];
+  // cử chỉ tay: khoanh tay > giải thích / vẫy / chỉ > tay buông (đung đưa khi đi)
+  const hL: [number, number] = cross ? [40, -128] : gesture === "explain" ? [-44, -150 + g1] : [-64 + sw, -102];
+  const hR: [number, number] = cross ? [-40, -144] : gesture === "explain" ? [44, -150 + g2] : gesture === "wave" ? [92 + wv, -300] : gesture === "point" ? [150, -200] : [64 - sw, -102];
+  const armL = cross ? "M-48,-180 Q-80,-116 40,-128" : gesture === "explain" ? `M-48,-180 Q-96,-130 ${hL[0]},${hL[1]}` : `M-48,-180 Q${-72 + sw},-140 ${-64 + sw},-104`;
+  const armR = cross ? "M48,-180 Q80,-124 -40,-144" : gesture ? `M48,-180 Q${gesture === "explain" ? 96 : 116},${gesture === "wave" ? -210 : -150} ${hR[0]},${hR[1]}` : `M48,-180 Q${72 - sw},-140 ${64 - sw},-104`;
+  const tp = talk ? talkOpen(fr0) : 0;
   const fr = useCurrentFrame();
   return (
     <g transform={`translate(${x} ${y + bob}) scale(${s * 0.8})`}>
@@ -180,10 +189,11 @@ export const Extra: React.FC<{ x: number; y: number; s?: number; shirt?: string;
           <line x1={-8} y1={-284} x2={8} y2={-284} />
         </g>
       )}
-      {mood === "calm" && <path d="M-14,-244 Q0,-234 14,-244" stroke={C.ink} strokeWidth={6} fill="none" strokeLinecap="round" />}
-      {mood === "angry" && <path d="M-22,-236 Q0,-252 22,-236" stroke={C.ink} strokeWidth={7} fill="none" strokeLinecap="round" />}
-      {mood === "happy" && <path d="M-28,-250 Q0,-250 28,-250 Q24,-216 0,-214 Q-24,-216 -28,-250 Z" fill="#7A1E2B" stroke={C.ink} strokeWidth={5} strokeLinejoin="round" />}
-      {mood === "panic" && <ellipse cx={0} cy={-238} rx={12} ry={16} fill="#7A1E2B" stroke={C.ink} strokeWidth={5} />}
+      {tp > 0.2 && <ellipse cx={0} cy={-240} rx={15} ry={5 + 14 * tp} fill="#7A1E2B" stroke={C.ink} strokeWidth={5} />}
+      {tp <= 0.2 && mood === "calm" && <path d="M-14,-244 Q0,-234 14,-244" stroke={C.ink} strokeWidth={6} fill="none" strokeLinecap="round" />}
+      {tp <= 0.2 && mood === "angry" && <path d="M-22,-236 Q0,-252 22,-236" stroke={C.ink} strokeWidth={7} fill="none" strokeLinecap="round" />}
+      {tp <= 0.2 && mood === "happy" && <path d="M-28,-250 Q0,-250 28,-250 Q24,-216 0,-214 Q-24,-216 -28,-250 Z" fill="#7A1E2B" stroke={C.ink} strokeWidth={5} strokeLinejoin="round" />}
+      {tp <= 0.2 && mood === "panic" && <ellipse cx={0} cy={-238} rx={12} ry={16} fill="#7A1E2B" stroke={C.ink} strokeWidth={5} />}
     </g>
   );
 };

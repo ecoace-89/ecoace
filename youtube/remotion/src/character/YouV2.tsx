@@ -10,7 +10,7 @@
  */
 import React, { useId } from "react";
 import { C } from "../theme";
-import { Brow, Brows, EyePair, Eyes, Hand, HandStyle, INK, LINE, Mouth, MouthShape, SKIN, SKIN_SH, Symbol, Symbols } from "./parts";
+import { Brow, Brows, EyePair, Eyes, Hand, HandStyle, INK, LINE, Mouth, MouthShape, SKIN, SKIN_SH, Symbol, Symbols, talkMouth } from "./parts";
 
 export type Era = "1975" | "1990" | "2000" | "2007";
 export type BodyPose =
@@ -41,6 +41,11 @@ type Props = {
   scale?: number;
   shadow?: boolean;
   view?: View;
+  /** đang nói: miệng mấp máy theo nhịp âm tiết */
+  talk?: boolean;
+  /** cử chỉ: trộn tay giữa `pose` và `pose2` theo `mix` 0..1 (cùng kiểu đứng/ngồi) */
+  pose2?: BodyPose;
+  mix?: number;
 };
 
 /* --------- trang phục theo thời đại (phần THAY ĐỔI) --------- */
@@ -61,7 +66,7 @@ type Arm = { e: Pt; h: Pt; hand?: HandStyle; front?: boolean };
 
 const isSeated = (p: BodyPose) => p.startsWith("seat");
 
-export const YouV2: React.FC<Props> = ({ face, pose = "stand", era = "2000", blink = 0, headTilt = 0, frame = 0, scale = 1, shadow = true, view = "front" }) => {
+export const YouV2: React.FC<Props> = ({ face, pose = "stand", era = "2000", blink = 0, headTilt = 0, frame = 0, scale = 1, shadow = true, view = "front", talk = false, pose2, mix = 0 }) => {
   const tq = view === "threeQuarter";
   const pf = view === "profile";
   const uid = useId().replace(/:/g, "");
@@ -109,7 +114,15 @@ export const YouV2: React.FC<Props> = ({ face, pose = "stand", era = "2000", bli
     A.fistPump = [{ e: [-10, s + 96], h: [40, s + 150], hand: "fist" }, { e: [40, s - 10], h: [50, s - 110], hand: "fist" }];
     A.shrug = [{ e: [-40, s + 70], h: [-70, s + 14], hand: "palmUp" }, { e: [50, s + 70], h: [96, s + 14], hand: "palmUp" }];
   }
-  const [aL, aR] = A[pose];
+  const lerpArm = (a: Arm, b: Arm, m: number): Arm => ({
+    e: [a.e[0] + (b.e[0] - a.e[0]) * m, a.e[1] + (b.e[1] - a.e[1]) * m],
+    h: [a.h[0] + (b.h[0] - a.h[0]) * m, a.h[1] + (b.h[1] - a.h[1]) * m],
+    hand: m < 0.5 ? a.hand : b.hand,
+    front: m < 0.5 ? a.front : b.front,
+  });
+  const m = Math.max(0, Math.min(1, mix));
+  const [aL, aR] = pose2 && m > 0 ? ([lerpArm(A[pose][0], A[pose2][0], m), lerpArm(A[pose][1], A[pose2][1], m)] as [Arm, Arm]) : A[pose];
+  const mouth = talk ? talkMouth(face.mouth, frame) : face.mouth;
   // tay xa luôn nằm sau thân ở góc nghiêng hẳn
   if (pf) aL.front = false;
 
@@ -305,11 +318,11 @@ export const YouV2: React.FC<Props> = ({ face, pose = "stand", era = "2000", bli
           <EyePair type={face.eyes} look={face.look} lookY={face.lookY} pupil={face.pupil} blink={blink} />
           <Brows type={face.brow} />
           {!pf && <path d="M-3,18 Q6,24 -1,28" stroke={SKIN_SH} strokeWidth={5} fill="none" strokeLinecap="round" />}
-          {!pf && <MouthShape type={face.mouth} />}
+          {!pf && <MouthShape type={mouth} />}
         </g>
         {pf && (
           <g transform="translate(58 0) scale(0.55 1)">
-            <MouthShape type={face.mouth} />
+            <MouthShape type={mouth} />
           </g>
         )}
         {E.glasses && pf && (

@@ -599,7 +599,7 @@ const D14 = () => {
           {[0, 1, 2].map((i) => (
             <Guest key={i} i={i} x={interpolate(f, [8, 75], [760 - i * 150, 300 - i * 150], clamp)} y={1000} s={0.95} walk={f * 0.45 + i} />
           ))}
-          <Me x={1380} y={1000} s={0.9} face={{ brow: "neutral", eyes: "happy", mouth: "smile" }} tilt={Math.sin(f * 0.35) * 8} pose="stand" />
+          <Me x={1380} y={1000} s={0.9} face={{ brow: "neutral", eyes: "happy", mouth: "smile" }} tilt={Math.sin(f * 0.35) * 8} pose="stand" pose2="shrug" mix={interpolate(f, [4, 12, 38, 48], [0, 0.45, 0.45, 0], clamp)} talk={f > 6 && f < 40} />
           <Bubble x={1500} y={300} text="Thanks… but no." t={f - 6} w={430} size={44} tail="left" />
         </Layer>
       </Camera>
@@ -623,7 +623,7 @@ const D15 = () => {
           {says.map((t, i) => (
             <g key={i}>
               <g transform={`translate(${260 + i * 350} ${960 + Math.abs(Math.sin(f * 0.3 + i)) * -10}) scale(0.72)`}>
-                <Board shade={shades[i]} prop={i % 2 ? "glasses" : "none"} />
+                <Board shade={shades[i]} prop={i % 2 ? "glasses" : "none"} talk={f > 6 + i * 8 && f < 24 + i * 8} />
               </g>
               <Bubble x={260 + i * 350} y={470} text={t} t={f - 6 - i * 8} w={t.length > 6 ? 280 : 210} size={42} />
             </g>

@@ -593,6 +593,81 @@ LIB.update({"printer": printer, "vortex": vortex, "deflate": deflate, "grumble":
             "boing": boing, "flash": flash, "radar": radar, "stomp": stomp, "screech": screech})
 
 
+# ---------------- bổ sung cho Chương 5 ----------------
+def carpass(d=1.1):
+    """xe vụt qua: tiếng động cơ + gió, cao độ hạ (Doppler)"""
+    tt = t(d)
+    f = 180 * (0.62 + 0.38 * (1 - np.tanh((tt - d * 0.45) * 7)))
+    eng = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.5 + np.sin(2 * np.pi * np.cumsum(f * 2.02) / SR) * 0.25
+    wind = bandpass(noise(d), 300, 3500)
+    bell = np.exp(-((tt - d * 0.45) / (d * 0.2)) ** 2)
+    return norm(mix(eng, wind * 0.8) * bell, 0.75)
+
+
+def backup(n=4, gap=0.5):
+    """còi lùi xe: bíp bíp đều"""
+    beep = np.sin(2 * np.pi * 1150 * t(0.22)) * env(int(SR * 0.22), 0.005, 0.5, 1.0)
+    out = np.zeros(int(SR * gap * n))
+    for i in range(n):
+        out += at(beep, i * gap, gap * n)
+    return norm(out, 0.5)
+
+
+def zap():
+    """tia sáng phóng: quét cao độ lên + lấp lánh"""
+    d = 0.35
+    z = sweep(400, 3200, d) * env(int(SR * d), 0.01, 0.3)
+    fizz = highpass(noise(d), 3000) * env(int(SR * d), 0.005, 0.12) * 0.4
+    return norm(mix(z, fizz), 0.6)
+
+
+def tvon():
+    """TV bật: tách + vo ve CRT"""
+    d = 0.8
+    clk = bandpass(noise(0.03), 1500, 7000) * env(int(SR * 0.03), 0.0003, 0.01)
+    hum = (np.sin(2 * np.pi * 15000 * t(d)) * 0.15 + sweep(60, 120, d) * 0.4) * env(int(SR * d), 0.02, 0.6)
+    return norm(mix(clk * 1.4, hum), 0.7)
+
+
+def crack():
+    """kính / bảng nứt toác"""
+    d = 0.6
+    a = bandpass(noise(d), 1800, 9000) * env(int(SR * d), 0.0005, 0.12)
+    grains = np.zeros(int(SR * d))
+    for _ in range(18):
+        g = bandpass(noise(0.02), 2500, 8000) * env(int(SR * 0.02), 0.0002, 0.006)
+        grains += at(g, rng.uniform(0.02, 0.45), d) * rng.uniform(0.3, 0.8)
+    return norm(mix(a, grains), 0.85)
+
+
+def gavel():
+    """búa toà: gõ gỗ đanh + vang phòng"""
+    d = 0.9
+    knock = bandpass(noise(0.05), 400, 2500) * env(int(SR * 0.05), 0.0003, 0.02)
+    body = (np.sin(2 * np.pi * 220 * t(d)) + 0.5 * np.sin(2 * np.pi * 530 * t(d))) * env(int(SR * d), 0.001, 0.12)
+    room = lowpass(noise(d), 700) * env(int(SR * d), 0.01, 0.5) * 0.3
+    return norm(mix(knock * 2, body, room), 0.9)
+
+
+def powerdown(d=1.2):
+    """cúp điện: tiếng ù hạ cao độ rồi tắt"""
+    tt = t(d)
+    f = 240 * (1 - tt / d) ** 1.5 + 30
+    hum = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.6 + np.sin(2 * np.pi * np.cumsum(f * 3) / SR) * 0.2
+    return norm(hum * np.minimum(1, (d - tt) / 0.3) * env(len(tt), 0.005, d, 1.5), 0.6)
+
+
+def shutter():
+    """màn trập máy ảnh: tách–tách"""
+    a = bandpass(noise(0.015), 2500, 9000) * env(int(SR * 0.015), 0.0002, 0.004)
+    b = bandpass(noise(0.025), 1200, 6000) * env(int(SR * 0.025), 0.0002, 0.006)
+    return norm(mix(a, at(b, 0.06, 0.1)), 0.75)
+
+
+LIB.update({"carpass": carpass, "backup": backup, "zap": zap, "tvon": tvon, "crack": crack,
+            "gavel": gavel, "powerdown": powerdown, "shutter": shutter})
+
+
 def write(name, x):
     x = np.clip(x, -1, 1)
     # fade-out 10ms chống tiếng bụp

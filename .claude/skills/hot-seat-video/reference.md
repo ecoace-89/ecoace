@@ -16,18 +16,19 @@ Chromium đã cấu hình trong `remotion.config.ts`. Kiểm tra âm: `ffprobe` 
 |---|---|
 | `theme.ts` | `C` (ink #1F1D2B, red #E63946, navy, store #2F5DA8, storeYellow #F6C445, envelope, green), `FONT`, W 1920, H 1080, FPS 30 |
 | `camera.tsx` | `Camera keys={[[f,{x,y,z,r?},EASE.*],…]} shake` · `Layer depth` (<1 xa, >1 tiền cảnh) · `EASE` smooth/out/in/crash/linear · `useShake(at,power,dur)` |
-| `stage.tsx` | `Svg bg` (tự tách overlay HTML) · `overlay(Comp)` · `Seat x y heat face pose tilt blink s` · `Me x y face pose s flip view era tilt blink` · `Slam text at size y color rot` · `clamp` · `Line` · `ChapterTrack` · `chapterFrames` |
+| `stage.tsx` | `Svg bg` (tự tách overlay HTML) · `overlay(Comp)` · `Seat x y heat face pose tilt blink s talk pose2 mix` · `Me x y face pose s flip view era tilt blink talk pose2 mix` · `Slam text at size y color rot` · `clamp` · `Line` · `ChapterTrack` · `chapterFrames` |
 | `overlays.tsx` | `ChapterCard num title at out` · `FootPlate x y name role t` (SVG) · `Bubble x y text t w size tail` (SVG) · `Source text at` · `NameTag name sub` · `Counter value label sub` · `LateYear year at` · `Rewind from to dur` · `Stamp text at` · `Pill text x y at bg color size rot` · `Coin` · `Rays` · `VhsBox` · `GlobeIcon` · `StoreIcon` · `Crown x y s` · `Laptop x y s` · `DvdBox x y s c r` · `MarkerNote at cx cy rx ry text[] tx ty from? to?` (bút đỏ khoanh, dùng với khung đóng băng) · `GOLD`, `BLUE`, `MONO`, `PAL` |
 | `HotSeat.tsx` | `HotSeat question options=[{label,sub,color},…] dur face heat=[a,b]` |
-| `kit.tsx` | `Subtitle` · `YearTag` · `Extra x y s shirt hair glasses hairColor walk bob mood(calm/angry/happy/panic) cross` (`cross` = khoanh tay) · `Envelope x y r s color` (đỏ = startup, xanh `#2F6FD6` = dịch vụ của bạn) · `useBlink` |
+| `kit.tsx` | `Subtitle` · `YearTag` · `Extra x y s shirt hair glasses hairColor walk bob mood(calm/angry/happy/panic) cross talk gesture(explain/wave/point)` (`cross` = khoanh tay; `point` = tay phải giơ ra trước ~(150,−200)·0,8s, cầm điện thoại/đưa xu) · `Envelope x y r s color` (đỏ = startup, xanh `#2F6FD6` = dịch vụ của bạn) · `useBlink` |
 | `world.tsx` | `Sky night` · `Cloud` · `Skyline` · `HQTower` · `OfficeInterior frame night` · `CeoDesk y` · `Storefront x lit i` (gốc 0..400, đáy y=740) · `Street frame litFrac queue count` · `FilmLook tone vignette` · `rnd(i,seed)` |
 | `character/YouV2.tsx` | `YouV2 face pose era view headTilt blink frame` · `BEATS` · `Face = {brow, eyes, mouth, symbols?, look?, lookY?, pupil?}` |
-| `character/parts.tsx` | Brow: neutral raised angry worried skeptical smug · Eyes: normal wide squint happy halfLid dollar · Mouth: flat smile grin smirk o frown wavy shout puff · Symbol: sweat vein fear sparkle blush steam tears · `Hand x y angle(rad) style(open/fist/point/palmUp) s` |
+| `character/parts.tsx` | `talkOpen(frame)` / `talkMouth(base, frame)` (chu kỳ mấp máy miệng) · Brow: neutral raised angry worried skeptical smug · Eyes: normal wide squint happy halfLid dollar · Mouth: flat smile grin smirk o frown wavy shout puff · Symbol: sweat vein fear sparkle blush steam tears · `Hand x y angle(rad) style(open/fist/point/palmUp) s` |
 | `character/Chair.tsx` | `RedChair heat frame s` (gốc = sàn, lưng ghế cao ~560) |
-| `character/Cast.tsx` | `Rival` · `Board shade prop(clipboard/glasses/hardhat/none) grin scream angry` (cao ~540; `scream` = mắt tròn trợn + miệng O; `angry` = mặt đỏ, mày chau, bốc hơi) |
+| `character/Cast.tsx` | `Rival` · `Board shade prop(clipboard/glasses/hardhat/none) grin scream angry talk` (cao ~540; `scream` = mắt tròn trợn + miệng O; `angry` = mặt đỏ, mày chau, bốc hơi) |
 | `character/Animals.tsx` | `Elephant x y s f` (voi đeo cà vạt đỏ = bạn, quay trái; lật bằng `scale(-1 1)`) · `Ant x y s f look sweat` (kiến đeo ba lô phong bì đỏ = startup, quay phải) |
-| `Sfx.tsx` | `Cue = [frame, tên, volume, ghi chú]` · `HOOK_SFX`, `CH1_SFX`…`CH4_SFX` |
-| `Ch1Empire.tsx` … `Ch4Mistake.tsx` | Mẫu chương hoàn chỉnh để sao chép cấu trúc. Ch3: House, Mailbox, `Step` overlay. Ch4: Bill, Flame, Safe, MoneyBag, StormCloud, EnvelopeRex; đèn rọi bằng `clipPath` (F16); bản đồ + mũi tên quay đầu + `Freeze`/`MarkerNote` (F19–F20) |
+| `geo.ts` | `WORLD` (đa giác lục địa phác hoạ, [kinh, vĩ]; `WORLD[0]` = Bắc Mỹ) · `smoothPath(pts)` (đường cong khép kín) |
+| `Sfx.tsx` | `Cue = [frame, tên, volume, ghi chú]` · `HOOK_SFX`, `CH1_SFX`…`CH5_SFX` |
+| `Ch1Empire.tsx` … `Ch5Fall.tsx` | Mẫu chương hoàn chỉnh để sao chép cấu trúc. Ch3: House, Mailbox, `Step` overlay. Ch4: Bill, Flame, Safe, MoneyBag, StormCloud, EnvelopeRex; đèn rọi bằng `clipPath` (F16); bản đồ + mũi tên quay đầu + `Freeze`/`MarkerNote` (F19–F20). Ch5: `Car` (xe nhìn ngang, `open` = mui trần, `spin` âm = đi lùi), `Kiosk` đỏ, bảng gãy đôi bằng 2 `clipPath` (G05), bản đồ chấm tắt dần + vòng radar (G08), polaroid (G10) |
 
 ## Tư thế YOU (`BodyPose`)
 stand · point · shrug · fistPump · armsCrossed · holdPaper · seatLeanBack (ngả lưng, tay sau gáy) · seatForward (nhoài, chống cằm) · seatHeadHands (ôm đầu) · seatRub (xoa tay) · seatSlump (sụp, che mặt).
@@ -44,10 +45,16 @@ stand · point · shrug · fistPump · armsCrossed · holdPaper · seatLeanBack 
 | cta | shrug | skeptical / normal / smirk | 0 |
 | win | fistPump | smug / happy / grin + blush, sparkle | 0 |
 
+## Diễn xuất khi nói (tay chân + miệng)
+- Nhân vật **trên hình** đang nói (trong khung bóng thoại hoặc khi lời dẫn là lời của họ): bật `talk` đúng khoảng frame nói, vd `talk={f > 6 && f < 40}`. YOU/Board/Extra đều có.
+- Tay: YOU dùng `pose` → `pose2` với `mix` 0..1 (nội suy khuỷu + bàn tay), vd chỉ tay nhịp nhàng `pose="point" pose2="stand" mix={Math.max(0, Math.sin(f*0.45))*0.3}`; Extra dùng `gesture` (explain = hai tay đưa lên xuống, wave, point).
+- Lời dẫn chuyện ở ngoài khung → YOU **không** mấp máy theo lời dẫn. Khớp môi thật theo giọng đọc: làm sau khi có file voice (lấy biên độ âm thanh điều khiển `talkOpen`).
+- Tránh để tay/micro che miệng đang nói; người nhỏ hơn ~0,6 thì miệng gần như không thấy, thêm cử chỉ tay thay vào.
+
 ## Bố cục màn hình (1920×1080)
 - Đáy ~140 px: phụ đề (2 dòng tối đa).
 - Góc phải trên: `YearTag` · góc trái trên: `Counter` / `Source` / đồng hồ.
-- Thẻ tên người thật: trên đầu nhân vật, đi theo máy quay.
+- Thẻ tên người thật: trên đầu nhân vật, đi theo máy quay. Thẻ địa danh khi máy push-in mạnh: đặt `FootPlate` **ngoài** `Camera` (lower-third, y≈800) để không trôi khỏi khung.
 - Ngồi chuẩn: `Seat x={960} y={830}`; bàn `CeoDesk y={900}`.
 - `ChapterCard` nằm giữa-trái (y≈460–680): cảnh mở chương phải để vùng đó là nền trống (vd mở máy trên bầu trời rồi tilt xuống).
 - Camera `y` = điểm thế giới nằm giữa màn hình: toạ độ màn hình = (y_thế_giới − cam.y)·z + 540.
@@ -57,7 +64,7 @@ stand · point · shrug · fistPump · armsCrossed · holdPaper · seatLeanBack 
 - Khung đóng băng cuối chương: chừa ≥ 20 frame sau khi `MarkerNote` hiện đủ chữ (chữ đầy đủ ở `at + 20`).
 
 ## Âm thanh có sẵn (`public/sfx`)
-hit_low · boom · impact · whoosh · whoosh_long · whip · pop · pop_hi · tick · click · ticktock · street · door_slam · steps · run · paper · paper_tear · slide · wahwah · ding · riser · stamp · crackle · scratch · clunk · drone · rewind · vault · sparkle · coins · tap · freeze · marker · snap · pfft · trumpet · modem · scream · crickets · cheer · fanfare · thunder · smash · flip · printer · vortex · deflate · grumble · spin · boing · flash · radar · stomp · screech.
+hit_low · boom · impact · whoosh · whoosh_long · whip · pop · pop_hi · tick · click · ticktock · street · door_slam · steps · run · paper · paper_tear · slide · wahwah · ding · riser · stamp · crackle · scratch · clunk · drone · rewind · vault · sparkle · coins · tap · freeze · marker · snap · pfft · trumpet · modem · scream · crickets · cheer · fanfare · thunder · smash · flip · printer · vortex · deflate · grumble · spin · boing · flash · radar · stomp · screech · carpass · backup · zap · tvon · crack · gavel · powerdown · shutter.
 Âm lượng gợi ý: nhấn mạnh 0,6–0,9 · nền/tiếng nhỏ 0,2–0,4 (chừa chỗ cho giọng đọc). `wahwah` to, nên để ≤0,22.
 
 ## Mẫu một shot

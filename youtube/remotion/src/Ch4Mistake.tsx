@@ -361,7 +361,7 @@ const F05 = () => {
         <Layer>
           {[400, 680, 960, 1240, 1520].map((x, i) => (
             <g key={i} transform={`translate(${x} ${980 + Math.sin(f * 0.5 + i) * 3})`}>
-              <Board s={0.9} angry shade={["#7C828E", "#8D93A0", "#6E7480", "#9AA0AC", "#7C828E"][i]} prop={i === 1 ? "glasses" : "none"} />
+              <Board s={0.9} angry talk={i === 2 && f > 20 && f < 44} shade={["#7C828E", "#8D93A0", "#6E7480", "#9AA0AC", "#7C828E"][i]} prop={i === 1 ? "glasses" : "none"} />
             </g>
           ))}
           <rect x={160} y={760} width={1600} height={50} rx={12} fill="#7A4E2D" stroke={C.ink} strokeWidth={8} />
@@ -413,8 +413,8 @@ const F07 = () => {
           <path d="M1060,-600 L860,1700" stroke={C.ink} strokeWidth={10} />
         </Layer>
         <Layer>
-          <Me x={520} y={1000} s={0.9} view="threeQuarter" pose="point" face={{ brow: "angry", eyes: "normal", mouth: "shout", symbols: ["vein"] }} />
-          <Extra x={1420} y={1010} s={1.45} shirt={ICAHN.shirt} hair={ICAHN.hair} hairColor={ICAHN.hairColor} glasses={ICAHN.glasses} mood="angry" cross />
+          <Me x={520} y={1000} s={0.9} view="threeQuarter" pose="point" pose2="stand" mix={f < 44 ? Math.max(0, Math.sin(f * 0.45)) * 0.3 : 0.15} talk={f > 4 && f < 44} face={{ brow: "angry", eyes: "normal", mouth: f < 44 ? "frown" : "shout", symbols: ["vein"] }} />
+          <Extra x={1420} y={1010} s={1.45} shirt={ICAHN.shirt} hair={ICAHN.hair} hairColor={ICAHN.hairColor} glasses={ICAHN.glasses} mood="angry" cross talk={f > 46 && f < 84} />
           <MoneyBag x={bx} y={760} s={1.0} r={Math.sin(f * 0.16) * 14} />
           {/* tia điện giữa hai người */}
           <polyline points={`700,560 ${780 + Math.sin(f) * 10},520 ${840},590 ${900 + Math.cos(f * 1.3) * 12},530 960,580 ${1020},520 ${1090 + Math.sin(f * 1.7) * 10},590 1160,540 1230,580`} fill="none" stroke="#FFE066" strokeWidth={10} strokeLinejoin="round" opacity={f % 4 < 2 ? 1 : 0.5} />
@@ -533,10 +533,10 @@ const F10 = () => {
         </Layer>
         <Layer>
           <g transform={`translate(380 ${1000 + Math.sin(f * 0.9) * 4})`}>
-            <Board s={0.85} angry prop="glasses" />
+            <Board s={0.85} angry prop="glasses" talk={f > 6 && f < 30} />
           </g>
           <g transform={`translate(1540 ${1000 + Math.sin(f * 0.9 + 2) * 4})`}>
-            <Board s={0.85} angry shade="#7C828E" prop="clipboard" />
+            <Board s={0.85} angry shade="#7C828E" prop="clipboard" talk={f > 16 && f < 46} />
           </g>
           <Seat x={960} y={870} heat={3} pose="seatHeadHands" face={{ brow: "worried", eyes: "wide", mouth: "wavy", symbols: ["sweat"], pupil: 0.8 }} />
           {Array.from({ length: 10 }).map((_, i) => {
@@ -849,7 +849,7 @@ const F17 = () => {
           )}
         </Layer>
         <Layer>
-          <Extra x={960} y={980} s={1.3} shirt={KEYES.shirt} hair={KEYES.hair} hairColor={KEYES.hairColor} mood="happy" />
+          <Extra x={960} y={980} s={1.3} shirt={KEYES.shirt} hair={KEYES.hair} hairColor={KEYES.hairColor} mood="happy" talk={f > 10 && f < 86} gesture="explain" />
           {/* micro hội tụ */}
           {[-3, -2, -1, 1, 2, 3].map((k) => (
             <g key={k}>

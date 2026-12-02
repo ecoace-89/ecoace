@@ -7,7 +7,7 @@
  */
 import React from "react";
 import { useCurrentFrame } from "remotion";
-import { INK, SKIN } from "./parts";
+import { INK, SKIN, talkOpen } from "./parts";
 
 /** Kẻ cám dỗ / đối thủ — đầu kim cương, vai nhọn, cằm nhọn */
 export const Rival: React.FC<{ s?: number; smirk?: boolean; tie?: string }> = ({ s = 1, smirk = true, tie = "#3BA55C" }) => (
@@ -38,8 +38,9 @@ export const Rival: React.FC<{ s?: number; smirk?: boolean; tie?: string }> = ({
 );
 
 /** Cố vấn / kỹ sư / hội đồng quản trị — khối vuông, xám, khuôn mặt chung */
-export const Board: React.FC<{ s?: number; shade?: string; prop?: "clipboard" | "glasses" | "none" | "hardhat"; grin?: boolean; scream?: boolean; angry?: boolean }> = ({ s = 1, shade = "#8D93A0", prop = "none", grin = false, scream = false, angry = false }) => {
+export const Board: React.FC<{ s?: number; shade?: string; prop?: "clipboard" | "glasses" | "none" | "hardhat"; grin?: boolean; scream?: boolean; angry?: boolean; talk?: boolean }> = ({ s = 1, shade = "#8D93A0", prop = "none", grin = false, scream = false, angry = false, talk = false }) => {
   const fr = useCurrentFrame();
+  const tp = talk ? talkOpen(fr) : 0;
   return (
   <g transform={`scale(${s})`}>
     <ellipse cx={0} cy={2} rx={90} ry={12} fill="#000" opacity={0.18} />
@@ -77,7 +78,9 @@ export const Board: React.FC<{ s?: number; shade?: string; prop?: "clipboard" | 
       </g>
     )}
     {scream ? (
-      <ellipse cx={0} cy={-418} rx={22} ry={30} fill="#7A1E2B" stroke={INK} strokeWidth={5} />
+      <ellipse cx={0} cy={-418} rx={22} ry={talk ? 18 + 14 * tp : 30} fill="#7A1E2B" stroke={INK} strokeWidth={5} />
+    ) : tp > 0.2 ? (
+      <ellipse cx={0} cy={-420} rx={20} ry={4 + 14 * tp} fill="#7A1E2B" stroke={INK} strokeWidth={5} />
     ) : angry ? (
       <path d="M-26,-414 Q0,-438 26,-414" stroke={INK} strokeWidth={7} fill="none" strokeLinecap="round" />
     ) : grin ? (

@@ -20,6 +20,7 @@ Kênh hoạt hình không lộ mặt, ngôi thứ hai ("You're Blockbuster's CEO
 ## Nhân vật (không được đổi)
 - **YOU V2**: semi-chibi ~3,4 đầu, **tóc vuốt keo, CÀ VẠT ĐỎ SIÊU DÀI**, hình khối tròn, nét `LINE=6`. Ngồi: `<Seat>` (đã kèm ghế đỏ, **không vẽ thêm RedChair**). Đứng: `<Me>`. Tỉ lệ chuẩn `K=0.75`. Có 3 góc `view`: front / threeQuarter / profile (lật trái bằng `flip`).
 - **Biểu cảm** chỉ ghép từ thư viện: mày × mắt × miệng + ký hiệu manga. Cảm xúc theo 8 nhịp (`BEATS`): hook, info, decide, tempt, fallout, twist, cta, win.
+- **Diễn xuất khi nói**: nhân vật trên hình đang nói → bật `talk` (miệng mấp máy) + cử chỉ tay (`pose2`/`mix` cho YOU, `gesture` cho Extra). Lời dẫn ngoài khung thì YOU không mấp máy. Chi tiết: reference.md.
 - **Ghế đỏ = nhân vật thứ hai**, `heat` 0–3 = mức áp lực (bình tĩnh → bốc cháy).
 - **Dàn phụ theo hình khối**: đối thủ `Rival` (nhọn, tím/xanh lá) · hội đồng/kế toán/CEO khác `Board` (vuông, xám) · người thật = `Extra` chibi chung chung + **thẻ tên** (`FootPlate` đặt trên đầu, `NameTag`) · ẩn dụ động vật được phép (voi đeo cà vạt đỏ = bạn, kiến đeo ba lô phong bì đỏ = startup).
 - Trang phục theo thời đại: `era` 1975 / 1990 / 2000 / 2007.

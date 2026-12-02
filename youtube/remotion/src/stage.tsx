@@ -40,7 +40,7 @@ export const Svg: React.FC<{ children: React.ReactNode; bg?: string }> = ({ chil
 /* ---------- YOU V2 trong hook: tỉ lệ 0.75 để khớp bối cảnh ---------- */
 export const K = 0.75;
 /** YOU ngồi trên THE HOT SEAT (ghế + nhân vật cùng gốc toạ độ) */
-export const Seat: React.FC<{ x: number; y?: number; heat?: 0 | 1 | 2 | 3; face: Face; pose?: BodyPose; tilt?: number; blink?: number; s?: number }> = ({
+export const Seat: React.FC<{ x: number; y?: number; heat?: 0 | 1 | 2 | 3; face: Face; pose?: BodyPose; tilt?: number; blink?: number; s?: number; talk?: boolean; pose2?: BodyPose; mix?: number }> = ({
   x,
   y = 830,
   heat = 0,
@@ -49,17 +49,20 @@ export const Seat: React.FC<{ x: number; y?: number; heat?: 0 | 1 | 2 | 3; face:
   tilt = 0,
   blink = 0,
   s = K,
+  talk,
+  pose2,
+  mix,
 }) => {
   const f = useCurrentFrame();
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
       <RedChair heat={heat} frame={f} />
-      <YouV2 face={face} pose={pose} headTilt={tilt} blink={blink} frame={f} />
+      <YouV2 face={face} pose={pose} headTilt={tilt} blink={blink} frame={f} talk={talk} pose2={pose2} mix={mix} />
     </g>
   );
 };
 /** YOU đứng */
-export const Me: React.FC<{ x: number; y: number; face: Face; pose?: BodyPose; s?: number; flip?: boolean; blink?: number; tilt?: number; view?: View; era?: "1975" | "1990" | "2000" | "2007" }> = ({
+export const Me: React.FC<{ x: number; y: number; face: Face; pose?: BodyPose; s?: number; flip?: boolean; blink?: number; tilt?: number; view?: View; era?: "1975" | "1990" | "2000" | "2007"; talk?: boolean; pose2?: BodyPose; mix?: number }> = ({
   x,
   y,
   face,
@@ -70,11 +73,14 @@ export const Me: React.FC<{ x: number; y: number; face: Face; pose?: BodyPose; s
   tilt = 0,
   view = "front",
   era = "2000",
+  talk,
+  pose2,
+  mix,
 }) => {
   const f = useCurrentFrame();
   return (
     <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
-      <YouV2 face={face} pose={pose} blink={blink} headTilt={tilt} frame={f} view={view} era={era} />
+      <YouV2 face={face} pose={pose} blink={blink} headTilt={tilt} frame={f} view={view} era={era} talk={talk} pose2={pose2} mix={mix} />
     </g>
   );
 };

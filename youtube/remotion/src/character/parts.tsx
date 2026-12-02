@@ -104,6 +104,15 @@ export const EyePair: React.FC<{ type: Eyes; look?: number; lookY?: number; pupi
   );
 };
 
+/* ---------------- KHẨU HÌNH KHI NÓI ---------------- */
+/** Độ mở miệng 0..1 khi nhân vật đang nói — đổi mỗi 3 frame (≈ nhịp âm tiết ở 150 từ/phút), chuỗi không đều cho tự nhiên */
+export const talkOpen = (frame: number) => [0, 1, 0.6, 0.1, 0.9, 0.4, 0, 0.8][Math.floor(Math.max(0, frame) / 3) % 8];
+/** Miệng YOU khi nói: luân phiên miệng gốc ↔ "o" ↔ "shout" theo talkOpen */
+export const talkMouth = (base: Mouth, frame: number): Mouth => {
+  const o = talkOpen(frame);
+  return o > 0.7 ? "shout" : o > 0.3 ? "o" : base;
+};
+
 /* ---------------- MIỆNG ---------------- */
 export const MouthShape: React.FC<{ type: Mouth }> = ({ type }) => {
   const y = 42;

@@ -232,7 +232,7 @@ const E06 = () => {
           <Rays cx={960} cy={500} op={0.18} rot={f} color="#fff" />
           {[0, 1, 2].map((i) => (
             <g key={i} transform={`translate(${520 + i * 440 + Math.sin(f * 1.7 + i) * 6} ${1040}) scale(0.95)`}>
-              <Board prop="glasses" scream shade={["#8D93A0", "#7C828E", "#9AA0AC"][i]} />
+              <Board prop="glasses" scream talk shade={["#8D93A0", "#7C828E", "#9AA0AC"][i]} />
             </g>
           ))}
           {Array.from({ length: 12 }).map((_, i) => {
