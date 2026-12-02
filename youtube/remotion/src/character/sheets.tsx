@@ -5,7 +5,7 @@ import { You } from "../You";
 import { Board, Rival } from "./Cast";
 import { HEAT_LABEL, RedChair } from "./Chair";
 import { BROWS, EYES, MOUTHS, Symbol } from "./parts";
-import { BEATS, Era, ERA_LABEL, Face, YouV2 } from "./YouV2";
+import { BEATS, BodyPose, Era, ERA_LABEL, Face, View, YouV2 } from "./YouV2";
 
 const BG = "#FBF3E4";
 const T: React.FC<{ x: number; y: number; size?: number; w?: number; anchor?: "start" | "middle"; color?: string; children: React.ReactNode }> = ({
@@ -215,6 +215,52 @@ export const SheetChairCast: React.FC = () => {
         <T key={l as string} x={x as number} y={1050} size={24}>
           {l}
         </T>
+      ))}
+    </Sheet>
+  );
+};
+
+/* 6 · Turnaround: chính diện · ¾ · nghiêng + biểu cảm ở góc ¾ */
+export const SheetTurnaround: React.FC = () => {
+  const n: Face = { brow: "neutral", eyes: "normal", mouth: "smile" };
+  const views: { v: View; l: string; flip?: boolean }[] = [
+    { v: "front", l: "Chính diện" },
+    { v: "threeQuarter", l: "¾ phải" },
+    { v: "profile", l: "Nghiêng phải" },
+    { v: "threeQuarter", l: "¾ trái (lật)", flip: true },
+    { v: "profile", l: "Nghiêng trái (lật)", flip: true },
+  ];
+  const tqFaces: { f: Face; p: BodyPose; l: string; v: View }[] = [
+    { f: BEATS[0].face, p: "stand", l: "Tự mãn ¾", v: "threeQuarter" },
+    { f: BEATS[2].face, p: "stand", l: "Hoảng ¾", v: "threeQuarter" },
+    { f: BEATS[5].face, p: "point", l: "Quát · nghiêng", v: "profile" },
+    { f: BEATS[7].face, p: "fistPump", l: "Đắc thắng ¾", v: "threeQuarter" },
+  ];
+  return (
+    <Sheet title="YOU V2 · Turnaround (xoay 5 góc) + biểu cảm góc nghiêng" sub="Giữ cố định ở mọi góc: tóc vuốt keo · cà vạt đỏ · độ dày nét. Góc ¾ dồn mặt về phía trước, góc nghiêng chỉ còn 1 mắt + mũi nhô.">
+      {Array.from({ length: 6 }).map((_, i) => (
+        <line key={i} x1={40} y1={600 - i * 92} x2={1880} y2={600 - i * 92} stroke="#E6D9C2" strokeWidth={2} strokeDasharray="6 10" />
+      ))}
+      {views.map((v, i) => (
+        <g key={i}>
+          <g transform={`translate(${200 + i * 380} 600) scale(${v.flip ? -0.78 : 0.78} 0.78)`}>
+            <YouV2 face={n} view={v.v} />
+          </g>
+          <T x={200 + i * 380} y={650} size={26}>
+            {v.l}
+          </T>
+        </g>
+      ))}
+      <line x1={40} y1={690} x2={1880} y2={690} stroke="#D9CBB3" strokeWidth={4} />
+      {tqFaces.map((t, i) => (
+        <g key={i}>
+          <g transform={`translate(${260 + i * 460} 1020) scale(0.6)`}>
+            <YouV2 face={t.f} pose={t.p} view={t.v} era={i === 3 ? "2007" : "2000"} frame={12} />
+          </g>
+          <T x={260 + i * 460} y={1062} size={24}>
+            {t.l}
+          </T>
+        </g>
       ))}
     </Sheet>
   );

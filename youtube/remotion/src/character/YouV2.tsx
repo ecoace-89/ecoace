@@ -26,6 +26,9 @@ export type BodyPose =
   | "armsCrossed"
   | "holdPaper";
 
+/** Góc nhìn: front = chính diện · threeQuarter = nghiêng ¾ (quay sang phải) · profile = nghiêng hẳn (quay sang phải). Lật trái bằng scale(-1,1). */
+export type View = "front" | "threeQuarter" | "profile";
+
 export type Face = { brow: Brow; eyes: Eyes; mouth: Mouth; symbols?: Symbol[]; look?: number; lookY?: number; pupil?: number };
 
 type Props = {
@@ -37,6 +40,7 @@ type Props = {
   frame?: number;
   scale?: number;
   shadow?: boolean;
+  view?: View;
 };
 
 /* --------- trang phục theo thời đại (phần THAY ĐỔI) --------- */
@@ -57,7 +61,9 @@ type Arm = { e: Pt; h: Pt; hand?: HandStyle; front?: boolean };
 
 const isSeated = (p: BodyPose) => p.startsWith("seat");
 
-export const YouV2: React.FC<Props> = ({ face, pose = "stand", era = "2000", blink = 0, headTilt = 0, frame = 0, scale = 1, shadow = true }) => {
+export const YouV2: React.FC<Props> = ({ face, pose = "stand", era = "2000", blink = 0, headTilt = 0, frame = 0, scale = 1, shadow = true, view = "front" }) => {
+  const tq = view === "threeQuarter";
+  const pf = view === "profile";
   const uid = useId().replace(/:/g, "");
   const E = ERA[era];
   const seated = isSeated(pose);
@@ -76,9 +82,10 @@ export const YouV2: React.FC<Props> = ({ face, pose = "stand", era = "2000", bli
   if (pose === "seatLeanBack") lean = 3;
   shoulderY += headDrop * 0.5;
   const headCY = shoulderY - 76 + headDrop * 0.5;
-  const sw = E.shoulder;
-  const sL: Pt = [-sw + 10, shoulderY + 22];
-  const sR: Pt = [sw - 10, shoulderY + 22];
+  // góc nghiêng: thân hẹp lại (vai xa bị che), chi tiết phía trước dồn sang phải
+  const sw = E.shoulder * (pf ? 0.62 : tq ? 0.86 : 1);
+  const sL: Pt = pf ? [-4, shoulderY + 24] : [-sw + (tq ? 22 : 10), shoulderY + 22];
+  const sR: Pt = pf ? [8, shoulderY + 22] : [sw - 10, shoulderY + 22];
   const s = shoulderY;
 
   // ---- tay theo tư thế ----
@@ -95,7 +102,16 @@ export const YouV2: React.FC<Props> = ({ face, pose = "stand", era = "2000", bli
     armsCrossed: [{ e: [-sw + 4, s + 110], h: [46, s + 92], hand: "fist", front: true }, { e: [sw - 4, s + 100], h: [-44, s + 84], hand: "fist", front: true }],
     holdPaper: [{ e: [-sw - 20, s + 90], h: [-70, s + 60], hand: "fist", front: true }, { e: [sw + 20, s + 90], h: [70, s + 60], hand: "fist", front: true }],
   };
+  if (pf) {
+    // nghiêng hẳn: hai tay gần như chồng lên nhau, tay xa bị thân che
+    A.stand = [{ e: [-6, s + 100], h: [8, s + 180] }, { e: [14, s + 104], h: [30, s + 182] }];
+    A.point = [{ e: [-6, s + 100], h: [8, s + 180] }, { e: [80, s + 40], h: [160, s + 6], hand: "point" }];
+    A.fistPump = [{ e: [-10, s + 96], h: [40, s + 150], hand: "fist" }, { e: [40, s - 10], h: [50, s - 110], hand: "fist" }];
+    A.shrug = [{ e: [-40, s + 70], h: [-70, s + 14], hand: "palmUp" }, { e: [50, s + 70], h: [96, s + 14], hand: "palmUp" }];
+  }
   const [aL, aR] = A[pose];
+  // tay xa luôn nằm sau thân ở góc nghiêng hẳn
+  if (pf) aL.front = false;
 
   const drawArm = (sh: Pt, a: Arm, sideShade: boolean, key: string) => {
     const ang = Math.atan2(a.h[1] - a.e[1], a.h[0] - a.e[0]);
@@ -112,6 +128,33 @@ export const YouV2: React.FC<Props> = ({ face, pose = "stand", era = "2000", bli
 
   // ---- chân ----
   const legs = (() => {
+    if (pf && !seated) {
+      return (
+        <g>
+          {[[-8, E.suitSh], [10, E.pants]].map(([x, fill]) => (
+            <g key={x as number}>
+              <path d={`M${x},${hipY} L${(x as number) + 2},-14`} stroke={INK} strokeWidth={36} strokeLinecap="round" />
+              <path d={`M${x},${hipY} L${(x as number) + 2},-14`} stroke={fill as string} strokeWidth={25} strokeLinecap="round" />
+              <ellipse cx={(x as number) + 18} cy={-6} rx={36} ry={14} fill={INK} />
+            </g>
+          ))}
+        </g>
+      );
+    }
+    if (pf && seated) {
+      // ngồi nghiêng: đùi nằm ngang về phía trước, cẳng chân thả xuống
+      return (
+        <g>
+          {[[-6, E.suitSh, 0], [8, E.pants, 10]].map(([dx, fill, k]) => (
+            <g key={k as number}>
+              <path d={`M${dx},${hipY + 6} L${96 + (k as number)},${hipY + 14} L${100 + (k as number)},-16`} stroke={INK} strokeWidth={40} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+              <path d={`M${dx},${hipY + 6} L${96 + (k as number)},${hipY + 14} L${100 + (k as number)},-16`} stroke={fill as string} strokeWidth={28} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+              <ellipse cx={118 + (k as number)} cy={-6} rx={36} ry={14} fill={INK} />
+            </g>
+          ))}
+        </g>
+      );
+    }
     if (!seated) {
       return (
         <g>
@@ -187,8 +230,10 @@ export const YouV2: React.FC<Props> = ({ face, pose = "stand", era = "2000", bli
       {/* cổ */}
       <rect x={-18} y={headCY + 60} width={36} height={30} fill={SKIN_SH} stroke={INK} strokeWidth={5} />
       {/* tai */}
-      <ellipse cx={-85} cy={headCY + 8} rx={14} ry={19} fill={SKIN} stroke={INK} strokeWidth={LINE} />
-      <ellipse cx={85} cy={headCY + 8} rx={14} ry={19} fill={SKIN_SH} stroke={INK} strokeWidth={LINE} />
+      {view === "front" && <ellipse cx={-85} cy={headCY + 8} rx={14} ry={19} fill={SKIN} stroke={INK} strokeWidth={LINE} />}
+      {view === "front" && <ellipse cx={85} cy={headCY + 8} rx={14} ry={19} fill={SKIN_SH} stroke={INK} strokeWidth={LINE} />}
+      {/* tai gần (¾): lấp ló sau mép trái của đầu */}
+      {tq && <ellipse cx={-80} cy={headCY + 8} rx={14} ry={19} fill={SKIN} stroke={INK} strokeWidth={LINE} />}
       {/* mặt + đổ bóng cel */}
       <ellipse cx={0} cy={headCY} rx={86} ry={80} fill={SKIN} />
       <g clipPath={`url(#h${uid})`}>
@@ -196,6 +241,32 @@ export const YouV2: React.FC<Props> = ({ face, pose = "stand", era = "2000", bli
         <ellipse cx={-6} cy={headCY + 10} rx={78} ry={72} fill={SKIN} />
       </g>
       <ellipse cx={0} cy={headCY} rx={86} ry={80} fill="none" stroke={INK} strokeWidth={LINE + 1} />
+      {/* mũi nhô ra khỏi đường viền (vẽ đè lên viền, chỉ tô nét phía ngoài) */}
+      {(tq || pf) && (
+        <g>
+          <path d={pf ? `M70,${headCY - 12} L84,${headCY - 10} Q114,${headCY + 14} 84,${headCY + 28} L70,${headCY + 28} Z` : `M68,${headCY} L82,${headCY} Q102,${headCY + 16} 80,${headCY + 28} L68,${headCY + 26} Z`} fill={SKIN} />
+          <path d={pf ? `M84,${headCY - 10} Q114,${headCY + 14} 84,${headCY + 28}` : `M82,${headCY} Q102,${headCY + 16} 80,${headCY + 28}`} fill="none" stroke={INK} strokeWidth={LINE + 1} strokeLinecap="round" />
+        </g>
+      )}
+      {/* tai ở góc nghiêng hẳn: nằm giữa đầu, tô sẫm + xoắn trong để không nhầm với mắt */}
+      {pf && (
+        <g>
+          <path d={`M-22,${headCY - 6} Q-50,${headCY - 10} -48,${headCY + 14} Q-46,${headCY + 38} -22,${headCY + 32}`} fill={SKIN_SH} stroke={INK} strokeWidth={LINE} strokeLinejoin="round" />
+          <path d={`M-28,${headCY + 4} Q-40,${headCY + 6} -36,${headCY + 18}`} stroke={INK} strokeWidth={4} fill="none" strokeLinecap="round" />
+        </g>
+      )}
+      {/* tóc gáy (sau đầu) ở góc nghiêng */}
+      {(tq || pf) && (
+        <path
+          d={pf
+            ? `M-84,${headCY + 26} Q-100,${headCY - 60} -24,${headCY - 86} L16,${headCY - 66} Q-30,${headCY - 54} -40,${headCY - 10} Q-44,${headCY + 30} -84,${headCY + 26} Z`
+            : `M-86,${headCY + 10} Q-96,${headCY - 60} -40,${headCY - 82} L-10,${headCY - 62} Q-56,${headCY - 46} -66,${headCY - 6} Q-72,${headCY + 18} -86,${headCY + 10} Z`}
+          fill={HAIR}
+          stroke={INK}
+          strokeWidth={LINE}
+          strokeLinejoin="round"
+        />
+      )}
       {/* tóc mai thập niên 70 */}
       {E.sideburns && (
         <g fill={HAIR} stroke={INK} strokeWidth={4}>
@@ -203,7 +274,8 @@ export const YouV2: React.FC<Props> = ({ face, pose = "stand", era = "2000", bli
           <path d={`M84,${headCY - 20} L70,${headCY - 22} L66,${headCY + 34} L80,${headCY + 30} Z`} />
         </g>
       )}
-      {/* TÓC VUỐT KEO — cố định */}
+      {/* TÓC VUỐT KEO — cố định (dời về phía trước ở góc nghiêng) */}
+      <g transform={`translate(${pf ? 18 : tq ? 10 : 0} 0)`}>
       <path
         d={`M-82,${headCY - 14}
             Q-90,${headCY - 74} -32,${headCY - 84}
@@ -219,16 +291,35 @@ export const YouV2: React.FC<Props> = ({ face, pose = "stand", era = "2000", bli
         strokeLinejoin="round"
       />
       <path d={`M-24,${headCY - 84} Q8,${headCY - 120} 46,${headCY - 117}`} stroke={HAIR_HI} strokeWidth={7} fill="none" strokeLinecap="round" />
-      <path d={`M-62,${headCY - 30} Q-64,${headCY - 46} -50,${headCY - 54}`} stroke="#fff" strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.7} />
-      {/* các bộ phận ghép */}
+      </g>
+      <path d={`M-62,${headCY - 30} Q-64,${headCY - 46} -50,${headCY - 54}`} stroke="#fff" strokeWidth={6} fill="none" strokeLinecap="round" opacity={pf ? 0 : 0.7} />
+      {/* các bộ phận ghép — ¾: dồn về phía trước + nén ngang; nghiêng hẳn: chỉ còn 1 mắt, 1 mày, nửa miệng */}
+      <defs>
+        <clipPath id={`pf${uid}`}>
+          <rect x={6} y={-120} width={120} height={240} />
+        </clipPath>
+      </defs>
       <g transform={`translate(0 ${headCY})`}>
-        <Symbols list={(face.symbols ?? []).filter((x) => x === "fear" || x === "blush")} frame={frame} />
-        <EyePair type={face.eyes} look={face.look} lookY={face.lookY} pupil={face.pupil} blink={blink} />
-        <Brows type={face.brow} />
-        <path d="M-3,18 Q6,24 -1,28" stroke={SKIN_SH} strokeWidth={5} fill="none" strokeLinecap="round" />
-        <MouthShape type={face.mouth} />
-        {E.glasses && (
+        <g transform={pf ? "translate(36 0)" : tq ? "translate(24 0) scale(0.8 1)" : undefined} clipPath={pf ? `url(#pf${uid})` : undefined}>
+          <Symbols list={(face.symbols ?? []).filter((x) => x === "fear" || x === "blush")} frame={frame} />
+          <EyePair type={face.eyes} look={face.look} lookY={face.lookY} pupil={face.pupil} blink={blink} />
+          <Brows type={face.brow} />
+          {!pf && <path d="M-3,18 Q6,24 -1,28" stroke={SKIN_SH} strokeWidth={5} fill="none" strokeLinecap="round" />}
+          {!pf && <MouthShape type={face.mouth} />}
+        </g>
+        {pf && (
+          <g transform="translate(58 0) scale(0.55 1)">
+            <MouthShape type={face.mouth} />
+          </g>
+        )}
+        {E.glasses && pf && (
           <g fill="none" stroke={INK} strokeWidth={5}>
+            <rect x={44} y={-22} width={34} height={36} rx={8} />
+            <line x1={44} y1={-8} x2={-6} y2={-2} />
+          </g>
+        )}
+        {E.glasses && !pf && (
+          <g fill="none" stroke={INK} strokeWidth={5} transform={tq ? "translate(24 0) scale(0.8 1)" : undefined}>
             <rect x={-58} y={-22} width={46} height={36} rx={8} />
             <rect x={12} y={-22} width={46} height={36} rx={8} />
             <line x1={-12} y1={-8} x2={12} y2={-8} />
@@ -252,7 +343,8 @@ export const YouV2: React.FC<Props> = ({ face, pose = "stand", era = "2000", bli
         <path d={torsoPath} fill={E.suit} stroke={INK} strokeWidth={LINE + 1} strokeLinejoin="round" />
         <path d={`M${sw * 0.25},${s - 8} Q${sw},${s} ${sw - 26},${hipY + 10} L${sw * 0.2},${hipY + 10} Z`} fill={E.suitSh} opacity={0.8} />
         <rect x={-sw + 18} y={s + 20} width={12} height={torso - 50} rx={6} fill={E.suitHi} opacity={0.7} />
-        {/* sơ mi + ve áo */}
+        {/* sơ mi + ve áo (dời sang phải + nén ngang ở góc nghiêng) */}
+        <g transform={pf ? `translate(${sw - 14} 0) scale(0.42 1)` : tq ? `translate(${sw * 0.28} 0) scale(0.84 1)` : undefined}>
         <path d={`M-30,${s - 8} L0,${s + 90} L30,${s - 8} Z`} fill={E.shirt} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
         <path d={`M-30,${s - 8} L-4,${s + 86} L${-30 - lapelW},${s + 46} Z`} fill={E.suitHi} stroke={INK} strokeWidth={4.5} strokeLinejoin="round" />
         <path d={`M30,${s - 8} L4,${s + 86} L${30 + lapelW},${s + 46} Z`} fill={E.suitSh} stroke={INK} strokeWidth={4.5} strokeLinejoin="round" />
@@ -267,6 +359,7 @@ export const YouV2: React.FC<Props> = ({ face, pose = "stand", era = "2000", bli
           strokeLinejoin="round"
         />
         <path d={`M${3 * tw},${s + 16} L${11 * tw},${hipY + 32} L${2 * tw},${hipY + 46} Z`} fill={TIE_SH} />
+        </g>
         {/* tay sau thường */}
         {!aL.front && pose !== "seatLeanBack" && drawArm(sL, aL, false, "L")}
         {!aR.front && pose !== "seatLeanBack" && drawArm(sR, aR, true, "R")}

@@ -40,6 +40,14 @@ heat 0 bình tĩnh → 1 áp lực (hơi) → 2 nóng (khói, đỏ cam) → 3 b
 - YOU: tròn · Đối thủ/kẻ cám dỗ (`Rival`): nhọn, tím + xanh lá · Hội đồng/cố vấn (`Board`): vuông, xám, chung 1 khuôn mặt
 - Không vẽ giống người thật; chỉ gợi ý qua trang phục + chú thích.
 
+## Góc nhìn (`view` prop) — xem `out/v2/6-turnaround.png`
+| view | Quy tắc |
+|---|---|
+| `front` | 2 tai, mặt cân giữa |
+| `threeQuarter` | mặt dồn +24px & nén ngang 0.8 · mũi nhô khỏi viền phải · chỉ còn tai trái · thân hẹp 86%, ve áo + cà vạt dời phải |
+| `profile` | 1 mắt + 1 mày (cắt nửa sau) · nửa miệng ở mép · mũi nhô rõ · tai sẫm giữa đầu · tóc gáy phủ sau · thân 62%, tay xa nằm sau thân |
+- Quay sang trái: bọc `scale(-1,1)`. Cố định ở mọi góc: tóc vuốt keo, cà vạt đỏ, độ dày nét.
+- Ghế đỏ hiện chỉ có góc chính diện → cảnh ngồi dùng `front`/`threeQuarter`.
+
 ## Chưa làm (bước sau)
-- Góc nghiêng ¾ và góc nghiêng hẳn
-- Đưa V2 vào hook thay V1 (chibi)
+- Ghế đỏ góc nghiêng; nội suy mượt giữa các tư thế; cảnh OTS sau lưng bằng V2

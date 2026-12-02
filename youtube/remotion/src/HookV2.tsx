@@ -6,6 +6,7 @@ import { C, FONT, H, W } from "./theme";
 import { CeoChair, CeoDesk, Cloud, FilmLook, HQTower, OfficeInterior, rnd, Sky, Skyline, Street } from "./world";
 import { RedChair } from "./character/Chair";
 import { BodyPose, Face, YouV2 } from "./character/YouV2";
+import { HOOK_SFX, SfxTrack } from "./Sfx";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -734,6 +735,7 @@ export const HookV2: React.FC = () => {
           <Subtitle text={text} highlight={hl} />
         </Sequence>
       ))}
+      <SfxTrack cues={HOOK_SFX} />
     </AbsoluteFill>
   );
 };
