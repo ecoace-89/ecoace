@@ -183,9 +183,9 @@ export const Extra: React.FC<{ x: number; y: number; s?: number; shirt?: string;
 };
 
 /** Phong bì đỏ chung chung (không dùng logo thật) */
-export const Envelope: React.FC<{ x: number; y: number; r?: number; s?: number }> = ({ x, y, r = 0, s = 1 }) => (
+export const Envelope: React.FC<{ x: number; y: number; r?: number; s?: number; color?: string }> = ({ x, y, r = 0, s = 1, color = C.envelope }) => (
   <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
-    <rect x={-90} y={-55} width={180} height={110} rx={10} fill={C.envelope} stroke={C.ink} strokeWidth={6} />
+    <rect x={-90} y={-55} width={180} height={110} rx={10} fill={color} stroke={C.ink} strokeWidth={6} />
     <path d="M-90,-50 L0,15 L90,-50" stroke={C.ink} strokeWidth={6} fill="none" strokeLinejoin="round" />
     <circle cx={0} cy={22} r={14} fill="#fff" stroke={C.ink} strokeWidth={4} />
   </g>

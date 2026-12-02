@@ -37,7 +37,7 @@ export const Rival: React.FC<{ s?: number; smirk?: boolean; tie?: string }> = ({
 );
 
 /** Cố vấn / kỹ sư / hội đồng quản trị — khối vuông, xám, khuôn mặt chung */
-export const Board: React.FC<{ s?: number; shade?: string; prop?: "clipboard" | "glasses" | "none" | "hardhat"; grin?: boolean }> = ({ s = 1, shade = "#8D93A0", prop = "none", grin = false }) => (
+export const Board: React.FC<{ s?: number; shade?: string; prop?: "clipboard" | "glasses" | "none" | "hardhat"; grin?: boolean; scream?: boolean }> = ({ s = 1, shade = "#8D93A0", prop = "none", grin = false, scream = false }) => (
   <g transform={`scale(${s})`}>
     <ellipse cx={0} cy={2} rx={90} ry={12} fill="#000" opacity={0.18} />
     <rect x={-44} y={-200} width={34} height={192} fill="#5C616D" stroke={INK} strokeWidth={6} />
@@ -55,7 +55,18 @@ export const Board: React.FC<{ s?: number; shade?: string; prop?: "clipboard" | 
     <rect x={-70} y={-540} width={140} height={34} rx={14} fill="#9AA0AC" stroke={INK} strokeWidth={6} />
     <rect x={-36} y={-470} width={14} height={14} fill={INK} />
     <rect x={22} y={-470} width={14} height={14} fill={INK} />
-    {grin ? (
+    {scream && (
+      <g>
+        <rect x={-46} y={-484} width={34} height={34} rx={17} fill="#fff" stroke={INK} strokeWidth={4} />
+        <rect x={12} y={-484} width={34} height={34} rx={17} fill="#fff" stroke={INK} strokeWidth={4} />
+        <circle cx={-29} cy={-467} r={6} fill={INK} />
+        <circle cx={29} cy={-467} r={6} fill={INK} />
+        <path d="M-50,-500 L-14,-508 M50,-500 L14,-508" stroke={INK} strokeWidth={6} strokeLinecap="round" />
+      </g>
+    )}
+    {scream ? (
+      <ellipse cx={0} cy={-418} rx={22} ry={30} fill="#7A1E2B" stroke={INK} strokeWidth={5} />
+    ) : grin ? (
       <path d="M-30,-432 L30,-432 Q26,-402 0,-400 Q-26,-402 -30,-432 Z" fill="#7A1E2B" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
     ) : (
       <line x1={-22} y1={-424} x2={22} y2={-424} stroke={INK} strokeWidth={6} strokeLinecap="round" />

@@ -4,7 +4,7 @@ import { AbsoluteFill, interpolate, Sequence, spring, useCurrentFrame, useVideoC
 import { EASE } from "./camera";
 import { YearTag } from "./kit";
 import { C, FONT } from "./theme";
-import { rnd } from "./world";
+import { rnd, Storefront } from "./world";
 import { clamp, overlay } from "./stage";
 
 export const MONO = "'JetBrains Mono', 'DejaVu Sans Mono', monospace";
@@ -213,4 +213,19 @@ export const Source = overlay(({ text, at = 10 }: { text: string; at?: number })
     </div>
   );
 });
+
+
+/** Biểu tượng: quả địa cầu (= online) và cửa hàng (= stores) */
+export const GlobeIcon = () => (
+  <g>
+    <circle r={70} fill="#7EC8E8" stroke={C.ink} strokeWidth={7} />
+    <path d="M-40,-40 Q-10,-20 10,-50 Q50,-20 30,10 Q0,30 -20,10 Q-50,0 -40,-40 Z" fill={C.green} stroke={C.ink} strokeWidth={5} />
+    <ellipse rx={70} ry={26} fill="none" stroke={C.ink} strokeWidth={4} opacity={0.5} />
+  </g>
+);
+export const StoreIcon = () => (
+  <g transform="translate(-80 -96) scale(0.4) translate(0 -260)">
+    <Storefront x={0} lit i={2} />
+  </g>
+);
 

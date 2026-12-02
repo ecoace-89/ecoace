@@ -414,6 +414,82 @@ def modem(d=2.6):
 LIB.update({"snap": snap, "pfft": pfft, "trumpet": trumpet, "modem": modem})
 
 
+# ---------------- bổ sung cho Chương 3 ----------------
+def scream(d=1.3):
+    """kế toán gào thét kiểu hoạt hình: 3 giọng răng cưa rung, formant 'aaa'"""
+    tt = t(d)
+    out = np.zeros(len(tt))
+    for k, (f0, lag) in enumerate([(520, 0.0), (610, 0.06), (440, 0.12)]):
+        f = f0 * (1 + 0.25 * np.minimum(1, tt / 0.25)) + 30 * np.sin(2 * np.pi * (6 + k) * tt)
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        saw = sum(np.sin(h * ph) / h for h in range(1, 14))
+        e = np.minimum(1, np.maximum(0, tt - lag) / 0.04) * np.exp(-1.2 * np.maximum(0, tt - 0.8))
+        out += saw * e
+    voc = bandpass(out, 700, 1300) * 1.0 + bandpass(out, 2200, 3200) * 0.5
+    return norm(voc, 0.7)
+
+
+def crickets(d=2.4):
+    """dế kêu giữa sa mạc: chuỗi chirp 4,6 kHz"""
+    out = np.zeros(int(SR * d))
+    for i, s0 in enumerate(np.arange(0.05, d - 0.3, 0.55)):
+        for j in range(3):
+            n = int(SR * 0.035)
+            c = np.sin(2 * np.pi * 4600 * t(0.035)) * np.sin(np.pi * np.linspace(0, 1, n))
+            out += at(c * (0.8 if i % 2 else 1.0), s0 + j * 0.05, d)
+    return norm(out, 0.45)
+
+
+def cheer(d=2.6):
+    """đám đông reo hò: nhiễu băng giọng nói, phồng lên rồi lặng dần"""
+    tt = t(d)
+    x = bandpass(noise(d), 400, 3000)
+    am = 0.75 + 0.25 * np.sin(2 * np.pi * 5.3 * tt) * np.sin(2 * np.pi * 1.7 * tt)
+    e = np.minimum(1, tt / 0.35) * np.exp(-0.9 * np.maximum(0, tt - 0.9))
+    whoo = sweep(500, 900, 0.6, "lin") * np.sin(np.pi * np.linspace(0, 1, int(SR * 0.6))) * 0.15
+    return norm(mix(x * am * e, at(whoo, 0.3, d)), 0.7)
+
+
+def fanfare():
+    """kèn chiến thắng: Đô–Mi–Son–Đô cao"""
+    notes = [(523, 0.0, 0.16), (659, 0.16, 0.16), (784, 0.32, 0.16), (1047, 0.48, 0.7)]
+    out = np.zeros(int(SR * 1.3))
+    for f, s0, d in notes:
+        tt = t(d)
+        ph = 2 * np.pi * f * tt + 0.4 * np.sin(2 * np.pi * 5 * tt)
+        saw = sum(np.sin(h * ph) / h for h in range(1, 10))
+        e = np.minimum(1, tt / 0.02) * np.exp(-1.0 * tt / d)
+        out += at(saw * e, s0, 1.3)
+    return norm(bandpass(out, 250, 5000), 0.7)
+
+
+def thunder(d=3.0):
+    """sấm: tiếng nứt gắt rồi rền dài"""
+    crack = highpass(noise(0.25), 800) * env(int(SR * 0.25), 0.001, 0.08)
+    rumble = lowpass(noise(d), np.linspace(400, 90, int(SR * d))) * env(int(SR * d), 0.05, 1.6) * 5
+    return norm(mix(crack * 0.8, at(rumble, 0.05, d)), 0.85)
+
+
+def smash():
+    """búa tạ đập két sắt: va kim loại + mảnh vỡ"""
+    d = 1.2
+    body = sweep(180, 60, d) * env(int(SR * d), 0.001, 0.35)
+    clang = sum(np.sin(2 * np.pi * f * t(d)) for f in (612, 1490, 2730)) * env(int(SR * d), 0.0005, 0.25) * 0.35
+    debris = bandpass(noise(0.6), 1500, 7000) * env(int(SR * 0.6), 0.002, 0.25)
+    return norm(mix(body, clang, at(debris * 0.5, 0.04, d)), 0.9)
+
+
+def flip():
+    """lật lá bài: phạch nhanh"""
+    d = 0.14
+    y = bandpass(noise(d), 900, 5000) * np.sin(np.pi * np.linspace(0, 1, int(SR * d))) ** 3
+    return norm(y, 0.7)
+
+
+LIB.update({"scream": scream, "crickets": crickets, "cheer": cheer, "fanfare": fanfare,
+            "thunder": thunder, "smash": smash, "flip": flip})
+
+
 def write(name, x):
     x = np.clip(x, -1, 1)
     # fade-out 10ms chống tiếng bụp
