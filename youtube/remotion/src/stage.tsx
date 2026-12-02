@@ -1,8 +1,9 @@
 /** Thành phần dựng cảnh dùng chung cho mọi chương (Hook, Ch1, ...) */
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, interpolate, Sequence, useCurrentFrame } from "remotion";
 import { EASE } from "./camera";
-import { YearTag } from "./kit";
+import { Subtitle, YearTag } from "./kit";
+import { Cue, SfxTrack } from "./Sfx";
 import { C, FONT, H, W } from "./theme";
 import { FilmLook } from "./world";
 import { RedChair } from "./character/Chair";
@@ -103,3 +104,29 @@ export const Slam: React.FC<{ text: string; at: number; color?: string; size?: n
   );
 };
 
+
+/* ---------- Lắp ráp một chương: chuỗi cảnh + phụ đề + track SFX ---------- */
+export type Line = [from: number, to: number, text: string, highlight?: string];
+export const chapterFrames = (shots: [React.FC, number][]) => shots.reduce((a, [, d]) => a + d, 0);
+export const ChapterTrack: React.FC<{ shots: [React.FC, number][]; lines: Line[]; sfx: Cue[] }> = ({ shots, lines, sfx }) => {
+  let at = 0;
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#000" }}>
+      {shots.map(([Shot, d], i) => {
+        const from = at;
+        at += d;
+        return (
+          <Sequence key={i} from={from} durationInFrames={d}>
+            <Shot />
+          </Sequence>
+        );
+      })}
+      {lines.map(([from, to, text, hl], i) => (
+        <Sequence key={`l${i}`} from={from} durationInFrames={to - from}>
+          <Subtitle text={text} highlight={hl} />
+        </Sequence>
+      ))}
+      <SfxTrack cues={sfx} />
+    </AbsoluteFill>
+  );
+};

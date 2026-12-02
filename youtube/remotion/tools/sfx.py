@@ -367,6 +367,53 @@ LIB.update(
 )
 
 
+# ---------------- bổ sung cho Chương 2 ----------------
+def snap():
+    """2 mảnh ghép khớp: tách gọn + ngân nhẹ"""
+    c = bandpass(noise(0.02), 1500, 7000) * env(int(SR * 0.02), 0.0002, 0.004)
+    body = sweep(600, 380, 0.12) * env(int(SR * 0.12), 0.0005, 0.04)
+    ring = np.sin(2 * np.pi * 1320 * t(0.5)) * env(int(SR * 0.5), 0.001, 0.15) * 0.3
+    return norm(mix(c, body * 0.7, at(ring, 0.01, 0.55)), 0.8)
+
+
+def pfft():
+    """nhịn cười: 3 tiếng xì hơi qua môi"""
+    def one(d=0.09):
+        n = int(SR * d)
+        return bandpass(noise(d), 250, 2200) * np.sin(np.pi * np.linspace(0, 1, n)) ** 0.6
+    return norm(mix(at(one(0.12), 0, 0.7), at(one(0.08), 0.22, 0.7) * 0.8, at(one(0.16), 0.4, 0.7) * 0.9), 0.6)
+
+
+def trumpet():
+    """voi rống: kèn răng cưa uốn cao độ"""
+    d = 1.1
+    tt = t(d)
+    f = 300 + 500 * np.sin(np.pi * np.minimum(1, tt / 0.6)) ** 0.5 + 15 * np.sin(2 * np.pi * 7 * tt)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    saw = sum(np.sin(k * ph) / k for k in range(1, 12))
+    e = np.minimum(1, tt / 0.05) * np.exp(-1.5 * np.maximum(0, tt - 0.6))
+    return norm(bandpass(saw * e, 300, 3500), 0.7)
+
+
+def modem(d=2.6):
+    """modem dial-up (phỏng theo, không lấy mẫu thật): quay số DTMF → rít bắt tay → nhiễu dữ liệu"""
+    out = np.zeros(int(SR * d))
+    pairs = [(697, 1209), (770, 1336), (852, 1477), (697, 1336), (941, 1336)]
+    for i, (a, b) in enumerate(pairs):
+        tone = (np.sin(2 * np.pi * a * t(0.09)) + np.sin(2 * np.pi * b * t(0.09))) * 0.4
+        out += at(tone, i * 0.12, d)
+    hs = np.sin(2 * np.pi * 2100 * t(0.35)) * 0.4
+    out += at(hs, 0.7, d)
+    sq = np.sign(np.sin(2 * np.pi * np.cumsum(1200 + 900 * np.sign(np.sin(2 * np.pi * 9 * t(0.6)))) / SR)) * 0.25
+    out += at(sq, 1.08, d)
+    data = bandpass(noise(0.9), 600, 4000) * (0.6 + 0.4 * np.sin(2 * np.pi * 31 * t(0.9)))
+    out += at(data * 0.7, 1.7, d)
+    return norm(lowpass(out, 5000), 0.55)
+
+
+LIB.update({"snap": snap, "pfft": pfft, "trumpet": trumpet, "modem": modem})
+
+
 def write(name, x):
     x = np.clip(x, -1, 1)
     # fade-out 10ms chống tiếng bụp

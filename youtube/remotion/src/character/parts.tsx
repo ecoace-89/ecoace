@@ -13,8 +13,8 @@ export const SKIN_SH = "#F3C6A2";
 
 export type Brow = "neutral" | "raised" | "angry" | "worried" | "skeptical" | "smug";
 export type Eyes = "normal" | "wide" | "squint" | "happy" | "halfLid" | "dollar";
-export type Mouth = "flat" | "smile" | "grin" | "smirk" | "o" | "frown" | "wavy" | "shout";
-export type Symbol = "sweat" | "vein" | "fear" | "sparkle" | "blush" | "steam";
+export type Mouth = "flat" | "smile" | "grin" | "smirk" | "o" | "frown" | "wavy" | "shout" | "puff";
+export type Symbol = "sweat" | "vein" | "fear" | "sparkle" | "blush" | "steam" | "tears";
 
 export const BROWS: Brow[] = ["neutral", "raised", "angry", "worried", "skeptical", "smug"];
 export const EYES: Eyes[] = ["normal", "wide", "squint", "happy", "halfLid", "dollar"];
@@ -133,6 +133,17 @@ export const MouthShape: React.FC<{ type: Mouth }> = ({ type }) => {
           <ellipse cx={0} cy={y + 24} rx={13} ry={8} fill="#E5707E" />
         </g>
       );
+    case "puff":
+      // mím môi nhịn cười: miệng mím chặt + hai má phồng
+      return (
+        <g>
+          <path d={`M-58,${y - 22} Q-74,${y} -54,${y + 18}`} fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+          <path d={`M58,${y - 22} Q74,${y} 54,${y + 18}`} fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+          <ellipse cx={-48} cy={y - 2} rx={18} ry={12} fill={C.blush} opacity={0.85} />
+          <ellipse cx={48} cy={y - 2} rx={18} ry={12} fill={C.blush} opacity={0.85} />
+          <path d={`M-14,${y} q4,-6 7,0 t7,0 t7,0 t7,0`} fill="none" {...st} />
+        </g>
+      );
     default:
       return <path d={`M-16,${y + 2} L16,${y + 2}`} fill="none" {...st} />;
   }
@@ -168,6 +179,23 @@ export const Symbols: React.FC<{ list: Symbol[]; frame?: number }> = ({ list, fr
           />
         );
       })}
+    {list.includes("tears") && (
+      <g>
+        {/* nước mắt rưng rưng: viền long lanh + giọt lăn */}
+        {[-1, 1].map((d) => (
+          <g key={d}>
+            <path d={`M${d * 16},14 Q${d * 34},22 ${d * 52},14`} stroke="#8FD3FF" strokeWidth={6} fill="none" strokeLinecap="round" />
+            <path
+              d={`M${d * 54},${16 + ((frame * 1.5) % 30)} q-7,12 0,17 q7,-5 0,-17 Z`}
+              fill="#8FD3FF"
+              stroke={INK}
+              strokeWidth={3}
+              opacity={frame ? 1 - ((frame * 1.5) % 30) / 30 : 1}
+            />
+          </g>
+        ))}
+      </g>
+    )}
     {list.includes("vein") && (
       <g transform="translate(52 -60)" stroke={C.red} strokeWidth={6} strokeLinecap="round" fill="none">
         <path d="M-14,-4 Q-4,-4 -4,-14" />
