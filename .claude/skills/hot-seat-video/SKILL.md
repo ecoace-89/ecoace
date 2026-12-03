@@ -8,6 +8,8 @@ description: Use when building, extending, fixing or rendering any video, chapte
 ## Overview
 Kênh hoạt hình không lộ mặt, ngôi thứ hai ("You're Blockbuster's CEO…"). Toàn bộ hình + âm thanh là **code** (Remotion 4 · React/SVG · numpy SFX) trong `youtube/remotion/`. Nhất quán = dùng lại đúng nhân vật, thiết bị kể chuyện và quy trình dưới đây. Chi tiết API và thông số nhân vật: [reference.md](reference.md).
 
+**Quy trình cả tập từ A→Z (14 bước, cổng duyệt, checklist):** `youtube/PLAYBOOK.md` + mẫu `youtube/publish/_episode-checklist.md`. Mỗi tập mới đặt code ở `remotion/src/epNN/`.
+
 ## Quy trình mỗi chương (làm đúng thứ tự)
 1. **Đọc kịch bản** `youtube/scripts/<tập>.md`, lấy các cảnh của chương. Tính thời lượng: 150 từ/phút → **12 frame/từ** @30fps.
 2. **Lập shot list**: 1 câu thoại = 1–2 shot, mỗi shot **60–165 frame (2–5,5 s)**, không giữ khung quá 5–6 s. Mỗi shot ghi: cỡ cảnh, chuyển động máy, thiết bị kể chuyện. Lưu `youtube/docs/chN-shotlist.md`.
