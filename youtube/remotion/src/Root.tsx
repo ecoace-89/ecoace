@@ -9,12 +9,13 @@ import { Ch6Lesson, CH6_FRAMES } from "./Ch6Lesson";
 import { Hook, HOOK_FRAMES } from "./Hook";
 import { HookV2, HOOK_V2_FRAMES } from "./HookV2";
 import { MascotSheet } from "./MascotSheet";
+import { withSubs } from "./stage";
 import { FPS, H, W } from "./theme";
 import { ThumbBurn, ThumbDare, ThumbSplit, ThumbWalk, THUMB_H, THUMB_W } from "./Thumbs";
 import { SheetBeats, SheetChairCast, SheetFaceLib, SheetProportion, SheetThumbTest, SheetTurnaround } from "./character/sheets";
 
 /** Ghép liên tục: Hook → Chương 1 (sẽ nối thêm các chương sau) */
-const Pilot: React.FC = () => (
+const PilotBody: React.FC = () => (
   <Series>
     <Series.Sequence durationInFrames={HOOK_V2_FRAMES}>
       <HookV2 />
@@ -40,16 +41,25 @@ const Pilot: React.FC = () => (
   </Series>
 );
 
+const Pilot = withSubs(PilotBody);
+const Ch6LessonS = withSubs(Ch6Lesson);
+const Ch5FallS = withSubs(Ch5Fall);
+const Ch4MistakeS = withSubs(Ch4Mistake);
+const Ch3ComebackS = withSubs(Ch3Comeback);
+const Ch2MeetingS = withSubs(Ch2Meeting);
+const Ch1EmpireS = withSubs(Ch1Empire);
+const HookV2S = withSubs(HookV2);
+
 export const Root: React.FC = () => (
   <>
-    <Composition id="Pilot" component={Pilot} durationInFrames={HOOK_V2_FRAMES + CH1_FRAMES + CH2_FRAMES + CH3_FRAMES + CH4_FRAMES + CH5_FRAMES + CH6_FRAMES} fps={FPS} width={W} height={H} />
-    <Composition id="Ch6Lesson" component={Ch6Lesson} durationInFrames={CH6_FRAMES} fps={FPS} width={W} height={H} />
-    <Composition id="Ch5Fall" component={Ch5Fall} durationInFrames={CH5_FRAMES} fps={FPS} width={W} height={H} />
-    <Composition id="Ch4Mistake" component={Ch4Mistake} durationInFrames={CH4_FRAMES} fps={FPS} width={W} height={H} />
-    <Composition id="Ch3Comeback" component={Ch3Comeback} durationInFrames={CH3_FRAMES} fps={FPS} width={W} height={H} />
-    <Composition id="Ch2Meeting" component={Ch2Meeting} durationInFrames={CH2_FRAMES} fps={FPS} width={W} height={H} />
-    <Composition id="Ch1Empire" component={Ch1Empire} durationInFrames={CH1_FRAMES} fps={FPS} width={W} height={H} />
-    <Composition id="HookV2" component={HookV2} durationInFrames={HOOK_V2_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="Pilot" component={Pilot} durationInFrames={HOOK_V2_FRAMES + CH1_FRAMES + CH2_FRAMES + CH3_FRAMES + CH4_FRAMES + CH5_FRAMES + CH6_FRAMES} fps={FPS} width={W} height={H} defaultProps={{ subs: false }} />
+    <Composition id="Ch6Lesson" component={Ch6LessonS} durationInFrames={CH6_FRAMES} fps={FPS} width={W} height={H} defaultProps={{ subs: false }} />
+    <Composition id="Ch5Fall" component={Ch5FallS} durationInFrames={CH5_FRAMES} fps={FPS} width={W} height={H} defaultProps={{ subs: false }} />
+    <Composition id="Ch4Mistake" component={Ch4MistakeS} durationInFrames={CH4_FRAMES} fps={FPS} width={W} height={H} defaultProps={{ subs: false }} />
+    <Composition id="Ch3Comeback" component={Ch3ComebackS} durationInFrames={CH3_FRAMES} fps={FPS} width={W} height={H} defaultProps={{ subs: false }} />
+    <Composition id="Ch2Meeting" component={Ch2MeetingS} durationInFrames={CH2_FRAMES} fps={FPS} width={W} height={H} defaultProps={{ subs: false }} />
+    <Composition id="Ch1Empire" component={Ch1EmpireS} durationInFrames={CH1_FRAMES} fps={FPS} width={W} height={H} defaultProps={{ subs: false }} />
+    <Composition id="HookV2" component={HookV2S} durationInFrames={HOOK_V2_FRAMES} fps={FPS} width={W} height={H} defaultProps={{ subs: false }} />
     <Composition id="Hook" component={Hook} durationInFrames={HOOK_FRAMES} fps={FPS} width={W} height={H} />
     <Still id="MascotSheet" component={MascotSheet} width={W} height={H} />
     <Composition id="V2Proportion" component={SheetProportion} durationInFrames={1} fps={FPS} width={W} height={H} />

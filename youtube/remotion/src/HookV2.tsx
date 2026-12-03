@@ -7,7 +7,7 @@ import { CeoChair, CeoDesk, Cloud, FilmLook, HQTower, OfficeInterior, rnd, Sky, 
 import { RedChair } from "./character/Chair";
 import { BodyPose, Face, YouV2 } from "./character/YouV2";
 import { HOOK_SFX, SfxTrack } from "./Sfx";
-import { clamp, Me, Seat, Slam, Svg } from "./stage";
+import { clamp, Me, Seat, Slam, Svg, useSubs } from "./stage";
 
 /** Gáy YOU nhìn từ sau (dùng cho cảnh qua vai) */
 const YouBack: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
@@ -636,6 +636,7 @@ const LINES: [number, number, string, string?][] = [
 export const HOOK_V2_FRAMES = SHOTS.reduce((a, [, d]) => a + d, 0);
 
 export const HookV2: React.FC = () => {
+  const subs = useSubs();
   let at = 0;
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
@@ -648,7 +649,7 @@ export const HookV2: React.FC = () => {
           </Sequence>
         );
       })}
-      {LINES.map(([from, to, text, hl], i) => (
+      {subs && LINES.map(([from, to, text, hl], i) => (
         <Sequence key={`l${i}`} from={from} durationInFrames={to - from}>
           <Subtitle text={text} highlight={hl} />
         </Sequence>

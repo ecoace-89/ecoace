@@ -111,10 +111,26 @@ export const Slam: React.FC<{ text: string; at: number; color?: string; size?: n
 };
 
 
+/* ---------- Công tắc phụ đề in trên hình ----------
+ * Mặc định TẮT (video YouTube chính dùng file CC .srt). Bật cho Shorts/TikTok:
+ *   npx remotion render src/index.ts Pilot out/x.mp4 --props='{"subs":true}'
+ */
+export const SubsContext = React.createContext(false);
+export const useSubs = () => React.useContext(SubsContext);
+export const withSubs = (Comp: React.FC) => {
+  const Wrapped: React.FC<{ subs: boolean }> = ({ subs }) => (
+    <SubsContext.Provider value={subs}>
+      <Comp />
+    </SubsContext.Provider>
+  );
+  return Wrapped;
+};
+
 /* ---------- Lắp ráp một chương: chuỗi cảnh + phụ đề + track SFX ---------- */
 export type Line = [from: number, to: number, text: string, highlight?: string];
 export const chapterFrames = (shots: [React.FC, number][]) => shots.reduce((a, [, d]) => a + d, 0);
 export const ChapterTrack: React.FC<{ shots: [React.FC, number][]; lines: Line[]; sfx: Cue[] }> = ({ shots, lines, sfx }) => {
+  const subs = useSubs();
   let at = 0;
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
@@ -127,7 +143,7 @@ export const ChapterTrack: React.FC<{ shots: [React.FC, number][]; lines: Line[]
           </Sequence>
         );
       })}
-      {lines.map(([from, to, text, hl], i) => (
+      {subs && lines.map(([from, to, text, hl], i) => (
         <Sequence key={`l${i}`} from={from} durationInFrames={to - from}>
           <Subtitle text={text} highlight={hl} />
         </Sequence>

@@ -7,6 +7,7 @@ npx tsc -p .                                                    # kiểm tra ki�
 npx remotion still src/index.ts ChN<Tên> <file>.png --frame=120 --scale=0.5
 npx remotion render src/index.ts ChN<Tên> <scratchpad>/chN.mp4 --scale=0.5   # bản nháp
 npx remotion render src/index.ts Pilot out/pilot.mp4            # ghép đầy đủ (khi được yêu cầu)
+npx remotion render src/index.ts Pilot out/pilot-subs.mp4 --props='{"subs":true}'   # bản CÓ phụ đề in hình (Shorts/TikTok)
 python3 tools/sfx.py                                            # tạo lại public/sfx/*.wav
 python3 tools/export_vo.py                                      # xuất lời dẫn theo chương → youtube/voiceover/*.txt (cho TTS)
 ```
@@ -54,7 +55,7 @@ stand · point · shrug · fistPump · armsCrossed · holdPaper · seatLeanBack 
 - Tránh để tay/micro che miệng đang nói; người nhỏ hơn ~0,6 thì miệng gần như không thấy, thêm cử chỉ tay thay vào.
 
 ## Bố cục màn hình (1920×1080)
-- Đáy ~140 px: phụ đề (2 dòng tối đa).
+- Phụ đề in hình mặc định TẮT (`subs: false`, video YouTube dùng file CC .srt); chỉ bật cho Shorts/TikTok. Vẫn tránh đặt chữ quan trọng ở đáy ~140 px để bản có phụ đề không bị đè.
 - Góc phải trên: `YearTag` · góc trái trên: `Counter` / `Source` / đồng hồ.
 - Thẻ tên người thật: trên đầu nhân vật, đi theo máy quay. Thẻ địa danh khi máy push-in mạnh: đặt `FootPlate` **ngoài** `Camera` (lower-third, y≈800) để không trôi khỏi khung.
 - Ngồi chuẩn: `Seat x={960} y={830}`; bàn `CeoDesk y={900}`.
