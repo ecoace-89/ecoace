@@ -8,6 +8,7 @@ import { Ch5Fall, CH5_FRAMES } from "./Ch5Fall";
 import { Ch6Lesson, CH6_FRAMES } from "./Ch6Lesson";
 import { Hook, HOOK_FRAMES } from "./Hook";
 import { HookV2, HOOK_V2_FRAMES } from "./HookV2";
+import { Proto3D, PROTO_FRAMES } from "./Proto3D";
 import { MascotSheet } from "./MascotSheet";
 import { withSubs } from "./stage";
 import { FPS, H, W } from "./theme";
@@ -60,6 +61,7 @@ export const Root: React.FC = () => (
     <Composition id="Ch2Meeting" component={Ch2MeetingS} durationInFrames={CH2_FRAMES} fps={FPS} width={W} height={H} defaultProps={{ subs: false }} />
     <Composition id="Ch1Empire" component={Ch1EmpireS} durationInFrames={CH1_FRAMES} fps={FPS} width={W} height={H} defaultProps={{ subs: false }} />
     <Composition id="HookV2" component={HookV2S} durationInFrames={HOOK_V2_FRAMES} fps={FPS} width={W} height={H} defaultProps={{ subs: false }} />
+    <Composition id="Proto3D" component={Proto3D} durationInFrames={PROTO_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="Hook" component={Hook} durationInFrames={HOOK_FRAMES} fps={FPS} width={W} height={H} />
     <Still id="MascotSheet" component={MascotSheet} width={W} height={H} />
     <Composition id="V2Proportion" component={SheetProportion} durationInFrames={1} fps={FPS} width={W} height={H} />
