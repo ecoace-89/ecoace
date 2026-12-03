@@ -5,7 +5,7 @@ Nguồn: mảng LINES (phụ đề) trong từng file chương — đúng câu c
 Các dòng phụ đề bị ngắt giữa câu được nối lại; mỗi câu/cụm câu = 1 đoạn (dòng trống giữa các đoạn
 → công cụ TTS tự ngắt hơi, và đó cũng là mốc để khớp giọng với hình sau này).
 
-Chạy:  python3 tools/export_vo.py      → ghi vào youtube/voiceover/*.txt
+Chạy:  python3 tools/export_vo.py      → ghi vào youtube/voiceover/*.txt (+ oneline/*.txt: cả chương trên 1 dòng, cho công cụ chỉ đọc đoạn đầu như demo Kokoro)
 """
 import os
 import re
@@ -55,6 +55,9 @@ def main():
         paras = paragraphs(rows)
         with open(os.path.join(OUT, stem + ".txt"), "w", encoding="utf-8") as f:
             f.write("\n\n".join(paras) + "\n")
+        os.makedirs(os.path.join(OUT, "oneline"), exist_ok=True)
+        with open(os.path.join(OUT, "oneline", stem + ".txt"), "w", encoding="utf-8") as f:
+            f.write(" ".join(paras) + "\n")
         words = sum(len(p.split()) for p in paras)
         summary.append((stem, title, len(paras), words))
         print(f"✓ {stem}.txt  {len(paras)} đoạn · {words} từ")
