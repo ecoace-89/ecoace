@@ -5,12 +5,11 @@
  */
 import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { Camera, EASE, Layer } from "./camera";
-import { useBlink } from "./kit";
+import { HotSeatStage } from "./Scenes3D";
 import { MONO } from "./overlays";
-import { clamp, overlay, Seat, Svg } from "./stage";
+import { clamp, overlay } from "./stage";
 import { C, FONT } from "./theme";
-import { FilmLook, rnd } from "./world";
+import { FilmLook } from "./world";
 import { Face } from "./character/YouV2";
 
 export type HotOption = { label: string; sub?: string; color: string };
@@ -82,29 +81,14 @@ export const HotSeat: React.FC<{ question: string; options: [HotOption, HotOptio
   heat = [1, 2],
 }) => {
   const f = useCurrentFrame();
-  const light = interpolate(f, [0, 10], [0, 1], clamp);
   const h = f < dur * 0.55 ? heat[0] : heat[1];
+  // 3D: Crane Down khi đèn bật → Orbit 80° quanh ghế + Dolly In (Scenes3D.HotSeatStage)
   return (
-    <Svg bg="#0B0A12">
-      <Camera keys={[[0, { x: 960, y: 600, z: 1.0 }], [dur, { x: 960, y: 600, z: 1.12 }, EASE.smooth]]}>
-        <Layer>
-          <defs>
-            <radialGradient id="hsSpot" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#FFF3C4" stopOpacity={0.85 * light} />
-              <stop offset="100%" stopColor="#FFF3C4" stopOpacity={0} />
-            </radialGradient>
-          </defs>
-          <polygon points="840,-200 1080,-200 1360,960 560,960" fill="#FFF3C4" opacity={0.12 * light} />
-          {Array.from({ length: 22 }).map((_, i) => (
-            <circle key={i} cx={720 + rnd(i, 4) * 480 + Math.sin(f * 0.03 + i) * 20} cy={60 + rnd(i, 5) * 800 - f * 0.4} r={2 + rnd(i, 6) * 3} fill="#FFF3C4" opacity={0.5 * light} />
-          ))}
-          <ellipse cx={960} cy={960} rx={440} ry={70} fill="url(#hsSpot)" />
-          <Seat x={960} y={960} s={0.7} heat={h} face={face} pose="seatHeadHands" blink={useBlink(10)} />
-        </Layer>
-      </Camera>
+    <AbsoluteFill style={{ backgroundColor: "#0B0A12" }}>
+      <HotSeatStage dur={dur} face={face} heat={h} />
       <Header question={question} dur={dur} />
       <Choices options={options} at={44} />
       <FilmLook tone="night" vignette={0.65} />
-    </Svg>
+    </AbsoluteFill>
   );
 };

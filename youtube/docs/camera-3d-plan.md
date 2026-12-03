@@ -13,10 +13,10 @@
 | 1 | Hook Sh05 | "Then three guys from California walk in." | Tracking → **Fly Through** cửa → Crane Up + Orbit → Low Angle | Văn phòng CEO + hành lang (`OfficeWalkIn`) | ĐÃ LÀM |
 | 2 | Ch1 C07 | Đế chế 9.000 cửa hàng | **Aerial Reveal / Dolly Out**: từ một cửa hàng lùi và bay lên thành cả cánh đồng cửa hàng | Lưới `Box` cửa hàng chung chung | Kế tiếp |
 | 3 | Ch2 D01 | Mở chương: Dallas 2000 | **Dive / Fly Down** từ trời xuống tháp, rồi **Seamless Fly** qua ô kính vào phòng họp | Tháp `Box` + phòng họp | Kế tiếp |
-| 4 | HOT SEAT ×3 (D08, F13, H08) | Người xem phải quyết định | **Orbit** chậm quanh ghế đỏ dưới đèn rọi + Dolly In | Sân khấu tối + ghế (một cảnh, dùng lại 3 lần) | Kế tiếp (lời nhất) |
+| 4 | HOT SEAT ×3 (D08, F13, H08) | Người xem phải quyết định | **Orbit** chậm quanh ghế đỏ dưới đèn rọi + Dolly In | Sân khấu tối + ghế (`Scenes3D.HotSeatStage`, tự áp qua `HotSeat`) | ĐÃ LÀM |
 | 5 | Ch3 E01 | Phong bì đỏ ùa vào khu phố | **Aerial Reveal** + Tracking trên mái nhà | Dãy nhà `Box` + phong bì `Cutout` | Kế tiếp |
 | 6 | Ch4 F07 | Đối đầu YOU vs nhà đầu tư | **Orbit** 180° quanh hai người + Low Angle | Phòng họp | Kế tiếp |
-| 7 | Ch5 G09 | Chỉ còn một cửa hàng sáng đèn | **Tracking** dọc dãy cửa hàng tối → **Dolly In** cửa hàng cuối | Phố đêm `Box` | Kế tiếp (cảm xúc mạnh nhất) |
+| 7 | Ch5 G09 | Chỉ còn một cửa hàng sáng đèn | **Tracking** dọc dãy cửa hàng tối → **Dolly In** cửa hàng cuối | Phố đêm (`Scenes3D.LastStoreStreet`) | ĐÃ LÀM |
 | 8 | Ch6 H01 / H12 | Văn phòng trống / kết thúc | **Dolly Out + Crane Up** để lại YOU một mình | Dùng lại `OfficeWalkIn` (bỏ khách) | Kế tiếp |
 
 Không dùng 3D cho: bản đồ, biểu đồ, bảng trắng, bìa sách, khung bình luận, mộc/Slam. 2D làm những thứ này rõ hơn.

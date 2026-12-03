@@ -1,3 +1,4 @@
+import { LastStoreStreet } from "./Scenes3D";
 import { VO } from "./vo/timing";
 /**
  * CHƯƠNG 5 · THE FALL (kịch bản cảnh 58–64) — 10 cảnh, 965 frame (~32s @30fps)
@@ -508,33 +509,18 @@ const G08 = () => {
 // G09 · Phố đêm tối om, chỉ một cửa hàng còn sáng — push-in: BEND, OREGON
 const G09 = () => {
   const f = useCurrentFrame();
+  // 3D: Tracking dọc dãy cửa hàng tối → Dolly In vào cửa hàng cuối cùng còn sáng (Scenes3D.LastStoreStreet)
   return (
-    <Svg>
-      <Camera keys={[[0, { x: 960, y: 500, z: 1.0 }], [100, { x: 1520, y: 520, z: 1.55 }, EASE.smooth]]}>
-        <Layer depth={0.3}>
-          <Sky night x={-1500} y={-1500} w={5000} h={3200} id="g09" />
-        </Layer>
-        <Layer depth={0.6}>
-          <Skyline x0={-800} x1={3600} base={420} night seed={41} scale={0.7} />
-        </Layer>
-        <Layer>
-          <ellipse cx={1520} cy={560} rx={420} ry={320} fill="#FFE58A" opacity={0.12} />
-          {Array.from({ length: 8 }).map((_, i) => (
-            <Storefront key={i} x={-400 + i * 430} lit={i === 4} i={i} />
-          ))}
-          <rect x={-800} y={740} width={5200} height={90} fill="#5E5C70" stroke={C.ink} strokeWidth={6} />
-          <rect x={-800} y={830} width={5200} height={400} fill="#262433" />
-          {/* ghim bản đồ */}
-          <g transform={`translate(1520 ${250 + Math.sin(f * 0.15) * 6})`}>
-            <path d="M0,0 C-40,-40 -40,-100 0,-100 C40,-100 40,-40 0,0 Z" fill={C.red} stroke={C.ink} strokeWidth={6} />
-            <circle cx={0} cy={-64} r={14} fill="#fff" stroke={C.ink} strokeWidth={4} />
-          </g>
-        </Layer>
-      </Camera>
-      <FootPlate x={520} y={800} name="BEND, OREGON" role="THE LAST ONE" t={f - 30} />
+    <AbsoluteFill>
+      <LastStoreStreet dur={100} />
+      <AbsoluteFill>
+        <svg width={1920} height={1080}>
+          <FootPlate x={360} y={820} name="BEND, OREGON" role="THE LAST ONE" t={f - 40} />
+        </svg>
+      </AbsoluteFill>
       <YearTag year="TODAY" />
       <FilmLook tone="night" vignette={0.55} />
-    </Svg>
+    </AbsoluteFill>
   );
 };
 

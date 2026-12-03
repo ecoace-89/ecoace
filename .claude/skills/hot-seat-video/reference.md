@@ -54,6 +54,7 @@ Chromium đã cấu hình trong `remotion.config.ts`. Kiểm tra âm: `ffprobe` 
 | `space.tsx` | Engine 2.5D (CSS 3D): `Space cam bg` · `Plane at w h anchor rx ry rz fill blur opacity` · `Box at w h d color top side back ry front backArt topArt` · `Cutout at w h facing maxTilt blur children(rel)` · `Shadow` · `cam3At(keys,f,ease)` · `orbitKeys(center,r,y,a0,a1,f0,f1,fov,steps)` · `walkPath(pts,speed,start,f,settle)` · `viewFor(rel)` · `tween` · `shade` |
 | `character/Walker.tsx` | Người đi bộ có khớp, xoay 360°: `Walker rel walk stride s shirt pants hair(short/long/curly) hairColor glasses mood headTurn` · `walkPhase(dist, s)` (cao ≈ 360·s) |
 | `Proto3D.tsx` | Mẫu cảnh 3D hoàn chỉnh: `OfficeWalkIn t` (văn phòng + hành lang + cửa bản lề + 3 Walker + YOU sau bàn) · composition `Proto3D` 150 frame |
+| `Scenes3D.tsx` | Bối cảnh 3D dùng lại: `HotSeatStage t dur face heat` (đã gắn sẵn trong `HotSeat`: Crane Down + Orbit 80° + Dolly In) · `LastStoreStreet t dur lit` (dãy `Storefront` trên `Box`, Tracking → Dolly In) |
 | `geo.ts` | `WORLD` (đa giác lục địa phác hoạ, [kinh, vĩ]; `WORLD[0]` = Bắc Mỹ) · `smoothPath(pts)` (đường cong khép kín) |
 | `Sfx.tsx` | `Cue = [frame, tên, volume, ghi chú]` · `HOOK_SFX`, `CH1_SFX`…`CH6_SFX` |
 | `Ch1Empire.tsx` … `Ch6Lesson.tsx` | Mẫu chương hoàn chỉnh để sao chép cấu trúc. Ch3: House, Mailbox, `Step` overlay. Ch4: Bill, Flame, Safe, MoneyBag, StormCloud, EnvelopeRex; đèn rọi bằng `clipPath` (F16); bản đồ + mũi tên quay đầu + `Freeze`/`MarkerNote` (F19–F20). Ch5: `Car` (xe nhìn ngang, `open` = mui trần, `spin` âm = đi lùi), `Kiosk` đỏ, bảng gãy đôi bằng 2 `clipPath` (G05), bản đồ chấm tắt dần + vòng radar (G08), polaroid (G10). Ch6: `Door` (cửa phối cảnh, `open` 0..1, bản lề trái/phải), `ProtoCam` (máy ảnh số nguyên mẫu), `Shelf`+`FilmBox` (kệ hộp phim đổ domino qua `topple`), `ChannelTitle` (tên kênh HTML cho cảnh kết), montage callback 4 nhịp × 54 frame (H03–H06) |
@@ -147,5 +148,7 @@ const C08 = () => {
 | Aerial Reveal | bắt đầu cao và xa (y −1500, z +3000), bay hạ dần về chủ thể | mở chương, quy mô |
 | Dive / Fly Down | rơi gần thẳng đứng từ y −3000 về −600 với `EASE.in`, kết bằng Dolly In | kịch tính, vào trụ sở |
 | Seamless Fly Transition | kết shot A bằng việc lao vào một vật (cửa, logo chung chung, ô cửa sổ) đến khi kín khung, shot B mở từ vật cùng màu | nối hai cảnh không cắt |
+
+**Khoảng cách máy cho khung đẹp:** chủ thể cao H muốn lọt trọn khung thì đặt máy cách khoảng `H / (2·tan(fov/2)) × 1,4`. Ví dụ dãy cửa hàng cao 560 với fov 40 thì đứng cách khoảng 1.100–2.000; ghế + YOU với fov 40 thì cách khoảng 1.200–1.400. Đứng gần hơn sẽ cắt chân hoặc cắt chữ.
 
 Ví dụ chuỗi đã duyệt (Hook Sh05, 150 frame): Tracking 3/4 (0–30) → Fly Through cửa (30–74) → Crane Up + Orbit (74–98) → Crane Down/Low Angle (98–120) → Dolly In (120–150). Keyframe nằm ở `CAM` trong `Proto3D.tsx`.
