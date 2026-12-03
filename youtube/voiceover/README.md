@@ -4,7 +4,7 @@ Mỗi file `.txt` là lời dẫn của **một chương**, đúng từng chữ 
 
 | File lời dẫn | Chương | Số đoạn | Số từ | Đọc tự nhiên (ước tính) | Video hiện tại | File âm thanh gửi lại |
 |---|---|---|---|---|---|---|
-| `00-hook.txt` | Hook | 10 | 111 | ~50 s | 30 s | `00-hook.mp3` |
+| `00-hook.txt` | Hook | 10 | 81 | ~32 s | 30 s | `00-hook.mp3` |
 | `01-the-empire.txt` | 1 · The Empire | 12 | 116 | ~54 s | 51 s | `01-the-empire.mp3` |
 | `02-the-meeting.txt` | 2 · The Meeting | 14 | 138 | ~64 s | 61,5 s | `02-the-meeting.mp3` |
 | `03-the-comeback.txt` | 3 · The Comeback | 14 | 123 | ~58 s | 57,5 s | `03-the-comeback.mp3` |

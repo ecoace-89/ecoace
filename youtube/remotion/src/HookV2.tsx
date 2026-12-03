@@ -622,16 +622,16 @@ const SHOTS: [React.FC, number][] = [
 
 /** Phụ đề chạy theo câu thoại (tách khỏi cảnh quay, như voice-over thật) */
 const LINES: [number, number, string, string?][] = [
-  [0, 90, "It's the year 2000. You run the biggest video rental company on Earth.", "biggest"],
-  [90, 180, "Nine thousand stores. Millions of customers. Every Friday night, America comes to you.", "Every Friday night"],
-  [180, 255, "Then three guys from California walk into your office."],
-  [255, 345, "Their company mails DVDs in red envelopes. It's losing money. A lot of money.", "losing money"],
-  [345, 420, "And they want to sell it to you. For fifty million dollars.", "fifty million dollars"],
+  [0, 90, "It's 2000. You run the biggest video rental company on Earth.", "biggest"],
+  [90, 180, "Nine thousand stores. Every Friday night, America comes to you.", "Every Friday night"],
+  [180, 255, "Then three guys from California walk in."],
+  [255, 345, "Their company mails DVDs in red envelopes, and it's losing money.", "losing money"],
+  [345, 420, "They want to sell it to you. For fifty million dollars.", "fifty million dollars"],
   [420, 480, "You say no."],
-  [480, 630, "Ten years later, you're bankrupt. And that company is about to become one of the most valuable entertainment businesses in the world.", "you're bankrupt"],
+  [480, 630, "Ten years later, you're bankrupt. And that company is becoming an entertainment giant.", "you're bankrupt"],
   [630, 705, 'Everyone says that "no" killed you.'],
-  [705, 780, "Here's the thing: they're wrong.", "they're wrong"],
-  [780, 900, "Saying no was the right call. You almost won. So what actually went wrong?", "You almost won"],
+  [705, 780, "They're wrong.", "They're wrong"],
+  [780, 900, "You almost won. So what went wrong?", "You almost won"],
 ];
 
 export const HOOK_V2_FRAMES = chapterFrames(SHOTS, VO.hook);

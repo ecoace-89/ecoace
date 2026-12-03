@@ -31,16 +31,16 @@
 
 | # | Voice-over | Hình ảnh | SFX |
 |---|---|---|---|
-| 1 | It's the year 2000. You run the biggest video rental company on Earth. | YOU ngồi ghế da khổng lồ, sau lưng tường kính nhìn ra bản đồ nước Mỹ chi chít chấm xanh. Bộ đếm: `2000` | Nhạc doanh nhân nhẹ |
-| 2 | Nine thousand stores. Millions of customers. Every Friday night, America comes to you. | Zoom nhanh: dòng người xếp hàng trước cửa hàng, ôm hộp băng | Tiếng đám đông |
-| 3 | Then three guys from California walk into your office. | Cửa mở, 3 người que bước vào, một người ôm laptop | Cửa kẽo kẹt |
-| 4 | Their company mails DVDs in red envelopes. It's losing money. A lot of money. | Phong bì đỏ bay qua màn hình, biểu đồ lao dốc | "Wah-wah" |
-| 5 | And they want to sell it to you. For fifty million dollars. | Tờ giấy trượt trên bàn: **$50,000,000** | Tiếng "ting" |
+| 1 | It's 2000. You run the biggest video rental company on Earth. | YOU ngồi ghế da khổng lồ, sau lưng tường kính nhìn ra bản đồ nước Mỹ chi chít chấm xanh. Bộ đếm: `2000` | Nhạc doanh nhân nhẹ |
+| 2 | Nine thousand stores. Every Friday night, America comes to you. | Zoom nhanh: dòng người xếp hàng trước cửa hàng, ôm hộp băng | Tiếng đám đông |
+| 3 | Then three guys from California walk in. | Cửa mở, 3 người que bước vào, một người ôm laptop | Cửa kẽo kẹt |
+| 4 | Their company mails DVDs in red envelopes, and it's losing money. | Phong bì đỏ bay qua màn hình, biểu đồ lao dốc | "Wah-wah" |
+| 5 | They want to sell it to you. For fifty million dollars. | Tờ giấy trượt trên bàn: **$50,000,000** | Tiếng "ting" |
 | 6 | You say no. | YOU đẩy tờ giấy lại. Im lặng. | Cắt nhạc |
-| 7 | Ten years later, you're bankrupt. And that company is about to become one of the most valuable entertainment businesses in the world. | Cửa hàng tắt đèn từng cái một → logo phong bì đỏ phóng to | Tiếng công tắc tắt đèn |
+| 7 | Ten years later, you're bankrupt. And that company is becoming an entertainment giant. | Cửa hàng tắt đèn từng cái một → logo phong bì đỏ phóng to | Tiếng công tắc tắt đèn |
 | 8 | Everyone says that "no" killed you. | Báo chí: "THE DUMBEST DEAL IN HISTORY" | — |
-| 9 | Here's the thing: they're wrong. | YOU nhìn thẳng camera, nhướn mày | Bản nhạc chủ đề kênh |
-| 10 | Saying no was the right call. You almost won. So what actually went wrong? | Tiêu đề kênh hiện lên | — |
+| 9 | They're wrong. | YOU nhìn thẳng camera, nhướn mày | Bản nhạc chủ đề kênh |
+| 10 | You almost won. So what went wrong? | Tiêu đề kênh hiện lên | — |
 
 ### 1 · THE EMPIRE (0:40 – 1:50)
 
