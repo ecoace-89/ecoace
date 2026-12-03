@@ -520,11 +520,11 @@ const Sh19 = () => {
   );
 };
 
-// 20 · Ghế dưới đèn rọi + tên kênh, push-in chậm
+// 20 · Ghế dưới đèn rọi + câu hỏi treo (tên kênh đã chuyển sang intro 3 s ngay sau hook)
 const Sh20 = () => {
   const f = useCurrentFrame();
   const light = interpolate(f, [0, 14], [0, 1], clamp);
-  const t = interpolate(f, [18, 32], [0, 1], { ...clamp, easing: EASE.out });
+  const t = interpolate(f, [44, 56], [0, 1], { ...clamp, easing: EASE.out });
   return (
     <Svg bg={C.dark}>
       <Camera keys={[[0, { x: 960, y: 560, z: 0.95 }], [120, { x: 960, y: 600, z: 1.15 }, EASE.smooth]]}>
@@ -544,10 +544,9 @@ const Sh20 = () => {
         </Layer>
       </Camera>
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 80 }}>
-        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 140, color: "#fff", letterSpacing: 6, transform: `scale(${t})` }}>
-          THE <span style={{ color: C.red }}>HOT SEAT</span>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 130, color: "#fff", letterSpacing: 4, transform: `scale(${t})`, WebkitTextStroke: `6px ${C.ink}`, paintOrder: "stroke fill" }}>
+          SO WHAT WENT <span style={{ color: C.red }}>WRONG?</span>
         </div>
-        <div style={{ fontFamily: FONT, fontWeight: 600, fontSize: 42, color: "#ddd", opacity: t }}>You're in charge. Don't blow it.</div>
       </AbsoluteFill>
       <FilmLook tone="night" vignette={0.6} />
     </Svg>

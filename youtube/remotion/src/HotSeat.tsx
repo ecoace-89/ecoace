@@ -4,7 +4,7 @@
  * Mục đích: người xem tự ra quyết định → giữ chân + kéo comment.
  */
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, interpolate, OffthreadVideo, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { HotSeatStage } from "./Scenes3D";
 import { MONO } from "./overlays";
 import { clamp, overlay } from "./stage";
@@ -73,6 +73,10 @@ const Header = overlay(({ question, dur }: { question: string; dur: number }) =>
   );
 });
 
+/** Độ dài tín hiệu ghế và frame bắt đầu trong intro (0,3 s → 1,2 s: đèn bật, chưa có chữ). */
+export const STING = 27;
+const STING_FROM = 9;
+
 export const HotSeat: React.FC<{ question: string; options: [HotOption, HotOption]; dur: number; face?: Face; heat?: [0 | 1 | 2 | 3, 0 | 1 | 2 | 3] }> = ({
   question,
   options,
@@ -82,12 +86,22 @@ export const HotSeat: React.FC<{ question: string; options: [HotOption, HotOptio
 }) => {
   const f = useCurrentFrame();
   const h = f < dur * 0.55 ? heat[0] : heat[1];
-  // 3D: Crane Down khi đèn bật → Orbit 80° quanh ghế + Dolly In (Scenes3D.HotSeatStage)
+  // 1) TÍN HIỆU GHẾ (~1 s): cắt về cảnh đèn rọi chiếc ghế trong intro của kênh → người xem biết "đến lượt mình chọn".
+  // 2) 3D: Crane Down khi đèn bật → Orbit 80° quanh ghế + Dolly In (Scenes3D.HotSeatStage), hiện câu hỏi + lựa chọn.
+  if (f < STING) {
+    return (
+      <AbsoluteFill style={{ backgroundColor: "#000" }}>
+        <OffthreadVideo src={staticFile("brand/hotseat-intro.mp4")} startFrom={STING_FROM} muted />
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{ backgroundColor: "#0B0A12" }}>
-      <HotSeatStage dur={dur} face={face} heat={h} />
-      <Header question={question} dur={dur} />
-      <Choices options={options} at={44} />
+      <HotSeatStage t={f - STING} dur={dur - STING} face={face} heat={h} />
+      <Sequence from={STING} layout="none">
+        <Header question={question} dur={dur - STING} />
+        <Choices options={options} at={44} />
+      </Sequence>
       <FilmLook tone="night" vignette={0.65} />
     </AbsoluteFill>
   );

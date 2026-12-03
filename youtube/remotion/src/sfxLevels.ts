@@ -6,6 +6,7 @@ export const SFX_GAIN: Record<string, number> = {
   boing: 0.1712, // -7.6 dB → -15.3 dB
   boom: 0.2018, // -9.1 dB → -13.9 dB
   carpass: 0.2401, // -10.6 dB → -12.4 dB
+  chair_sting: 0.2430, // -10.7 dB → -12.3 dB
   cheer: 0.2872, // -12.1 dB → -10.8 dB
   click: 0.7818, // -26.7 dB → -2.1 dB
   clunk: 0.3826, // -14.6 dB → -8.3 dB

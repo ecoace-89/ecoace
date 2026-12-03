@@ -40,6 +40,11 @@ Kênh hoạt hình không lộ mặt, ngôi thứ hai ("You're Blockbuster's CEO
 | Cài chi tiết / chốt sai lầm | Đóng băng `Freeze` + khử màu + `MarkerNote` bút đỏ khoanh ("REMEMBER THIS." Ch1, "THE REAL MISTAKE." Ch4) |
 | Cuối chương | Câu hỏi / chữ to mồi chương sau (vd "WHAT NEXT?") |
 
+## Intro kênh + chiếc ghế = tâm điểm thương hiệu
+- **Thứ tự mỗi tập:** Hook (giữ chân, kết bằng câu hỏi treo) → **intro 3 s** `public/brand/hotseat-intro.mp4` (đèn rọi ghế + "THE HOT SEAT") → Chương 1… **Không bao giờ đặt intro ở giây đầu.** Hook không tự hiện tên kênh (tránh trùng intro). Intro nằm trong `Pilot` (`Root.tsx`, `INTRO_FRAMES = 90`).
+- **Tín hiệu ghế:** mỗi lần người xem phải chọn, `HotSeat` tự cắt về cảnh đèn bật trên ghế trong intro khoảng 1 s (`STING = 27` frame, lấy từ 0,3 s đến 1,2 s của intro, chưa có chữ), kèm âm `chair_sting` (cắt từ âm intro), rồi mới vào sân khấu 3D + lựa chọn. Cue SFX ở frame bắt đầu HOT SEAT: `[f, "chair_sting", 0.8]`. Người xem học được: ghế sáng đèn là đến lượt mình.
+- Ghế đỏ phải xuất hiện xuyên suốt: hook, intro, mọi HOT SEAT, cảnh kết.
+
 ## Phong cách hình
 Bảng màu `C` (`theme.ts`) · chữ Inter 900 viền mực đậm · **máy quay luôn chuyển động** (push, pull, truck, tilt, crash zoom) với parallax `Layer depth` · mỗi shot có `FilmLook` (warm mặc định, night cho cảnh tối/căng thẳng, neutral cho đồ hoạ, punch cho cao trào) · DOF blur `#dof` / `#dofSoft` cho hậu cảnh.
 

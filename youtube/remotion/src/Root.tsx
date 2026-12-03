@@ -1,5 +1,7 @@
 import React from "react";
-import { Composition, Series, Still } from "remotion";
+import { Composition, OffthreadVideo, Series, staticFile, Still } from "remotion";
+
+const INTRO_FRAMES = 90;
 import { Ch1Empire, CH1_FRAMES } from "./Ch1Empire";
 import { Ch2Meeting, CH2_FRAMES } from "./Ch2Meeting";
 import { Ch3Comeback, CH3_FRAMES } from "./Ch3Comeback";
@@ -20,6 +22,10 @@ const PilotBody: React.FC = () => (
   <Series>
     <Series.Sequence durationInFrames={HOOK_V2_FRAMES}>
       <HookV2 />
+    </Series.Sequence>
+    {/* Intro kênh 3 s: SAU hook (15 giây đầu dành để giữ chân), trước nội dung chính */}
+    <Series.Sequence durationInFrames={INTRO_FRAMES}>
+      <OffthreadVideo src={staticFile("brand/hotseat-intro.mp4")} />
     </Series.Sequence>
     <Series.Sequence durationInFrames={CH1_FRAMES}>
       <Ch1Empire />
@@ -53,7 +59,7 @@ const HookV2S = withSubs(HookV2);
 
 export const Root: React.FC = () => (
   <>
-    <Composition id="Pilot" component={Pilot} durationInFrames={HOOK_V2_FRAMES + CH1_FRAMES + CH2_FRAMES + CH3_FRAMES + CH4_FRAMES + CH5_FRAMES + CH6_FRAMES} fps={FPS} width={W} height={H} defaultProps={{ subs: false }} />
+    <Composition id="Pilot" component={Pilot} durationInFrames={HOOK_V2_FRAMES + INTRO_FRAMES + CH1_FRAMES + CH2_FRAMES + CH3_FRAMES + CH4_FRAMES + CH5_FRAMES + CH6_FRAMES} fps={FPS} width={W} height={H} defaultProps={{ subs: false }} />
     <Composition id="Ch6Lesson" component={Ch6LessonS} durationInFrames={CH6_FRAMES} fps={FPS} width={W} height={H} defaultProps={{ subs: false }} />
     <Composition id="Ch5Fall" component={Ch5FallS} durationInFrames={CH5_FRAMES} fps={FPS} width={W} height={H} defaultProps={{ subs: false }} />
     <Composition id="Ch4Mistake" component={Ch4MistakeS} durationInFrames={CH4_FRAMES} fps={FPS} width={W} height={H} defaultProps={{ subs: false }} />
