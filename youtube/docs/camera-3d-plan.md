@@ -14,8 +14,8 @@
 | 2 | Ch1 C05 | "a new store was opening roughly every day" (C07 là bản đồ nên giữ 2D) | **Crane Up + Aerial Pullback**: cửa hàng bật lên lan dần, ngày/đêm luân phiên | `Scenes3D.StoreField` | ĐÃ LÀM |
 | 3 | Ch2 D01 | Mở chương: Dallas 2000 | **Dive / Fly Down** từ trời xuống tháp, rồi **Seamless Fly** qua ô kính vào phòng họp | `Scenes3D.TowerDive` (chớp sáng nối sang D02) | ĐÃ LÀM |
 | 4 | HOT SEAT ×3 (D08, F13, H08) | Người xem phải quyết định | **Orbit** chậm quanh ghế đỏ dưới đèn rọi + Dolly In | Sân khấu tối + ghế (`Scenes3D.HotSeatStage`, tự áp qua `HotSeat`) | ĐÃ LÀM |
-| 5 | Ch3 E01 | Phong bì đỏ ùa vào khu phố | **Aerial Reveal** + Tracking trên mái nhà | Dãy nhà `Box` + phong bì `Cutout` | Kế tiếp |
-| 6 | Ch4 F07 | Đối đầu YOU vs nhà đầu tư | **Orbit** 180° quanh hai người + Low Angle | Phòng họp | Kế tiếp |
+| 5 | Ch3 E01 | Phong bì đỏ ùa vào khu phố | **Aerial Reveal** + Tracking trên mái nhà | `House3D` (mái hai dốc) + phong bì `Cutout` bay vào hộp thư, trong `Ch3Comeback.tsx` | ĐÃ LÀM |
+| 6 | Ch4 F07 | Đối đầu YOU vs nhà đầu tư | **Orbit** 140° quanh hai người + hạ xuống Low Angle | Sàn chia đôi màu hai phe + vòng cột, trong `Ch4Mistake.tsx` | ĐÃ LÀM |
 | 7 | Ch5 G09 | Chỉ còn một cửa hàng sáng đèn | **Tracking** dọc dãy cửa hàng tối → **Dolly In** cửa hàng cuối | Phố đêm (`Scenes3D.LastStoreStreet`) | ĐÃ LÀM |
 | 8 | Ch6 H01 / H12 | Văn phòng trống / kết thúc | **Dolly Out + Crane Up** để lại YOU một mình | `Proto3D.OfficeAlone` (H01 làm 3D, H12 giữ 2D: cảnh kết có tên kênh) | ĐÃ LÀM (H01) |
 

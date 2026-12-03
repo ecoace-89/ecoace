@@ -1,4 +1,5 @@
 import { VO } from "./vo/timing";
+import { Box, Cam3, Cutout, Plane, Space, viewFor } from "./space";
 /**
  * CHƯƠNG 4 · THE REAL MISTAKE (kịch bản cảnh 47–57) — 20 cảnh, 1920 frame (~64s @30fps)
  * Nhịp: hoá đơn dài chạm đất → 2 hố đen hút tiền → núi vàng cạn → bóng bay lợi nhuận xì hơi
@@ -403,31 +404,63 @@ const F06 = () => {
 
 // F07 · Đối đầu: YOU (Antioco) vs Icahn, túi tiền bị giằng qua lại
 const F07 = () => {
+  // 3D: Orbit 140° quanh hai người + hạ dần xuống Low Angle. Sàn chia đôi màu hai phe.
+  // Ba Cutout (YOU, túi tiền, Icahn) không chồng nhau theo bề ngang để không cắt nhau khi gần đồng phẳng.
   const f = useCurrentFrame();
-  const bx = 960 + Math.sin(f * 0.16) * 110;
+  const dur = 90;
+  const k = interpolate(f, [0, dur], [0, 1], { ...clamp, easing: EASE.smooth });
+  const a = ((-70 + 140 * k) * Math.PI) / 180;
+  const r = 2300 - 350 * k;
+  const cam: Cam3 = { pos: [Math.sin(a) * r, -700 + 330 * k, Math.cos(a) * r], look: [0, -440, 0], fov: 40 };
+  const bx = Math.sin(f * 0.16) * 60;
+  const G = 6000;
+  const g = (v: number) => v + G / 2;
   return (
-    <Svg>
-      <Camera keys={[[0, { x: 960, y: 540, z: 1.06 }], [90, { x: 960, y: 540, z: 1.0 }, EASE.smooth]]}>
-        <Layer depth={0.7}>
-          <polygon points="-800,-600 1060,-600 860,1700 -800,1700" fill="#E8A598" />
-          <polygon points="1060,-600 2800,-600 2800,1700 860,1700" fill="#5E548E" />
-          <path d="M1060,-600 L860,1700" stroke={C.ink} strokeWidth={10} />
-        </Layer>
-        <Layer>
-          <Me x={520} y={1000} s={0.9} view="threeQuarter" pose="point" pose2="stand" mix={f < 44 ? Math.max(0, Math.sin(f * 0.45)) * 0.3 : 0.15} talk={f > 4 && f < 44} face={{ brow: "angry", eyes: "normal", mouth: f < 44 ? "frown" : "shout", symbols: ["vein"] }} />
-          <Extra x={1420} y={1010} s={1.45} shirt={ICAHN.shirt} hair={ICAHN.hair} hairColor={ICAHN.hairColor} glasses={ICAHN.glasses} mood="angry" cross talk={f > 46 && f < 84} />
-          <MoneyBag x={bx} y={760} s={1.0} r={Math.sin(f * 0.16) * 14} />
-          {/* tia điện giữa hai người */}
-          <polyline points={`700,560 ${780 + Math.sin(f) * 10},520 ${840},590 ${900 + Math.cos(f * 1.3) * 12},530 960,580 ${1020},520 ${1090 + Math.sin(f * 1.7) * 10},590 1160,540 1230,580`} fill="none" stroke="#FFE066" strokeWidth={10} strokeLinejoin="round" opacity={f % 4 < 2 ? 1 : 0.5} />
-          <text x={960} y={330} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={150} fill={GOLD} stroke={C.ink} strokeWidth={10} paintOrder="stroke" transform={`rotate(-6 960 330) scale(${1 + Math.max(0, 6 - f) * 0.1})`} style={{ transformOrigin: "960px 300px" }}>
-            VS
-          </text>
-          <FootPlate x={520} y={300} name="JOHN ANTIOCO" role="CEO" t={f - 8} />
-          <FootPlate x={1420} y={420} name="CARL ICAHN" role="INVESTOR" t={f - 14} />
-        </Layer>
-      </Camera>
+    <AbsoluteFill style={{ background: "linear-gradient(90deg, #6E3B4A 0%, #2A2440 50%, #2E2752 100%)" }}>
+      <Space cam={cam} bg="transparent">
+        <Plane at={[0, 0, 0]} w={G} h={G} anchor={[0.5, 0.5]} rx={90} fill="#2A2438">
+          <rect x={0} y={0} width={G / 2} height={G} fill="#B8786E" />
+          <rect x={G / 2} y={0} width={G / 2} height={G} fill="#4A4278" />
+          <circle cx={g(0)} cy={g(0)} r={900} fill="none" stroke="#FFE066" strokeWidth={14} opacity={0.7} />
+          <line x1={g(0)} y1={g(-900)} x2={g(0)} y2={g(900)} stroke="#FFE066" strokeWidth={10} strokeDasharray="40 30" />
+          <ellipse cx={g(-420)} cy={g(0)} rx={150} ry={60} fill="#000" opacity={0.25} />
+          <ellipse cx={g(420)} cy={g(0)} rx={170} ry={66} fill="#000" opacity={0.25} />
+        </Plane>
+        {Array.from({ length: 10 }, (_, i) => {
+          const ang = (18 + 36 * i) * (Math.PI / 180);
+          const x = Math.sin(ang) * 3000;
+          return <Box key={i} at={[x, 0, Math.cos(ang) * 3000]} ry={18 + 36 * i} w={160} h={1500} d={160} color={x < 0 ? "#7A4550" : "#3B3466"} top="#2A2438" />;
+        })}
+        <Cutout at={[-420, 0, 0]} facing={90} w={420} h={900} maxTilt={12}>
+          {(rel) => {
+            const v = viewFor(rel);
+            return (
+              <g>
+                <Me x={0} y={0} s={0.8} view={v.view === "back" ? "profile" : v.view} flip={v.flip} pose="point" pose2="stand" mix={f < 44 ? Math.max(0, Math.sin(f * 0.45)) * 0.3 : 0.15} talk={f > 4 && f < 44} face={{ brow: "angry", eyes: "normal", mouth: f < 44 ? "frown" : "shout", symbols: ["vein"] }} />
+                <FootPlate x={0} y={-760} name="JOHN ANTIOCO" role="CEO" t={f - 8} />
+              </g>
+            );
+          }}
+        </Cutout>
+        <Cutout at={[bx, -380, 0]} w={260} h={260} maxTilt={12}>
+          {() => <MoneyBag x={0} y={-90} s={0.9} r={Math.sin(f * 0.16) * 14} />}
+        </Cutout>
+        <Cutout at={[420, 0, 0]} facing={-90} w={420} h={900} maxTilt={12}>
+          {(rel) => (
+            <g>
+              <g transform={rel > 0 ? "scale(-1 1)" : undefined}>
+                <Extra x={0} y={0} s={1.15} shirt={ICAHN.shirt} hair={ICAHN.hair} hairColor={ICAHN.hairColor} glasses={ICAHN.glasses} mood="angry" cross talk={f > 46 && f < 84} />
+              </g>
+              <FootPlate x={0} y={-760} name="CARL ICAHN" role="INVESTOR" t={f - 14} />
+            </g>
+          )}
+        </Cutout>
+      </Space>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 40, opacity: interpolate(f, [40, 52], [1, 0], clamp) }}>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 140, color: GOLD, WebkitTextStroke: `10px ${C.ink}`, paintOrder: "stroke fill", transform: `rotate(-6deg) scale(${1 + Math.max(0, 6 - f) * 0.1})` }}>VS</div>
+      </AbsoluteFill>
       <FilmLook tone="punch" />
-    </Svg>
+    </AbsoluteFill>
   );
 };
 

@@ -132,7 +132,9 @@ const C08 = () => {
 2. Không chồng lớp phẳng song song sát nhau (thảm trên sàn, bóng, vệt nắng, nẹp cửa trên tường). Vẽ chúng **trong SVG của mặt phẳng nền** (xem `FloorShadows` trong `Proto3D.tsx`; bóng di động truyền toạ độ `[x, z, r]` vào sàn).
 3. Đường bay của máy không được xuyên qua vật (toà nhà, cột). Chừa hành lang trống dọc quỹ đạo, soát khung giữa shot.
 4. Vật "bật lên": bọc `Box` trong div `transform: translate3d(x,0,z) scale3d(1, pop, 1)` (`preserve-3d`), gốc ở chân. Không đẩy vật từ dưới sàn lên vì sẽ xuyên mặt sàn. Chữ nổi phía trên (+1) phải cao hơn mái lúc vật nảy lố (×1,15).
-5. SVG luôn `overflow: hidden` (có sẵn); `Cutout` tự nâng 3 px khỏi sàn.
+5. Nhiều `Cutout` đứng cạnh nhau (2 người + đạo cụ giữa): bề ngang các khung **không được chồng nhau**, vì nhìn chính diện chúng gần đồng phẳng và sẽ cắt nhau. Vòng cột trang trí phải nằm **ngoài** bán kính quỹ đạo máy.
+6. Mái nhà hai dốc: 2 `Plane` neo ở nóc (`anchor [0.5,0]`, `rx = ±atan2(sâu/2, cao mái)`), mép dưới trùng mép tường; tam giác hồi nhà là `Plane` riêng đặt sát trên mặt tường (xem `House3D` trong `Ch3Comeback.tsx`).
+7. SVG luôn `overflow: hidden` (có sẵn); `Cutout` tự nâng 3 px khỏi sàn.
 - **Khoanh vùng lỗi:** cho component nhận `hide` tạm thời, ẩn từng nhóm, render 1 khung `--scale=0.3`, so sánh.
 
 **12 công thức máy** (`pos` → `look`; đơn vị px thế giới; người cao khoảng 430, cửa 560):

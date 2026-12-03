@@ -1,3 +1,4 @@
+import { Box, Cam3Key, Cutout, Plane, Space, cam3At } from "./space";
 import { VO } from "./vo/timing";
 /**
  * CHƯƠNG 3 · THE COMEBACK NOBODY REMEMBERS (kịch bản cảnh 34–46) — 16 cảnh, 1725 frame (~57,5s @30fps)
@@ -49,46 +50,105 @@ const Mailbox: React.FC<{ x: number; y: number; fill?: number; s?: number; open?
 
 /* ======================= 16 CẢNH ======================= */
 
-// E01 · Phố ngoại ô: phong bì đỏ bay ùa vào, hộp thư nhà nào cũng đầy ắp
-const E01 = () => {
-  const f = useCurrentFrame();
-  const houses = [0, 1, 2, 3, 4, 5];
+// E01 · 3D: Aerial Reveal — từ trên cao bay hạ dần dọc phố ngoại ô, phong bì đỏ ùa xuống nhét đầy hộp thư từng nhà
+const HOUSE_C = ["#F2C9B8", "#CFE8C4", "#FFE9B0", "#D6E4F5", "#F2C9B8", "#E9D5F2", "#CFE8C4"];
+const HW = 360; // rộng nhà
+const HD = 300; // sâu nhà
+const WALL = 230;
+const RIDGE = 365;
+const houseX = (i: number) => (i - 3) * 600;
+const House3D: React.FC<{ x: number; c: string }> = ({ x, c }) => {
+  const L = Math.hypot(HD / 2, RIDGE - WALL);
+  const ang = (Math.atan2(HD / 2, RIDGE - WALL) * 180) / Math.PI;
+  const gable = (
+    <polygon points={`0,${RIDGE - WALL} ${HW / 2},0 ${HW},${RIDGE - WALL}`} fill={c} stroke={C.ink} strokeWidth={6} strokeLinejoin="round" />
+  );
   return (
-    <Svg>
-      <Camera keys={[[0, { x: 700, y: 150, z: 1.0 }], [80, { x: 940, y: 170, z: 1.0 }, EASE.linear], [118, { x: 1250, y: 470, z: 1.05 }, EASE.smooth]]}>
-        <Layer depth={0.15}>
-          <rect x={-1500} y={-1500} width={5000} height={3000} fill="#BFE3F2" />
-          <Cloud x={300 + f} y={140} s={1.1} />
-          <Cloud x={1400 + f * 0.6} y={220} s={0.8} />
-        </Layer>
-        <Layer depth={0.5}>
-          <Skyline x0={-600} x1={3000} base={720} seed={14} scale={0.32} />
-        </Layer>
-        <Layer>
-          <rect x={-800} y={700} width={4000} height={600} fill="#A8C686" />
-          <rect x={-800} y={890} width={4000} height={300} fill="#8D8BA0" stroke={C.ink} strokeWidth={6} />
-          {houses.map((i) => (
-            <House key={i} x={100 + i * 420} y={760} c={["#F2C9B8", "#CFE8C4", "#FFE9B0", "#D6E4F5", "#F2C9B8", "#E9D5F2"][i]} />
-          ))}
-          {houses.map((i) => (
-            <Mailbox key={`m${i}`} x={300 + i * 420} y={880} fill={interpolate(f, [40 + i * 10, 80 + i * 10], [0, 1], clamp)} />
-          ))}
-          {Array.from({ length: 26 }).map((_, i) => {
-            const t = f - i * 4;
-            if (t < 0 || t > 34) return null;
-            const tx = 300 + (i % 6) * 420;
-            const x = interpolate(t, [0, 34], [tx - 700, tx], clamp);
-            const y = interpolate(t, [0, 34], [80 + rnd(i, 2) * 200, 700], clamp) - Math.sin((t / 34) * Math.PI) * 180;
-            return <Envelope key={i} x={x} y={y} r={t * 10} s={0.42} />;
-          })}
-        </Layer>
-      </Camera>
-      <ChapterCard num={3} title="THE COMEBACK" at={10} out={84} />
-      <YearTag year="2003" />
-      <FilmLook tone="warm" />
-    </Svg>
+    <>
+      <Box
+        at={[x, 0, -150]}
+        w={HW}
+        h={WALL}
+        d={HD}
+        color={c}
+        front={
+          <g>
+            <rect x={HW / 2 - 32} y={WALL - 120} width={64} height={120} fill="#6B4A2E" stroke={C.ink} strokeWidth={6} />
+            <rect x={40} y={50} width={64} height={56} fill="#FFF3B8" stroke={C.ink} strokeWidth={5} />
+            <rect x={HW - 104} y={50} width={64} height={56} fill="#FFF3B8" stroke={C.ink} strokeWidth={5} />
+          </g>
+        }
+      />
+      {/* mái hai dốc: 2 mặt nghiêng gặp nhau ở nóc, mép dưới trùng mép tường (chạm cạnh, không cắt) */}
+      <Plane at={[x, -RIDGE, -150]} w={HW} h={L} anchor={[0.5, 0]} rx={ang} fill="#8B4A3A">
+        {[0.33, 0.66].map((k) => <line key={k} x1={0} y1={L * k} x2={HW} y2={L * k} stroke="#6E3528" strokeWidth={6} />)}
+      </Plane>
+      <Plane at={[x, -RIDGE, -150]} w={HW} h={L} anchor={[0.5, 0]} rx={-ang} fill="#7A4033" />
+      <Plane at={[x, -WALL, -150 + HD / 2]} w={HW} h={RIDGE - WALL}>{gable}</Plane>
+      <Plane at={[x, -WALL, -150 - HD / 2]} w={HW} h={RIDGE - WALL} ry={180}>{gable}</Plane>
+    </>
   );
 };
+const E01_3D: React.FC<{ dur: number }> = ({ dur }) => {
+  const f = useCurrentFrame();
+  const CAM: Cam3Key[] = [
+    [0, { pos: [-1700, -2500, 2900], look: [-800, -150, 0], fov: 48 }],
+    [dur * 0.5, { pos: [-300, -1300, 2050], look: [300, -180, 0], fov: 46 }],
+    [dur, { pos: [1150, -430, 1150], look: [1350, -230, 150], fov: 44 }],
+  ];
+  const cam = cam3At(CAM, f, EASE.smooth);
+  const GX0 = -3400;
+  const GZ0 = -1400;
+  const u = (x: number) => x - GX0;
+  const v = (z: number) => z - GZ0;
+  const envs = Array.from({ length: 21 }, (_, i) => ({ h: i % 7, t: f - 4 - i * 4 }));
+  return (
+    <AbsoluteFill style={{ background: "linear-gradient(#8ECDF0 0%, #CFEAF6 60%, #FCEBC4 100%)" }}>
+      <Space cam={cam} bg="transparent">
+        <Plane at={[0, 700, -2600]} w={9000} h={1500}>
+          <Skyline x0={0} x1={9000} base={1500} seed={14} scale={0.9} />
+        </Plane>
+        {/* cỏ + lối xe + vỉa hè + đường: một mặt phẳng */}
+        <Plane at={[GX0 + 3400, 0, GZ0 + 2000]} w={6800} h={4000} anchor={[0.5, 0.5]} rx={90} fill="#A8C686">
+          {Array.from({ length: 7 }, (_, i) => <rect key={i} x={u(houseX(i)) - 40} y={v(0)} width={80} height={330} fill="#C9C3B0" />)}
+          <rect x={0} y={v(330)} width={6800} height={120} fill="#D8D4C6" />
+          <rect x={0} y={v(450)} width={6800} height={380} fill="#8D8BA0" />
+          {Array.from({ length: 24 }, (_, i) => <rect key={i} x={i * 300} y={v(632)} width={160} height={14} fill="#F6C445" />)}
+        </Plane>
+        {Array.from({ length: 7 }, (_, i) => <House3D key={i} x={houseX(i)} c={HOUSE_C[i]} />)}
+        {Array.from({ length: 7 }, (_, i) => {
+          const got = envs.filter((e) => e.h === i && e.t >= 34).length;
+          return (
+            <Cutout key={i} at={[houseX(i) + 200, 0, 300]} w={220} h={300} maxTilt={10}>
+              {() => <Mailbox x={0} y={0} fill={got / 3} />}
+            </Cutout>
+          );
+        })}
+        {envs.map(({ h, t }, i) => {
+          if (t < 0 || t >= 34) return null;
+          const k = t / 34;
+          const tx = houseX(h) + 200;
+          const x = tx - 600 * (1 - k);
+          const y = -1500 + 1300 * k - Math.sin(k * Math.PI) * 260;
+          const z = 1200 - 880 * k;
+          return (
+            <Cutout key={i} at={[x, y, z]} w={160} h={130} maxTilt={30}>
+              {() => <Envelope x={0} y={-60} r={t * 12} s={0.6} />}
+            </Cutout>
+          );
+        })}
+      </Space>
+    </AbsoluteFill>
+  );
+};
+const E01 = () => (
+  <AbsoluteFill>
+    <E01_3D dur={120} />
+    <ChapterCard num={3} title="THE COMEBACK" at={10} out={84} />
+    <YearTag year="2003" />
+    <FilmLook tone="warm" />
+  </AbsoluteFill>
+);
 
 // E02 · CEO (YOU = John Antioco) ngồi nhìn phong bì đỏ bay ngoài cửa sổ — nhận ra mối nguy
 const E02 = () => {
