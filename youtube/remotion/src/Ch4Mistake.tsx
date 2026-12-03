@@ -1,3 +1,4 @@
+import { VO } from "./vo/timing";
 /**
  * CHƯƠNG 4 · THE REAL MISTAKE (kịch bản cảnh 47–57) — 20 cảnh, 1920 frame (~64s @30fps)
  * Nhịp: hoá đơn dài chạm đất → 2 hố đen hút tiền → núi vàng cạn → bóng bay lợi nhuận xì hơi
@@ -1142,5 +1143,5 @@ const LINES: Line[] = [
   [1835, 1890, "The U-turn in 2007.", "The U-turn"],
 ];
 
-export const CH4_FRAMES = chapterFrames(SHOTS);
-export const Ch4Mistake: React.FC = () => <ChapterTrack shots={SHOTS} lines={LINES} sfx={CH4_SFX} />;
+export const CH4_FRAMES = chapterFrames(SHOTS, VO.ch4);
+export const Ch4Mistake: React.FC = () => <ChapterTrack shots={SHOTS} lines={LINES} sfx={CH4_SFX} vo={VO.ch4} />;

@@ -1,13 +1,14 @@
+import { VO } from "./vo/timing";
 import React from "react";
-import { AbsoluteFill, interpolate, Sequence, useCurrentFrame } from "remotion";
+import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { Camera, EASE, Layer, useShake } from "./camera";
-import { Envelope, Extra, Subtitle, useBlink, useBob, YearTag } from "./kit";
+import { Envelope, Extra, useBlink, useBob, YearTag } from "./kit";
 import { C, FONT, H, W } from "./theme";
 import { CeoChair, CeoDesk, Cloud, FilmLook, HQTower, OfficeInterior, rnd, Sky, Skyline, Street } from "./world";
 import { RedChair } from "./character/Chair";
 import { BodyPose, Face, YouV2 } from "./character/YouV2";
-import { HOOK_SFX, SfxTrack } from "./Sfx";
-import { clamp, Me, Seat, Slam, Svg, useSubs } from "./stage";
+import { HOOK_SFX } from "./Sfx";
+import { ChapterTrack, chapterFrames, clamp, Me, Seat, Slam, Svg } from "./stage";
 
 /** Gáy YOU nhìn từ sau (dùng cho cảnh qua vai) */
 const YouBack: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
@@ -633,28 +634,5 @@ const LINES: [number, number, string, string?][] = [
   [780, 900, "Saying no was the right call. You almost won. So what actually went wrong?", "You almost won"],
 ];
 
-export const HOOK_V2_FRAMES = SHOTS.reduce((a, [, d]) => a + d, 0);
-
-export const HookV2: React.FC = () => {
-  const subs = useSubs();
-  let at = 0;
-  return (
-    <AbsoluteFill style={{ backgroundColor: "#000" }}>
-      {SHOTS.map(([Shot, d], i) => {
-        const from = at;
-        at += d;
-        return (
-          <Sequence key={i} from={from} durationInFrames={d}>
-            <Shot />
-          </Sequence>
-        );
-      })}
-      {subs && LINES.map(([from, to, text, hl], i) => (
-        <Sequence key={`l${i}`} from={from} durationInFrames={to - from}>
-          <Subtitle text={text} highlight={hl} />
-        </Sequence>
-      ))}
-      <SfxTrack cues={HOOK_SFX} />
-    </AbsoluteFill>
-  );
-};
+export const HOOK_V2_FRAMES = chapterFrames(SHOTS, VO.hook);
+export const HookV2: React.FC = () => <ChapterTrack shots={SHOTS} lines={LINES} sfx={HOOK_SFX} vo={VO.hook} />;

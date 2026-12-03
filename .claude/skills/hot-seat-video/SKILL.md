@@ -15,7 +15,8 @@ Kênh hoạt hình không lộ mặt, ngôi thứ hai ("You're Blockbuster's CEO
 4. **SFX**: thêm `CHN_SFX: Cue[]` vào `src/Sfx.tsx` (frame tính từ đầu chương = frame bắt đầu shot + frame cục bộ). Âm mới: viết hàm trong `tools/sfx.py`, thêm vào `LIB`, chạy `python3 tools/sfx.py`.
 5. **Đăng ký** trong `src/Root.tsx`: thêm `<Composition id="ChN…">` và nối thêm `Series.Sequence` vào `Pilot`.
 6. **Kiểm tra**: `npx tsc -p .` → render nháp `--scale=0.5` vào scratchpad → trích ~24 frame ghép contact sheet → soát lỗi chồng chữ / che mặt → sửa → chụp lại frame đã sửa.
-7. **Lưu**: commit **chỉ code** (+ `public/sfx/*.wav`, docs). `out/` đã được git bỏ qua. Chỉ render bản đầy đủ khi người dùng yêu cầu.
+7. **Giọng đọc** (sau khi đủ các chương): `python3 tools/export_vo.py` → người dùng thu bằng giọng chuẩn bên dưới, gửi mỗi chương một file → đổi sang `public/vo/NN-ten.mp3` → `python3 tools/align_vo.py` → nối `vo={VO.chN}` + `chapterFrames(SHOTS, VO.chN)`. Chi tiết: reference.md mục "Giọng đọc".
+8. **Lưu**: commit **chỉ code** (+ `public/sfx/*.wav`, `public/vo/*.mp3`, docs). `out/` đã được git bỏ qua. Chỉ render bản đầy đủ khi người dùng yêu cầu.
 
 ## Nhân vật (không được đổi)
 - **YOU V2**: semi-chibi ~3,4 đầu, **tóc vuốt keo, CÀ VẠT ĐỎ SIÊU DÀI**, hình khối tròn, nét `LINE=6`. Ngồi: `<Seat>` (đã kèm ghế đỏ, **không vẽ thêm RedChair**). Đứng: `<Me>`. Tỉ lệ chuẩn `K=0.75`. Có 3 góc `view`: front / threeQuarter / profile (lật trái bằng `flip`).
@@ -24,6 +25,7 @@ Kênh hoạt hình không lộ mặt, ngôi thứ hai ("You're Blockbuster's CEO
 - **Ghế đỏ = nhân vật thứ hai**, `heat` 0–3 = mức áp lực (bình tĩnh → bốc cháy).
 - **Dàn phụ theo hình khối**: đối thủ `Rival` (nhọn, tím/xanh lá) · hội đồng/kế toán/CEO khác `Board` (vuông, xám) · người thật = `Extra` chibi chung chung + **thẻ tên** (`FootPlate` đặt trên đầu, `NameTag`) · ẩn dụ động vật được phép (voi đeo cà vạt đỏ = bạn, kiến đeo ba lô phong bì đỏ = startup).
 - Trang phục theo thời đại: `era` 1975 / 1990 / 2000 / 2007.
+- **Người dẫn chuyện (giọng cố định cho MỌI tập)**: Kokoro TTS giọng **`am_fenrir` (Fenrir, nam Mỹ)**, tốc độ **0.95**, tiếng Anh, ấm và hơi kịch tính. Không đổi giọng giữa các chương hay các tập; nếu buộc phải đổi (Kokoro ngừng hoạt động…) thì đổi cho cả tập và ghi lại ở reference.md.
 
 ## Thiết bị kể chuyện lặp lại
 | Khi nào | Dùng |

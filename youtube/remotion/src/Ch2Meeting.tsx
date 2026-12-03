@@ -1,3 +1,4 @@
+import { VO } from "./vo/timing";
 /**
  * CHƯƠNG 2 · THE MEETING (kịch bản cảnh 21–33) — 16 cảnh quay, 1845 frame (~61s @30fps)
  * Nhịp: Dallas 2000 → 3 vị khách (thẻ tên) → lời chào hàng (ghép puzzle) → giá $50M
@@ -729,5 +730,5 @@ const LINES: Line[] = [
   [1680, 1845, "The real question isn't why you said no. It's what you did next.", "what you did next"],
 ];
 
-export const CH2_FRAMES = chapterFrames(SHOTS);
-export const Ch2Meeting: React.FC = () => <ChapterTrack shots={SHOTS} lines={LINES} sfx={CH2_SFX} />;
+export const CH2_FRAMES = chapterFrames(SHOTS, VO.ch2);
+export const Ch2Meeting: React.FC = () => <ChapterTrack shots={SHOTS} lines={LINES} sfx={CH2_SFX} vo={VO.ch2} />;

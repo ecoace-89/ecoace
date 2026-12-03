@@ -1,3 +1,4 @@
+import { VO } from "./vo/timing";
 /**
  * CHƯƠNG 5 · THE FALL (kịch bản cảnh 58–64) — 10 cảnh, 965 frame (~32s @30fps)
  * Nhịp: YOU lùi xe trên cao tốc, cả thế giới vượt lên → phong bì đỏ hoá tia sáng chui vào TV (streaming)
@@ -644,5 +645,5 @@ const LINES: Line[] = [
   [860, 935, "It's now a tourist attraction.", "tourist attraction"],
 ];
 
-export const CH5_FRAMES = chapterFrames(SHOTS);
-export const Ch5Fall: React.FC = () => <ChapterTrack shots={SHOTS} lines={LINES} sfx={CH5_SFX} />;
+export const CH5_FRAMES = chapterFrames(SHOTS, VO.ch5);
+export const Ch5Fall: React.FC = () => <ChapterTrack shots={SHOTS} lines={LINES} sfx={CH5_SFX} vo={VO.ch5} />;

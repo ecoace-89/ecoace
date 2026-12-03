@@ -1,3 +1,4 @@
+import { VO } from "./vo/timing";
 /**
  * CHƯƠNG 6 · THE LESSON (kịch bản cảnh 65–70) — 12 cảnh, 1290 frame (~43s @30fps)
  * Nhịp: YOU ngồi một mình trong văn phòng trống lúc hoàng hôn → hai cánh cửa: FUTURE hé sáng, YOU bước vào PAST
@@ -669,5 +670,5 @@ const LINES: Line[] = [
   [1135, 1225, "See you in the hot seat.", "hot seat"],
 ];
 
-export const CH6_FRAMES = chapterFrames(SHOTS);
-export const Ch6Lesson: React.FC = () => <ChapterTrack shots={SHOTS} lines={LINES} sfx={CH6_SFX} />;
+export const CH6_FRAMES = chapterFrames(SHOTS, VO.ch6);
+export const Ch6Lesson: React.FC = () => <ChapterTrack shots={SHOTS} lines={LINES} sfx={CH6_SFX} vo={VO.ch6} />;

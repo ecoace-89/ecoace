@@ -1,3 +1,4 @@
+import { VO } from "./vo/timing";
 /**
  * CHƯƠNG 3 · THE COMEBACK NOBODY REMEMBERS (kịch bản cảnh 34–46) — 16 cảnh, 1725 frame (~57,5s @30fps)
  * Nhịp: phong bì đỏ tràn ngập → CEO Antioco đứng dậy → phong bì XANH của bạn → đập két "phí trễ hạn"
@@ -684,5 +685,5 @@ const LINES: Line[] = [
   [1620, 1725, "Because of what happened inside your own building.", "inside your own building"],
 ];
 
-export const CH3_FRAMES = chapterFrames(SHOTS);
-export const Ch3Comeback: React.FC = () => <ChapterTrack shots={SHOTS} lines={LINES} sfx={CH3_SFX} />;
+export const CH3_FRAMES = chapterFrames(SHOTS, VO.ch3);
+export const Ch3Comeback: React.FC = () => <ChapterTrack shots={SHOTS} lines={LINES} sfx={CH3_SFX} vo={VO.ch3} />;

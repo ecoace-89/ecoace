@@ -10,8 +10,28 @@ npx remotion render src/index.ts Pilot out/pilot.mp4            # ghép đầy �
 npx remotion render src/index.ts Pilot out/pilot-subs.mp4 --props='{"subs":true}'   # bản CÓ phụ đề in hình (Shorts/TikTok)
 python3 tools/sfx.py                                            # tạo lại public/sfx/*.wav
 python3 tools/export_vo.py                                      # xuất lời dẫn theo chương → youtube/voiceover/*.txt (cho TTS)
+python3 tools/align_vo.py [--debug]                             # khớp giọng ↔ hình → src/vo/timing.ts + youtube/voiceover/pilot.srt
 ```
-Giọng đọc: người dùng tự thu bằng TTS từ `youtube/voiceover/*.txt` (hướng dẫn trong README ở đó), gửi lại mỗi chương một file `NN-ten-chuong.mp3` → đặt vào `public/vo/` → đo khoảng lặng giữa các đoạn để khớp lại thời lượng shot + phụ đề + SFX.
+
+## Giọng đọc (người dẫn chuyện)
+**Chuẩn giọng — giữ nguyên cho mọi tập:**
+| Thông số | Giá trị |
+|---|---|
+| Công cụ | Kokoro TTS (miễn phí, bản demo web hoặc tab Stream) |
+| Giọng | `am_fenrir` — Fenrir, nam Mỹ (F0 ~142 Hz, biên độ cao độ ~11 nửa cung, nghỉ câu đều 0,75–0,9 s) |
+| Tốc độ | 0.95 |
+| Đầu vào | `youtube/voiceover/oneline/NN-ten.txt` (cả chương trên 1 dòng; bản demo chỉ đọc tới dấu xuống dòng đầu tiên) |
+| Sửa phát âm | chỉ sửa trong bản dán vào Kokoro: `[Icahn](/ˈaɪkɑːn/)`, `[Huizenga](/ˈhaɪzɪŋɡə/)`, `[Antioco](/æntiˈoʊkoʊ/)`. File gốc + phụ đề giữ nguyên |
+| Không dùng | Michael (đều đều, nghỉ thất thường), giọng trả phí khác cho riêng một chương |
+
+**Quy trình:**
+1. `export_vo.py` → người dùng thu từng chương, gửi `NN-ten.wav`.
+2. Đổi sang mp3: `ffmpeg -i NN-ten.wav -ar 48000 -ac 1 -c:a libmp3lame -b:a 160k public/vo/NN-ten.mp3` (commit các mp3 này).
+3. `align_vo.py`: tìm khoảng lặng (RMS 10 ms). Kokoro nghỉ ~0,8 s giữa các **đoạn** (= các câu nối đến dấu câu mạnh, như trong file txt) và chỉ ~0,1–0,3 s trong đoạn → cắt theo khoảng lặng dài trước, rồi khớp chi tiết bằng DP (âm tiết × tốc độ). Nếu in `! … khớp toàn chương` → kiểm tra bằng `--debug`.
+4. Timeline mới: giữ nhịp giọng; dòng nào cảnh cũ dài hơn thì giữ ≥ 80 % (`HOLD`) bằng cách chèn im lặng (HOT SEAT, câu đinh có chỗ thở). Cảnh co giãn bằng `Freeze` theo neo (frame cũ → mới, cho phép số lẻ nên mượt), SFX dời theo và nhỏ đi `SFX_UNDER_VO` = 0,75.
+5. Mỗi chương: `export const CHN_FRAMES = chapterFrames(SHOTS, VO.chN)` · `<ChapterTrack … vo={VO.chN} />`. Bỏ `vo` → về timeline gốc (khi đang dựng chương mới chưa có giọng).
+6. Kiểm tra: `--debug` (độ dài từng dòng hợp lý) · render nháp `--props='{"subs":true}'` xem phụ đề trùng cảnh · tương quan audio render với mp3 (lệch ≤ 20 ms).
+7. **Xuất bản**: mỗi chương 1 file là đủ, không cần ghép tay — `Pilot` tự nối 7 phần. Video chính không in phụ đề → tải `youtube/voiceover/pilot.srt` lên YouTube làm CC. Âm lượng bản ghép ~−19 LUFS: chuẩn hoá khi xuất `ffmpeg -i out/pilot.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5 out/pilot-yt.mp4`.
 Chromium đã cấu hình trong `remotion.config.ts`. Kiểm tra âm: `ffprobe` (có stream aac) và đo RMS từng giây bằng `ffmpeg -f f32le`.
 
 ## File
@@ -51,7 +71,7 @@ stand · point · shrug · fistPump · armsCrossed · holdPaper · seatLeanBack 
 ## Diễn xuất khi nói (tay chân + miệng)
 - Nhân vật **trên hình** đang nói (trong khung bóng thoại hoặc khi lời dẫn là lời của họ): bật `talk` đúng khoảng frame nói, vd `talk={f > 6 && f < 40}`. YOU/Board/Extra đều có.
 - Tay: YOU dùng `pose` → `pose2` với `mix` 0..1 (nội suy khuỷu + bàn tay), vd chỉ tay nhịp nhàng `pose="point" pose2="stand" mix={Math.max(0, Math.sin(f*0.45))*0.3}`; Extra dùng `gesture` (explain = hai tay đưa lên xuống, wave, point).
-- Lời dẫn chuyện ở ngoài khung → YOU **không** mấp máy theo lời dẫn. Khớp môi thật theo giọng đọc: làm sau khi có file voice (lấy biên độ âm thanh điều khiển `talkOpen`).
+- Lời dẫn chuyện ở ngoài khung → YOU **không** mấp máy theo lời dẫn. Nhân vật trên hình nói thì vẫn dùng `talk` (giọng chỉ có người dẫn chuyện).
 - Tránh để tay/micro che miệng đang nói; người nhỏ hơn ~0,6 thì miệng gần như không thấy, thêm cử chỉ tay thay vào.
 
 ## Bố cục màn hình (1920×1080)

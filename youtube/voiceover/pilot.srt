@@ -1,0 +1,392 @@
+1
+00:00:00,060 --> 00:00:04,857
+It's the year 2000. You run the biggest video rental company on Earth.
+
+2
+00:00:05,470 --> 00:00:10,947
+Nine thousand stores. Millions of customers. Every Friday night, America comes to you.
+
+3
+00:00:11,540 --> 00:00:14,667
+Then three guys from California walk into your office.
+
+4
+00:00:15,210 --> 00:00:20,617
+Their company mails DVDs in red envelopes. It's losing money. A lot of money.
+
+5
+00:00:21,220 --> 00:00:24,397
+And they want to sell it to you. For fifty million dollars.
+
+6
+00:00:24,890 --> 00:00:25,867
+You say no.
+
+7
+00:00:26,490 --> 00:00:34,077
+Ten years later, you're bankrupt. And that company is about to become one of the most valuable entertainment businesses in the world.
+
+8
+00:00:34,670 --> 00:00:36,527
+Everyone says that "no" killed you.
+
+9
+00:00:37,060 --> 00:00:38,417
+Here's the thing: they're wrong.
+
+10
+00:00:39,060 --> 00:00:43,397
+Saying no was the right call. You almost won. So what actually went wrong?
+
+11
+00:00:44,027 --> 00:00:46,913
+To understand the fall, you need to understand the throne.
+
+12
+00:00:47,577 --> 00:00:51,523
+Your company opened its first store in Dallas in 1985.
+
+13
+00:00:52,097 --> 00:00:55,342
+A businessman named Wayne Huizenga bought in two years later
+
+14
+00:00:55,342 --> 00:00:57,773
+and did one thing: build. Fast.
+
+15
+00:00:58,327 --> 00:01:01,663
+At one point, a new store was opening roughly every day.
+
+16
+00:01:02,217 --> 00:01:07,233
+By the early 2000s, you're everywhere. Around nine thousand stores, worldwide.
+
+17
+00:01:07,847 --> 00:01:10,943
+And you've found the most beautiful business model in retail.
+
+18
+00:01:11,517 --> 00:01:12,833
+It's not the rentals.
+
+19
+00:01:13,517 --> 00:01:16,023
+It's what happens when people bring them back late.
+
+20
+00:01:16,547 --> 00:01:20,603
+Late fees. Reports put them at hundreds of millions of dollars a year.
+
+21
+00:01:21,147 --> 00:01:23,943
+Your customers hate them. Your accountants love them.
+
+22
+00:01:24,477 --> 00:01:25,493
+Remember that.
+
+23
+00:01:27,357 --> 00:01:31,143
+Because that money is going to matter more than Netflix ever did.
+
+24
+00:01:31,793 --> 00:01:33,520
+Dallas. The year 2000.
+
+25
+00:01:34,143 --> 00:01:37,090
+The three visitors are Reed Hastings, Marc Randolph,
+
+26
+00:01:37,090 --> 00:01:39,560
+and their finance chief, Barry McCarthy.
+
+27
+00:01:40,153 --> 00:01:43,420
+Their pitch: Netflix runs your website. You run the stores.
+
+28
+00:01:43,943 --> 00:01:45,470
+Together, you own the future.
+
+29
+00:01:46,343 --> 00:01:48,490
+Price tag? Fifty million dollars.
+
+30
+00:01:48,973 --> 00:01:52,760
+According to Randolph, your side of the table struggled not to laugh.
+
+31
+00:01:53,283 --> 00:01:54,830
+So, CEO… what do you do?
+
+32
+00:01:57,283 --> 00:01:59,340
+Before you answer, look at what you know.
+
+33
+00:01:59,883 --> 00:02:05,350
+Netflix has only a few hundred thousand subscribers. You have millions of customers.
+
+34
+00:02:05,903 --> 00:02:09,930
+Netflix is bleeding money. Tens of millions of dollars a year.
+
+35
+00:02:10,463 --> 00:02:15,280
+And the dot-com bubble is bursting. Internet companies are dropping like flies.
+
+36
+00:02:15,803 --> 00:02:20,050
+Oh, and most homes are still on dial-up. Streaming a movie? Science fiction.
+
+37
+00:02:20,613 --> 00:02:24,120
+So you pass. And honestly? Most CEOs would have done the same.
+
+38
+00:02:24,723 --> 00:02:28,450
+The real question isn't why you said no. It's what you did next.
+
+39
+00:02:29,627 --> 00:02:32,723
+A few years later, those red envelopes are everywhere.
+
+40
+00:02:33,377 --> 00:02:37,863
+Your CEO, John Antioco, sees the danger. So he does something bold.
+
+41
+00:02:38,457 --> 00:02:42,213
+In 2004, you launch your own DVD-by-mail service.
+
+42
+00:02:42,777 --> 00:02:45,593
+Then you do the unthinkable. You kill late fees.
+
+43
+00:02:46,377 --> 00:02:47,713
+Your accountants scream.
+
+44
+00:02:48,377 --> 00:02:51,113
+Then, in 2006, you play your trump card.
+
+45
+00:02:51,667 --> 00:02:56,212
+It's called Total Access. Rent online, return the DVD at any store,
+
+46
+00:02:56,212 --> 00:02:58,883
+and walk out with a new movie on the spot.
+
+47
+00:02:59,812 --> 00:03:03,859
+Netflix can't do that. Netflix doesn't have nine thousand stores.
+
+48
+00:03:04,412 --> 00:03:08,469
+Subscribers pour in. Your online service climbs into the millions.
+
+49
+00:03:09,032 --> 00:03:11,579
+Netflix's growth slows. Its stock wobbles.
+
+50
+00:03:12,112 --> 00:03:14,409
+For a moment, the giant has caught the startup.
+
+51
+00:03:15,312 --> 00:03:16,219
+You're winning.
+
+52
+00:03:17,312 --> 00:03:19,479
+So why does nobody remember this part?
+
+53
+00:03:19,992 --> 00:03:22,459
+Because of what happened inside your own building.
+
+54
+00:03:23,293 --> 00:03:24,660
+Winning is expensive.
+
+55
+00:03:25,693 --> 00:03:28,520
+Killing late fees and building the online business
+
+56
+00:03:28,520 --> 00:03:31,830
+reportedly cost you hundreds of millions of dollars.
+
+57
+00:03:32,373 --> 00:03:33,650
+Your profits shrink.
+
+58
+00:03:34,133 --> 00:03:37,060
+And some very powerful shareholders are not happy.
+
+59
+00:03:37,633 --> 00:03:40,913
+Leading them is billionaire investor Carl Icahn,
+
+60
+00:03:40,913 --> 00:03:43,690
+who's been fighting with Antioco over the money.
+
+61
+00:03:44,333 --> 00:03:47,810
+Their argument is simple: stop burning cash on the internet.
+
+62
+00:03:48,343 --> 00:03:49,910
+The stores are what make money.
+
+63
+00:03:50,433 --> 00:03:54,367
+In 2007, after a bitter fight over pay and spending,
+
+64
+00:03:54,367 --> 00:03:55,570
+Antioco is out.
+
+65
+00:03:56,233 --> 00:03:59,600
+Now you're the new CEO. Your board wants profits this year.
+
+66
+00:04:00,153 --> 00:04:02,810
+Your future needs cash for years. Which do you pick?
+
+67
+00:04:04,553 --> 00:04:06,700
+The new boss, Jim Keyes, picks profit.
+
+68
+00:04:07,253 --> 00:04:09,170
+Spending on online is pulled back.
+
+69
+00:04:09,663 --> 00:04:11,620
+The focus swings back to the stores.
+
+70
+00:04:12,153 --> 00:04:15,793
+And in 2008, he tells a reporter that Netflix
+
+71
+00:04:15,793 --> 00:04:18,550
+isn't even "on the radar screen" as competition.
+
+72
+00:04:19,183 --> 00:04:20,510
+That's the real mistake.
+
+73
+00:04:20,973 --> 00:04:22,530
+Not the "no" in 2000.
+
+74
+00:04:23,023 --> 00:04:24,940
+The U-turn in 2007.
+
+75
+00:04:26,093 --> 00:04:28,250
+While you turn back, the world speeds up.
+
+76
+00:04:29,293 --> 00:04:32,000
+Netflix starts streaming movies straight to your screen.
+
+77
+00:04:32,543 --> 00:04:35,072
+Red kiosks pop up outside supermarkets,
+
+78
+00:04:35,072 --> 00:04:38,120
+renting DVDs for about a dollar a night.
+
+79
+00:04:38,683 --> 00:04:41,500
+Then the 2008 financial crisis hits.
+
+80
+00:04:42,053 --> 00:04:45,523
+In 2010, the company that once owned Friday night
+
+81
+00:04:45,523 --> 00:04:46,830
+files for bankruptcy.
+
+82
+00:04:47,413 --> 00:04:49,150
+Store after store goes dark.
+
+83
+00:04:49,643 --> 00:04:52,080
+Today, just one is left, in Bend, Oregon.
+
+84
+00:04:52,683 --> 00:04:54,330
+It's now a tourist attraction.
+
+85
+00:04:55,960 --> 00:04:58,777
+So, did saying no to Netflix kill Blockbuster?
+
+86
+00:04:59,430 --> 00:05:00,137
+No.
+
+87
+00:05:00,610 --> 00:05:02,527
+Saying no to its own future did.
+
+88
+00:05:03,090 --> 00:05:04,297
+You saw the threat.
+
+89
+00:05:04,840 --> 00:05:06,147
+You built the answer.
+
+90
+00:05:06,680 --> 00:05:07,677
+You were winning.
+
+91
+00:05:08,130 --> 00:05:09,347
+And then you flinched.
+
+92
+00:05:10,210 --> 00:05:13,807
+So, be honest. If you were on that board in 2007…
+
+93
+00:05:14,390 --> 00:05:16,627
+Would you have kept spending? Or cashed out?
+
+94
+00:05:18,657 --> 00:05:19,933
+Tell me in the comments.
+
+95
+00:05:21,110 --> 00:05:23,167
+Next time, you're the CEO of Kodak.
+
+96
+00:05:23,857 --> 00:05:25,927
+And your own engineer just invented
+
+97
+00:05:25,927 --> 00:05:27,643
+the thing that will destroy you.
+
+98
+00:05:28,461 --> 00:05:29,777
+See you in the hot seat.
+

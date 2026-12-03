@@ -1,6 +1,6 @@
 /** Thành phần dựng cảnh dùng chung cho mọi chương (Hook, Ch1, ...) */
 import React from "react";
-import { AbsoluteFill, interpolate, Sequence, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Freeze, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { EASE } from "./camera";
 import { Subtitle, YearTag } from "./kit";
 import { Cue, SfxTrack } from "./Sfx";
@@ -126,29 +126,78 @@ export const withSubs = (Comp: React.FC) => {
   return Wrapped;
 };
 
-/* ---------- Lắp ráp một chương: chuỗi cảnh + phụ đề + track SFX ---------- */
+/* ---------- Lắp ráp một chương: chuỗi cảnh + phụ đề + track SFX (+ giọng đọc) ---------- */
 export type Line = [from: number, to: number, text: string, highlight?: string];
-export const chapterFrames = (shots: [React.FC, number][]) => shots.reduce((a, [, d]) => a + d, 0);
-export const ChapterTrack: React.FC<{ shots: [React.FC, number][]; lines: Line[]; sfx: Cue[] }> = ({ shots, lines, sfx }) => {
+
+/** Thời gian giọng đọc của một chương — sinh tự động bởi tools/align_vo.py vào src/vo/timing.ts. */
+export type Vo = {
+  audio: string;                       // file trong public/
+  frames: number;                      // độ dài chương sau khi khớp giọng
+  anchors: [old: number, now: number][]; // frame cũ → frame mới (tuyến tính từng khúc)
+  clips: [at: number, trim: number, dur: number][]; // đoạn audio: đặt tại `at`, bắt đầu từ `trim` trong file
+  lines: [from: number, to: number][]; // thời gian phụ đề mới, cùng thứ tự LINES
+};
+const lerpMap = (pts: [number, number][], x: number, inv = false) => {
+  const P = inv ? pts.map(([a, b]) => [b, a] as [number, number]) : pts;
+  if (x <= P[0][0]) return P[0][1] + (x - P[0][0]) * ((P[1][1] - P[0][1]) / (P[1][0] - P[0][0]));
+  for (let i = 1; i < P.length; i++) {
+    if (x <= P[i][0]) return P[i - 1][1] + ((x - P[i - 1][0]) * (P[i][1] - P[i - 1][1])) / (P[i][0] - P[i - 1][0]);
+  }
+  const n = P.length - 1;
+  return P[n][1] + (x - P[n][0]);
+};
+/** Cảnh được co giãn theo giọng: frame mới → frame cũ của shot (cho phép số lẻ → chuyển động mượt). */
+const Remapped: React.FC<{ Shot: React.FC; start: number; oldStart: number; d: number; vo: Vo }> = ({ Shot, start, oldStart, d, vo }) => {
+  const f = useCurrentFrame();
+  const old = Math.min(Math.max(lerpMap(vo.anchors, start + f, true) - oldStart, 0), d - 1);
+  return (
+    <Freeze frame={old}>
+      <Shot />
+    </Freeze>
+  );
+};
+export const VO_VOLUME = 1;
+export const SFX_UNDER_VO = 0.75; // SFX nhỏ lại khi có giọng đọc
+
+export const chapterFrames = (shots: [React.FC, number][], vo?: Vo) => vo?.frames ?? shots.reduce((a, [, d]) => a + d, 0);
+export const ChapterTrack: React.FC<{ shots: [React.FC, number][]; lines: Line[]; sfx: Cue[]; vo?: Vo }> = ({ shots, lines, sfx, vo }) => {
   const subs = useSubs();
+  const map = (x: number) => (vo ? lerpMap(vo.anchors, x) : x);
   let at = 0;
+  const shown: Line[] = vo ? lines.map(([, , t, h], i) => [vo.lines[i][0], vo.lines[i][1], t, h]) : lines;
+  const cues: Cue[] = vo ? sfx.map(([f, n, v, note]) => [Math.round(map(f)), n, v * SFX_UNDER_VO, note] as Cue) : sfx;
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       {shots.map(([Shot, d], i) => {
-        const from = at;
+        const oldStart = at;
         at += d;
+        if (!vo) {
+          return (
+            <Sequence key={i} from={oldStart} durationInFrames={d}>
+              <Shot />
+            </Sequence>
+          );
+        }
+        const start = Math.round(map(oldStart));
+        const end = i === shots.length - 1 ? vo.frames : Math.round(map(at));
+        if (end <= start) return null;
         return (
-          <Sequence key={i} from={from} durationInFrames={d}>
-            <Shot />
+          <Sequence key={i} from={start} durationInFrames={end - start}>
+            <Remapped Shot={Shot} start={start} oldStart={oldStart} d={d} vo={vo} />
           </Sequence>
         );
       })}
-      {subs && lines.map(([from, to, text, hl], i) => (
-        <Sequence key={`l${i}`} from={from} durationInFrames={to - from}>
+      {subs && shown.map(([from, to, text, hl], i) => (
+        <Sequence key={`l${i}`} from={from} durationInFrames={Math.max(to - from, 1)}>
           <Subtitle text={text} highlight={hl} />
         </Sequence>
       ))}
-      <SfxTrack cues={sfx} />
+      <SfxTrack cues={cues} />
+      {vo && vo.clips.map(([from, trim, dur], i) => (
+        <Sequence key={`v${i}`} from={Math.round(from)} durationInFrames={Math.max(Math.round(dur), 1)} layout="none">
+          <Audio src={staticFile(vo.audio)} trimBefore={Math.round(trim)} volume={VO_VOLUME} />
+        </Sequence>
+      ))}
     </AbsoluteFill>
   );
 };

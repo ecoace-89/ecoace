@@ -1,3 +1,4 @@
+import { VO } from "./vo/timing";
 /**
  * CHƯƠNG 1 · THE EMPIRE (kịch bản cảnh 11–20) — 13 cảnh quay, 1530 frame (~51s @30fps)
  * Nhịp: ngai vàng → tua ngược 1985 → người xây đế chế → mọc cửa hàng → khắp thế giới
@@ -5,15 +6,15 @@
  * Không dùng logo / thương hiệu thật. Con số chỉ dùng khi đã có trong kịch bản (~9.000).
  */
 import React from "react";
-import { AbsoluteFill, Freeze, interpolate, Sequence, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Freeze, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { Camera, EASE, Layer, useShake } from "./camera";
-import { Extra, Subtitle, useBlink, YearTag } from "./kit";
+import { Extra, useBlink, YearTag } from "./kit";
 import { C, FONT } from "./theme";
 import { CeoDesk, Cloud, FilmLook, OfficeInterior, rnd, Sky, Skyline, Storefront, Street } from "./world";
 import { Board } from "./character/Cast";
 import { Hand } from "./character/parts";
-import { CH1_SFX, SfxTrack } from "./Sfx";
-import { clamp, Me, overlay, Seat, Slam, Svg } from "./stage";
+import { CH1_SFX } from "./Sfx";
+import { ChapterTrack, chapterFrames, clamp, Me, overlay, Seat, Slam, Svg } from "./stage";
 import { ChapterCard, Coin, Counter, GOLD, GOLD_D, LateYear, MONO, NameTag, PAL, Pill, Rays, Rewind, Stamp, VhsBox } from "./overlays";
 import { smoothPath, WORLD } from "./geo";
 
@@ -761,27 +762,5 @@ const LINES: [number, number, string, string?][] = [
   [1443, 1530, "Because that money is going to matter more than Netflix ever did.", "more than Netflix"],
 ];
 
-export const CH1_FRAMES = SHOTS.reduce((a, [, d]) => a + d, 0);
-
-export const Ch1Empire: React.FC = () => {
-  let at = 0;
-  return (
-    <AbsoluteFill style={{ backgroundColor: "#000" }}>
-      {SHOTS.map(([Shot, d], i) => {
-        const from = at;
-        at += d;
-        return (
-          <Sequence key={i} from={from} durationInFrames={d}>
-            <Shot />
-          </Sequence>
-        );
-      })}
-      {LINES.map(([from, to, text, hl], i) => (
-        <Sequence key={`l${i}`} from={from} durationInFrames={to - from}>
-          <Subtitle text={text} highlight={hl} />
-        </Sequence>
-      ))}
-      <SfxTrack cues={CH1_SFX} />
-    </AbsoluteFill>
-  );
-};
+export const CH1_FRAMES = chapterFrames(SHOTS, VO.ch1);
+export const Ch1Empire: React.FC = () => <ChapterTrack shots={SHOTS} lines={LINES} sfx={CH1_SFX} vo={VO.ch1} />;

@@ -16,8 +16,8 @@ Tổng khoảng **779 từ ≈ 6 phút**. Không cần cố đọc cho khớp c�
 
 ## Cách thu
 1. **Ngôn ngữ:** tiếng Anh. Dùng **cùng một giọng và cùng thiết lập cho cả 7 file**, để giọng không đổi giữa các chương.
-2. **Giọng:** người kể chuyện tài liệu, ấm, rõ, hơi kịch tính và có chút hài hước. Không đọc kiểu quảng cáo.
-3. **Tốc độ:** tự nhiên, khoảng 150–160 từ/phút.
+2. **Giọng chuẩn của kênh:** Kokoro TTS, giọng **Fenrir (`am_fenrir`)**, tốc độ **0.95**. Dán file trong `oneline/` (cả chương trên một dòng). Mọi tập đều dùng đúng giọng này.
+3. **Tốc độ:** khoảng 150 từ/phút (đúng với Fenrir ở 0.95).
 4. **Ngắt hơi:** mỗi dòng trống giữa các đoạn nên là khoảng lặng **0,5–1 giây**. Đây là mốc tôi dùng để khớp câu với cảnh, nên đừng nối liền các đoạn.
 5. **Đừng sửa câu chữ:** phụ đề trên video phải khớp lời đọc. Nếu muốn đổi câu nào, báo tôi để sửa cả phụ đề.
 
@@ -50,10 +50,10 @@ Nếu công cụ đọc sai, chỉ sửa tên trong bản dán vào công cụ t
 - Cắt bớt khoảng lặng ở đầu và cuối file, chỉ để ≤ 0,3 s.
 - Gửi bằng cách đính kèm vào chat. Nếu công cụ chỉ xuất được từng câu, gửi cả thư mục kèm số thứ tự cũng được.
 
-## Sau khi nhận file, tôi sẽ làm
-1. Đặt file vào `remotion/public/vo/`.
-2. Đo khoảng lặng để biết mỗi đoạn bắt đầu lúc nào, rồi co giãn từng cảnh và phụ đề cho khớp giọng.
-3. Dời SFX theo và cho miệng nhân vật nhép theo âm thanh ở các chỗ có nói.
-4. Ghép giọng vào từng chương, rồi render theo yêu cầu.
+## Sau khi nhận file (tự động)
+1. Đổi sang mp3 48 kHz, đặt vào `remotion/public/vo/`.
+2. `python3 tools/align_vo.py`: đo khoảng lặng, co giãn từng cảnh + phụ đề + SFX theo giọng, sinh `src/vo/timing.ts`.
+3. Sinh luôn `pilot.srt` (phụ đề CC tải lên YouTube cho bản không in chữ).
+4. Render `Pilot` ra video hoàn chỉnh khi được yêu cầu. Không cần ghép tay.
 
 Xuất lại các file `.txt` khi kịch bản thay đổi: `cd youtube/remotion && python3 tools/export_vo.py`.
