@@ -1,3 +1,4 @@
+import { StoreField } from "./Scenes3D";
 import { VO } from "./vo/timing";
 /**
  * CHƯƠNG 1 · THE EMPIRE (kịch bản cảnh 11–20) — 13 cảnh quay, 1530 frame (~51s @30fps)
@@ -233,61 +234,14 @@ const C04 = () => {
 
 // C05 · Tua nhanh ngày-đêm: cửa hàng mọc lên như nấm khắp chân trời
 const C05 = () => {
-  const f = useCurrentFrame();
-  const day = (Math.cos((f / 40) * Math.PI * 2) + 1) / 2; // 1 = trưa, 0 = đêm
-  const sky = (a: string, b: string) => {
-    const pa = a.match(/\w\w/g)!.map((h) => parseInt(h, 16));
-    const pb = b.match(/\w\w/g)!.map((h) => parseInt(h, 16));
-    return `rgb(${pa.map((v, i) => Math.round(v * day + pb[i] * (1 - day))).join(",")})`;
-  };
-  const rows: { y: number; s: number; n: number; gap: number; off: number }[] = [
-    { y: 640, s: 0.2, n: 18, gap: 120, off: -200 },
-    { y: 760, s: 0.3, n: 12, gap: 190, off: -260 },
-    { y: 920, s: 0.42, n: 9, gap: 270, off: -320 },
-  ];
-  let idx = 0;
+  // 3D: cửa hàng bật lên lan dần, ngày/đêm luân phiên · Crane Up + Aerial Pullback (Scenes3D.StoreField)
   return (
-    <Svg>
-      <Camera keys={[[0, { x: 900, y: 540, z: 1.08 }], [120, { x: 1100, y: 540, z: 1.0 }, EASE.linear]]}>
-        <Layer depth={0.1}>
-          <rect x={-1000} y={-1000} width={4000} height={1700} fill={sky("9FD3E8", "1B1838")} />
-          <circle cx={960 + Math.sin((f / 40) * Math.PI * 2) * 700} cy={520 - day * 380} r={70} fill={day > 0.5 ? "#FFE29A" : "#FFF6D5"} stroke={C.ink} strokeWidth={5} />
-        </Layer>
-        <Layer depth={0.3}>
-          {[0, 1, 2, 3].map((i) => (
-            <Cloud key={i} x={((i * 700 + f * 22) % 3200) - 600} y={120 + i * 60} s={0.9} night={day < 0.4} />
-          ))}
-        </Layer>
-        <Layer>
-          <rect x={-1000} y={600} width={4000} height={800} fill={sky("CFE3A6", "3B4A3A")} />
-          {rows.map((r, ri) =>
-            Array.from({ length: r.n }).map((_, k) => {
-              const i = idx++;
-              const start = 6 + ((i * 37) % 47) * 2.1;
-              const a = f - start;
-              if (a < 0) return null;
-              const pop = a < 4 ? a / 4 * 1.2 : a < 8 ? 1.2 - ((a - 4) / 4) * 0.2 : 1;
-              const x = r.off + k * r.gap + rnd(i, 7) * 40;
-              return (
-                <g key={`${ri}-${k}`}>
-                  <g transform={`translate(${x} ${r.y}) scale(${r.s} ${r.s * pop}) translate(0 -740)`}>
-                    <Storefront x={0} lit={day < 0.6 || true} i={i} />
-                  </g>
-                  {a < 22 && (
-                    <text x={x + 200 * r.s} y={r.y - 520 * r.s - a * 3} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={60 * r.s + 18} fill={C.green} stroke={C.ink} strokeWidth={5} paintOrder="stroke" opacity={1 - a / 22}>
-                      +1
-                    </text>
-                  )}
-                </g>
-              );
-            }),
-          )}
-        </Layer>
-      </Camera>
+    <AbsoluteFill>
+      <StoreField dur={120} />
       <Slam text="BUILD. FAST." at={68} size={190} y={-300} color={GOLD} />
       <YearTag year="1989" />
       <FilmLook tone="neutral" />
-    </Svg>
+    </AbsoluteFill>
   );
 };
 

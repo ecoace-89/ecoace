@@ -1,3 +1,4 @@
+import { OfficeAlone } from "./Proto3D";
 import { VO } from "./vo/timing";
 /**
  * CHƯƠNG 6 · THE LESSON (kịch bản cảnh 65–70) — 12 cảnh, 1290 frame (~43s @30fps)
@@ -106,58 +107,13 @@ const ChannelTitle = overlay(({ at }: { at: number }) => {
 /* ======================= 12 CẢNH ======================= */
 
 // H01 · Hoàng hôn, văn phòng trống đồ đạc đã đóng thùng: YOU ngồi lại ghế đỏ, nhìn ra cửa sổ
-const H01 = () => {
-  const f = useCurrentFrame();
-  return (
-    <Svg>
-      <Camera keys={[[0, { x: 1000, y: 560, z: 1.0 }], [120, { x: 1130, y: 590, z: 1.14 }, EASE.smooth]]}>
-        <Layer depth={0.9}>
-          <rect x={-800} y={-600} width={3600} height={2400} fill="#3B3350" />
-          <defs>
-            <linearGradient id="h01sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#6B4A8E" />
-              <stop offset="0.7" stopColor="#F49B6C" />
-              <stop offset="1" stopColor="#FFD28A" />
-            </linearGradient>
-          </defs>
-          <rect x={1350} y={130} width={600} height={580} fill="url(#h01sky)" />
-          <circle cx={1660} cy={600} r={70} fill="#FFE2A0" opacity={0.9} />
-          <Skyline x0={1350} x1={1950} base={712} seed={52} scale={0.45} tone="#4A3560" />
-          <rect x={1350} y={130} width={600} height={580} fill="none" stroke={C.ink} strokeWidth={14} />
-          <line x1={1650} y1={130} x2={1650} y2={710} stroke={C.ink} strokeWidth={10} />
-          <line x1={1350} y1={420} x2={1950} y2={420} stroke={C.ink} strokeWidth={10} />
-          {/* nắng xiên vào phòng */}
-          <polygon points="1350,140 1350,710 920,1200 400,1200" fill="#FFC98A" opacity={0.14} />
-          {/* vệt sáng trên tường: chỗ treo tranh cũ đã gỡ */}
-          <rect x={560} y={240} width={240} height={170} fill="#463D5E" stroke="#2E2840" strokeWidth={4} />
-        </Layer>
-        <Layer>
-          <rect x={-800} y={880} width={3600} height={700} fill="#2A2438" />
-          {/* thùng các-tông đã đóng gói */}
-          {[
-            [180, 960, 1],
-            [400, 960, 0.9],
-            [290, 820, 0.85],
-          ].map(([x, y, s], i) => (
-            <g key={i} transform={`translate(${x} ${y}) scale(${s})`}>
-              <rect x={-110} y={-140} width={220} height={140} fill="#B98B5E" stroke={C.ink} strokeWidth={6} />
-              <rect x={-20} y={-140} width={40} height={140} fill="#D9B88A" opacity={0.7} />
-              <text x={0} y={-56} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill={C.ink}>
-                ARCHIVE
-              </text>
-            </g>
-          ))}
-          {Array.from({ length: 14 }).map((_, i) => (
-            <circle key={i} cx={700 + rnd(i, 3) * 600 + Math.sin(f * 0.04 + i) * 18} cy={300 + rnd(i, 4) * 600 - f * 0.5} r={3} fill="#FFE2A0" opacity={0.5} />
-          ))}
-          <Seat x={1255} y={930} s={0.92} heat={0} pose="seatForward" blink={useBlink(14)} face={{ brow: "worried", eyes: "halfLid", mouth: "flat", look: 1 }} />
-        </Layer>
-      </Camera>
-      <ChapterCard num={6} title="THE LESSON" at={10} out={95} />
-      <FilmLook tone="warm" vignette={0.55} />
-    </Svg>
-  );
-};
+const H01 = () => (
+  // 3D: văn phòng trống lúc hoàng hôn · bắt đầu sát YOU → Dolly Out + Crane Up (Proto3D.OfficeAlone)
+  <AbsoluteFill>
+    <OfficeAlone dur={120} />
+    <ChapterCard num={6} title="THE LESSON" at={10} out={95} />
+  </AbsoluteFill>
+);
 
 // H02 · Hai cánh cửa: FUTURE hé sáng, PAST ấm cũ — YOU ngắm tương lai rồi quay lưng, bước vào PAST, cửa sập
 const SLAM = 102;

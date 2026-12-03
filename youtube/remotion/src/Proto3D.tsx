@@ -449,3 +449,56 @@ export const Proto3D: React.FC = () => (
     </Sequence>
   </AbsoluteFill>
 );
+
+/* =====================================================================
+ * VĂN PHÒNG TRỐNG (Ch6 H01) — cùng bối cảnh, hoàng hôn, cửa đóng, thùng ARCHIVE, YOU ngồi một mình.
+ * Máy: bắt đầu sát YOU → Dolly Out + Crane Up về góc cửa, để lại khoảng trống quanh YOU.
+ * ===================================================================== */
+const ALONE_CAM = (dur: number): Cam3Key[] => [
+  [0, { pos: [140, -470, -200], look: [0, -440, -900], fov: 38 }],
+  [dur * 0.5, { pos: [320, -640, 250], look: [0, -380, -820], fov: 44 }],
+  [dur, { pos: [560, -980, 690], look: [-20, -300, -700], fov: 50 }],
+];
+const ArchiveBox: React.FC<{ at: [number, number, number]; ry?: number }> = ({ at, ry = 0 }) => (
+  <Box
+    at={at}
+    ry={ry}
+    w={220}
+    h={140}
+    d={160}
+    color="#B98B5E"
+    top="#C9A06F"
+    front={
+      <g>
+        <rect x={90} y={0} width={40} height={140} fill="#D9B88A" opacity={0.7} />
+        <text x={110} y={84} textAnchor="middle" fontFamily="monospace" fontWeight={800} fontSize={26} fill={C.ink}>ARCHIVE</text>
+      </g>
+    }
+  />
+);
+export const OfficeAlone: React.FC<{ t?: number; dur: number }> = ({ t, dur }) => {
+  const cur = useCurrentFrame();
+  const f = t ?? cur;
+  const blink = useBlink(14);
+  const cam = cam3At(ALONE_CAM(dur), f, EASE.smooth);
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ background: "linear-gradient(#6B4A8E 0%, #F49B6C 60%, #FFD28A 100%)" }} />
+      <Space cam={cam} bg="transparent">
+        <City />
+        <Shell door={0} f={f} marks={[[0, -900, 170]]} />
+        <Door angle={0} />
+        <Shelf x={-1012} />
+        <Shelf x={1012} />
+        <Desk />
+        <ArchiveBox at={[-760, 0, -250]} ry={12} />
+        <ArchiveBox at={[-560, 0, -120]} ry={-8} />
+        <ArchiveBox at={[-720, 0, 40]} ry={4} />
+        <Cutout at={[0, 0, -900]} w={600} h={720} maxTilt={0}>
+          {() => <Seat x={0} y={0} s={0.72} heat={0} face={{ brow: "worried", eyes: "halfLid", mouth: "flat", look: 1 }} pose="seatForward" blink={blink} />}
+        </Cutout>
+      </Space>
+      <FilmLook tone="warm" vignette={0.55} />
+    </AbsoluteFill>
+  );
+};

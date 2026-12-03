@@ -11,16 +11,16 @@
 | # | Chỗ đặt | Câu thoại / nhịp | Góc máy | Bối cảnh 3D | Trạng thái |
 |---|---|---|---|---|---|
 | 1 | Hook Sh05 | "Then three guys from California walk in." | Tracking → **Fly Through** cửa → Crane Up + Orbit → Low Angle | Văn phòng CEO + hành lang (`OfficeWalkIn`) | ĐÃ LÀM |
-| 2 | Ch1 C07 | Đế chế 9.000 cửa hàng | **Aerial Reveal / Dolly Out**: từ một cửa hàng lùi và bay lên thành cả cánh đồng cửa hàng | Lưới `Box` cửa hàng chung chung | Kế tiếp |
-| 3 | Ch2 D01 | Mở chương: Dallas 2000 | **Dive / Fly Down** từ trời xuống tháp, rồi **Seamless Fly** qua ô kính vào phòng họp | Tháp `Box` + phòng họp | Kế tiếp |
+| 2 | Ch1 C05 | "a new store was opening roughly every day" (C07 là bản đồ nên giữ 2D) | **Crane Up + Aerial Pullback**: cửa hàng bật lên lan dần, ngày/đêm luân phiên | `Scenes3D.StoreField` | ĐÃ LÀM |
+| 3 | Ch2 D01 | Mở chương: Dallas 2000 | **Dive / Fly Down** từ trời xuống tháp, rồi **Seamless Fly** qua ô kính vào phòng họp | `Scenes3D.TowerDive` (chớp sáng nối sang D02) | ĐÃ LÀM |
 | 4 | HOT SEAT ×3 (D08, F13, H08) | Người xem phải quyết định | **Orbit** chậm quanh ghế đỏ dưới đèn rọi + Dolly In | Sân khấu tối + ghế (`Scenes3D.HotSeatStage`, tự áp qua `HotSeat`) | ĐÃ LÀM |
 | 5 | Ch3 E01 | Phong bì đỏ ùa vào khu phố | **Aerial Reveal** + Tracking trên mái nhà | Dãy nhà `Box` + phong bì `Cutout` | Kế tiếp |
 | 6 | Ch4 F07 | Đối đầu YOU vs nhà đầu tư | **Orbit** 180° quanh hai người + Low Angle | Phòng họp | Kế tiếp |
 | 7 | Ch5 G09 | Chỉ còn một cửa hàng sáng đèn | **Tracking** dọc dãy cửa hàng tối → **Dolly In** cửa hàng cuối | Phố đêm (`Scenes3D.LastStoreStreet`) | ĐÃ LÀM |
-| 8 | Ch6 H01 / H12 | Văn phòng trống / kết thúc | **Dolly Out + Crane Up** để lại YOU một mình | Dùng lại `OfficeWalkIn` (bỏ khách) | Kế tiếp |
+| 8 | Ch6 H01 / H12 | Văn phòng trống / kết thúc | **Dolly Out + Crane Up** để lại YOU một mình | `Proto3D.OfficeAlone` (H01 làm 3D, H12 giữ 2D: cảnh kết có tên kênh) | ĐÃ LÀM (H01) |
 
 Không dùng 3D cho: bản đồ, biểu đồ, bảng trắng, bìa sách, khung bình luận, mộc/Slam. 2D làm những thứ này rõ hơn.
 
 ## Nhịp toàn tập (khoảng 6 phút)
-Hook 3D (0:10) → C07 (≈1:00) → D01 (≈1:25) → D08 HOT SEAT (≈2:05) → E01 (≈2:30) → F07 (≈3:40) → F13 HOT SEAT (≈4:10) → G09 (≈4:55) → H08 HOT SEAT (≈5:30) → H12 (cuối).
+Hook 3D (0:10) → C05 (≈0:55) → D01 (≈1:25) → D08 HOT SEAT (≈2:05) → E01 (≈2:30) → F07 (≈3:40) → F13 HOT SEAT (≈4:10) → G09 (≈4:55) → H08 HOT SEAT (≈5:30) → H12 (cuối).
 Khoảng cách giữa hai shot 3D tối đa khoảng 70 s.

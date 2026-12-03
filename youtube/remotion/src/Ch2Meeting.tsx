@@ -1,3 +1,4 @@
+import { TowerDive } from "./Scenes3D";
 import { VO } from "./vo/timing";
 /**
  * CHƯƠNG 2 · THE MEETING (kịch bản cảnh 21–33) — 16 cảnh quay, 1845 frame (~61s @30fps)
@@ -48,49 +49,15 @@ const Piece: React.FC<{ kind: "tab" | "slot"; fill: string; label: string; icon:
 /* ======================= 16 CẢNH ======================= */
 
 // D01 · EST: nắng chói Dallas, tilt từ mặt trời xuống toà tháp kính
-const D01 = () => {
-  const f = useCurrentFrame();
-  return (
-    <Svg>
-      <Camera keys={[[0, { x: 960, y: 200, z: 1.15 }], [75, { x: 960, y: 560, z: 1.05 }, EASE.smooth]]}>
-        <Layer depth={0.15}>
-          <defs>
-            <linearGradient id="d01sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#5FB6E0" />
-              <stop offset="1" stopColor="#FCE7B8" />
-            </linearGradient>
-            <radialGradient id="d01sun" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#FFFBE6" />
-              <stop offset="40%" stopColor="#FFE58A" stopOpacity={0.8} />
-              <stop offset="100%" stopColor="#FFE58A" stopOpacity={0} />
-            </radialGradient>
-          </defs>
-          <rect x={-1500} y={-1500} width={5000} height={3600} fill="url(#d01sky)" />
-          <circle cx={1300} cy={-60} r={360} fill="url(#d01sun)" />
-          <circle cx={1300} cy={-60} r={90} fill="#FFFBE6" stroke={C.ink} strokeWidth={6} />
-        </Layer>
-        <Layer depth={0.3}>
-          <Rays cx={1300} cy={-60} n={16} len={1600} op={0.16} rot={f * 0.2} color="#FFF6C8" />
-          <Cloud x={200 + f * 1.5} y={160} s={1.1} />
-          <Cloud x={900 + f} y={330} s={0.8} />
-        </Layer>
-        <Layer depth={0.55}>
-          <Skyline x0={-600} x1={2600} base={1000} seed={3} scale={1.1} />
-        </Layer>
-        <Layer>
-          <HQTower x={960} base={1180} />
-          <Skyline x0={-400} x1={560} base={1180} seed={9} scale={1.3} />
-          <Skyline x0={1360} x1={2400} base={1180} seed={10} scale={1.3} />
-          {/* loé sáng trên kính */}
-          <polygon points={`${820 + ((f * 9) % 400)},120 ${880 + ((f * 9) % 400)},120 ${780 + ((f * 9) % 400)},700 ${720 + ((f * 9) % 400)},700`} fill="#fff" opacity={0.25} />
-        </Layer>
-      </Camera>
-      <ChapterCard num={2} title="THE MEETING" at={12} out={64} />
-      <YearTag year="2000" />
-      <FilmLook tone="warm" />
-    </Svg>
-  );
-};
+const D01 = () => (
+  // 3D: Dive từ trên mây xuống tháp → lao vào ô cửa phòng họp, chớp sáng nối sang D02 (Scenes3D.TowerDive)
+  <AbsoluteFill>
+    <TowerDive dur={75} />
+    <ChapterCard num={2} title="THE MEETING" at={12} out={64} />
+    <YearTag year="2000" />
+    <FilmLook tone="warm" />
+  </AbsoluteFill>
+);
 
 // D02 · Truck ngang qua 3 vị khách, thẻ tên trượt vào dưới chân từng người
 const D02 = () => {

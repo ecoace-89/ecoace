@@ -54,7 +54,7 @@ Chromium đã cấu hình trong `remotion.config.ts`. Kiểm tra âm: `ffprobe` 
 | `space.tsx` | Engine 2.5D (CSS 3D): `Space cam bg` · `Plane at w h anchor rx ry rz fill blur opacity` · `Box at w h d color top side back ry front backArt topArt` · `Cutout at w h facing maxTilt blur children(rel)` · `Shadow` · `cam3At(keys,f,ease)` · `orbitKeys(center,r,y,a0,a1,f0,f1,fov,steps)` · `walkPath(pts,speed,start,f,settle)` · `viewFor(rel)` · `tween` · `shade` |
 | `character/Walker.tsx` | Người đi bộ có khớp, xoay 360°: `Walker rel walk stride s shirt pants hair(short/long/curly) hairColor glasses mood headTurn` · `walkPhase(dist, s)` (cao ≈ 360·s) |
 | `Proto3D.tsx` | Mẫu cảnh 3D hoàn chỉnh: `OfficeWalkIn t` (văn phòng + hành lang + cửa bản lề + 3 Walker + YOU sau bàn) · composition `Proto3D` 150 frame |
-| `Scenes3D.tsx` | Bối cảnh 3D dùng lại: `HotSeatStage t dur face heat` (đã gắn sẵn trong `HotSeat`: Crane Down + Orbit 80° + Dolly In) · `LastStoreStreet t dur lit` (dãy `Storefront` trên `Box`, Tracking → Dolly In) |
+| `Scenes3D.tsx` | Bối cảnh 3D dùng lại: `HotSeatStage t dur face heat` (đã gắn sẵn trong `HotSeat`: Crane Down + Orbit 80° + Dolly In) · `LastStoreStreet t dur lit` (dãy `Storefront` trên `Box`, Tracking → Dolly In) · `TowerDive t dur` (Dive từ mây xuống tháp, lao vào ô cửa sáng + chớp sáng = Seamless Fly) · `StoreField t dur` (cửa hàng bật lên + ngày/đêm, Crane Up + Aerial Pullback). `Proto3D.tsx` có thêm `OfficeAlone t dur` (văn phòng hoàng hôn, YOU một mình, Dolly Out + Crane Up) |
 | `geo.ts` | `WORLD` (đa giác lục địa phác hoạ, [kinh, vĩ]; `WORLD[0]` = Bắc Mỹ) · `smoothPath(pts)` (đường cong khép kín) |
 | `Sfx.tsx` | `Cue = [frame, tên, volume, ghi chú]` · `HOOK_SFX`, `CH1_SFX`…`CH6_SFX` |
 | `Ch1Empire.tsx` … `Ch6Lesson.tsx` | Mẫu chương hoàn chỉnh để sao chép cấu trúc. Ch3: House, Mailbox, `Step` overlay. Ch4: Bill, Flame, Safe, MoneyBag, StormCloud, EnvelopeRex; đèn rọi bằng `clipPath` (F16); bản đồ + mũi tên quay đầu + `Freeze`/`MarkerNote` (F19–F20). Ch5: `Car` (xe nhìn ngang, `open` = mui trần, `spin` âm = đi lùi), `Kiosk` đỏ, bảng gãy đôi bằng 2 `clipPath` (G05), bản đồ chấm tắt dần + vòng radar (G08), polaroid (G10). Ch6: `Door` (cửa phối cảnh, `open` 0..1, bản lề trái/phải), `ProtoCam` (máy ảnh số nguyên mẫu), `Shelf`+`FilmBox` (kệ hộp phim đổ domino qua `topple`), `ChannelTitle` (tên kênh HTML cho cảnh kết), montage callback 4 nhịp × 54 frame (H03–H06) |
@@ -130,7 +130,9 @@ const C08 = () => {
 **LUẬT VÀNG** (Chromium sắp xếp mặt phẳng sai thì cả mảng hình biến mất):
 1. Không mặt phẳng nào cắt xuyên mặt khác. Giữ cách tường ≥ 2 px; cửa xoay quanh mép tiếp xúc; `Cutout` nghiêng ra sau `h·sin(maxTilt)` nên cạnh tường đặt `maxTilt={0}` hoặc ≤ 6.
 2. Không chồng lớp phẳng song song sát nhau (thảm trên sàn, bóng, vệt nắng, nẹp cửa trên tường). Vẽ chúng **trong SVG của mặt phẳng nền** (xem `FloorShadows` trong `Proto3D.tsx`; bóng di động truyền toạ độ `[x, z, r]` vào sàn).
-3. SVG luôn `overflow: hidden` (có sẵn); `Cutout` tự nâng 3 px khỏi sàn.
+3. Đường bay của máy không được xuyên qua vật (toà nhà, cột). Chừa hành lang trống dọc quỹ đạo, soát khung giữa shot.
+4. Vật "bật lên": bọc `Box` trong div `transform: translate3d(x,0,z) scale3d(1, pop, 1)` (`preserve-3d`), gốc ở chân. Không đẩy vật từ dưới sàn lên vì sẽ xuyên mặt sàn. Chữ nổi phía trên (+1) phải cao hơn mái lúc vật nảy lố (×1,15).
+5. SVG luôn `overflow: hidden` (có sẵn); `Cutout` tự nâng 3 px khỏi sàn.
 - **Khoanh vùng lỗi:** cho component nhận `hide` tạm thời, ẩn từng nhóm, render 1 khung `--scale=0.3`, so sánh.
 
 **12 công thức máy** (`pos` → `look`; đơn vị px thế giới; người cao khoảng 430, cửa 560):

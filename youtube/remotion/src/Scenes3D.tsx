@@ -8,7 +8,7 @@ import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { EASE } from "./camera";
 import { Face } from "./character/YouV2";
 import { useBlink } from "./kit";
-import { Box, Cam3, Cutout, Plane, Space, cam3At, Cam3Key, tween } from "./space";
+import { Box, Cam3, Cutout, Plane, Space, cam3At, Cam3Key, shade, tween } from "./space";
 import { Seat } from "./stage";
 import { C } from "./theme";
 import { rnd, Skyline, Storefront } from "./world";
@@ -209,6 +209,155 @@ export const LastStoreStreet: React.FC<{ t?: number; dur: number; lit?: number }
             {() => <LampPost on={i % 2 === 0} />}
           </Cutout>
         ))}
+      </Space>
+    </AbsoluteFill>
+  );
+};
+
+/* =====================================================================
+ * THÁP TRỤ SỞ (Ch2 D01) — Dive / Fly Down từ trên mây xuống tháp, lao vào ô cửa sổ phòng họp
+ * (Seamless Fly Transition: ô cửa sáng lấp kín khung → chớp sáng → cắt sang phòng họp).
+ * ===================================================================== */
+const TW = 600;
+const TH = 2600;
+const T_ROW = 16; // hàng cửa sổ phòng họp
+const winY = (r: number) => 40 + r * 64;
+const TowerFace: React.FC<{ target?: boolean; dim?: boolean }> = ({ target, dim }) => (
+  <g>
+    {Array.from({ length: 9 * 40 }).map((_, k) => {
+      const c = k % 9;
+      const r = Math.floor(k / 9);
+      const hot = target && r === T_ROW && c === 4;
+      return <rect key={k} x={300 + (c - 4) * 64 - 22} y={winY(r)} width={44} height={56} fill={hot ? "#FFE58A" : dim ? "#9EB8D8" : "#BFD9F2"} />;
+    })}
+    {target && <rect x={300 - 30} y={winY(T_ROW) - 8} width={60} height={72} fill="none" stroke="#FFF6C8" strokeWidth={6} />}
+  </g>
+);
+export const TowerDive: React.FC<{ t?: number; dur: number }> = ({ t, dur }) => {
+  const cur = useCurrentFrame();
+  const f = t ?? cur;
+  const yT = -(TH - winY(T_ROW) - 28); // độ cao (y thế giới) tâm ô cửa đích
+  const CAM: Cam3Key[] = [
+    [0, { pos: [320, -5600, 2600], look: [0, -1900, 0], fov: 50 }],
+    [dur * 0.45, { pos: [160, -3500, 2050], look: [0, -1800, 0], fov: 50 }],
+    [dur * 0.8, { pos: [40, yT - 120, 1250], look: [0, yT, 0], fov: 46 }],
+    [dur, { pos: [0, yT, TW / 2 + 110], look: [0, yT, 0], fov: 44 }],
+  ];
+  const cam = cam3At(CAM, f, EASE.smooth);
+  const G = 9000;
+  const g = (v: number) => v + G / 2;
+  const flash = tween(f, dur - 6, dur, EASE.in);
+  const blocks: { x: number; z: number; h: number; c: string }[] = [];
+  for (let i = -2; i <= 2; i++)
+    for (let j = -2; j <= 2; j++) {
+      if (j === 0 && i >= 0) continue; // chừa đường bay phía trước tháp
+      const k = (i + 2) * 5 + (j + 2);
+      blocks.push({ x: j * 1300, z: i * 1300, h: 500 + rnd(k, 21) * 1300, c: ["#8D99AE", "#A8B4C8", "#7C8FB0", "#B7C2D3"][k % 4] });
+    }
+  return (
+    <AbsoluteFill style={{ background: "linear-gradient(#5FB6E0 0%, #A9D8EE 55%, #FCE7B8 100%)" }}>
+      <Space cam={cam} bg="transparent">
+        {/* mặt đất: cỏ + đường phố, một mặt phẳng */}
+        <Plane at={[0, 0, 0]} w={G} h={G} anchor={[0.5, 0.5]} rx={90} fill="#9CC48A">
+          {[-3250, -1950, -650, 650, 1950, 3250].map((v) => (
+            <g key={v}>
+              <rect x={g(v) - 110} y={0} width={220} height={G} fill="#6E6C86" />
+              <rect x={0} y={g(v) - 110} width={G} height={220} fill="#6E6C86" />
+            </g>
+          ))}
+          <rect x={g(-420)} y={g(-420)} width={840} height={840} fill="#C9C3B0" />
+        </Plane>
+        {blocks.map((b, i) => (
+          <Box key={i} at={[b.x, 0, b.z]} w={520} h={b.h} d={520} color={b.c} top={shade(b.c, 0.15)} front={<TowerFace dim />} backArt={<TowerFace dim />} />
+        ))}
+        {/* tháp trụ sở (chung chung): mái đỏ trên đỉnh, ô cửa phòng họp sáng ở mặt trước */}
+        <Box
+          at={[0, 0, 0]}
+          w={TW}
+          h={TH}
+          d={TW}
+          color="#3E5A99"
+          side="#324C84"
+          top={C.red}
+          front={<TowerFace target />}
+          backArt={<TowerFace />}
+          topArt={<circle cx={TW / 2} cy={TW / 2} r={90} fill="#fff" stroke={C.ink} strokeWidth={10} />}
+        />
+        {/* mây bên cạnh đường bay (không chắn ngang máy) */}
+        {[
+          [-1100, -3300, 900],
+          [1200, -2900, 400],
+          [-700, -2500, -900],
+        ].map(([x, y, z], i) => (
+          <Plane key={i} at={[x, y, z]} w={900} h={500} anchor={[0.5, 0.5]} rx={90}>
+            <ellipse cx={450} cy={250} rx={430} ry={200} fill="#fff" opacity={0.85} />
+            <ellipse cx={300} cy={200} rx={220} ry={150} fill="#fff" opacity={0.9} />
+          </Plane>
+        ))}
+      </Space>
+      <AbsoluteFill style={{ backgroundColor: "#FFF6D8", opacity: flash }} />
+    </AbsoluteFill>
+  );
+};
+
+/* =====================================================================
+ * CÁNH ĐỒNG CỬA HÀNG (Ch1 C05) — "a new store was opening roughly every day".
+ * Ngày/đêm luân phiên, cửa hàng bật lên lan dần từ cửa hàng đầu tiên. Máy: Crane Up + Aerial Pullback.
+ * ===================================================================== */
+export const StoreField: React.FC<{ t?: number; dur: number }> = ({ t, dur }) => {
+  const cur = useCurrentFrame();
+  const f = t ?? cur;
+  const day = (Math.cos((f / 40) * Math.PI * 2) + 1) / 2;
+  const mixC = (a: string, b: string) => {
+    const pa = a.match(/\w\w/g)!.map((h) => parseInt(h, 16));
+    const pb = b.match(/\w\w/g)!.map((h) => parseInt(h, 16));
+    return `rgb(${pa.map((v, i) => Math.round(v * day + pb[i] * (1 - day))).join(",")})`;
+  };
+  const CAM: Cam3Key[] = [
+    [0, { pos: [60, -360, 1250], look: [0, -280, 0], fov: 42 }],
+    [dur * 0.4, { pos: [200, -900, 2300], look: [0, -200, -500], fov: 46 }],
+    [dur, { pos: [0, -2100, 4300], look: [0, -50, -1300], fov: 50 }],
+  ];
+  const cam = cam3At(CAM, f, EASE.smooth);
+  const stores: { x: number; z: number; start: number; i: number }[] = [];
+  for (let r = 0; r < 4; r++)
+    for (let c = -3; c <= 3; c++) stores.push({ x: c * 900, z: -r * 950, start: 0, i: r * 7 + c + 3 });
+  stores
+    .map((s) => ({ s, d: Math.hypot(s.x, s.z * 1.3) + rnd(s.i, 3) * 300 }))
+    .sort((a, b) => a.d - b.d)
+    .forEach(({ s }, k) => (s.start = k === 0 ? -10 : 8 + k * 3));
+  const G = 9000;
+  const u = (x: number) => x + G / 2;
+  const v = (z: number) => z + G / 2;
+  return (
+    <AbsoluteFill style={{ background: `linear-gradient(${mixC("6FB7E0", "141233")} 0%, ${mixC("CFE8F2", "3B2F55")} 100%)` }}>
+      <Space cam={cam} bg="transparent">
+        <Plane at={[0, 0, 0]} w={G} h={G} anchor={[0.5, 0.5]} rx={90} fill={mixC("B7D68F", "3B4A3A")}>
+          {[0, -950, -1900, -2850].map((z) => (
+            <rect key={z} x={0} y={v(z + 330)} width={G} height={160} fill={mixC("8D8BA0", "3A3850")} />
+          ))}
+        </Plane>
+        {stores.map((s) => {
+          const a = f - s.start;
+          if (a <= 0) return null;
+          const pop = a < 4 ? (a / 4) * 1.15 : a < 8 ? 1.15 - ((a - 4) / 4) * 0.15 : 1;
+          return (
+            <React.Fragment key={s.i}>
+              <div style={{ position: "absolute", left: 0, top: 0, width: 0, height: 0, transformStyle: "preserve-3d", transform: `translate3d(${s.x}px, 0px, ${s.z}px) scale3d(1, ${Math.max(pop, 0.02)}, 1)` }}>
+                <Box at={[0, 0, 0]} w={420} h={560} d={300} color={C.store} side="#24477F" top="#35334A" front={<g transform="translate(10 -180)"><Storefront x={0} lit i={s.i} /></g>} />
+              </div>
+              {a < 22 && s.start > 0 && (
+                <Cutout at={[s.x, -700, s.z]} w={240} h={200} maxTilt={20}>
+                  {() => (
+                    <text x={0} y={-40 - a * 4} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={110} fill={C.green} stroke={C.ink} strokeWidth={8} paintOrder="stroke" opacity={1 - a / 22}>
+                      +1
+                    </text>
+                  )}
+                </Cutout>
+              )}
+            </React.Fragment>
+          );
+        })}
       </Space>
     </AbsoluteFill>
   );
