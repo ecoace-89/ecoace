@@ -117,10 +117,15 @@ export const Slam: React.FC<{ text: string; at: number; color?: string; size?: n
  */
 export const SubsContext = React.createContext(false);
 export const useSubs = () => React.useContext(SubsContext);
+/** Xuất riêng từng lớp âm để kiểm tra mix: --props='{"stem":"vo"}' (chỉ giọng) / '{"stem":"sfx"}' (chỉ SFX). */
+export type Stem = "all" | "vo" | "sfx";
+export const StemContext = React.createContext<Stem>("all");
 export const withSubs = (Comp: React.FC) => {
-  const Wrapped: React.FC<{ subs: boolean }> = ({ subs }) => (
+  const Wrapped: React.FC<{ subs: boolean; stem?: Stem }> = ({ subs, stem }) => (
     <SubsContext.Provider value={subs}>
-      <Comp />
+      <StemContext.Provider value={stem ?? "all"}>
+        <Comp />
+      </StemContext.Provider>
     </SubsContext.Provider>
   );
   return Wrapped;
@@ -157,15 +162,15 @@ const Remapped: React.FC<{ Shot: React.FC; start: number; oldStart: number; d: n
   );
 };
 export const VO_VOLUME = 1;
-export const SFX_UNDER_VO = 0.75; // SFX nhỏ lại khi có giọng đọc
 
 export const chapterFrames = (shots: [React.FC, number][], vo?: Vo) => vo?.frames ?? shots.reduce((a, [, d]) => a + d, 0);
 export const ChapterTrack: React.FC<{ shots: [React.FC, number][]; lines: Line[]; sfx: Cue[]; vo?: Vo }> = ({ shots, lines, sfx, vo }) => {
   const subs = useSubs();
+  const stem = React.useContext(StemContext);
   const map = (x: number) => (vo ? lerpMap(vo.anchors, x) : x);
   let at = 0;
   const shown: Line[] = vo ? lines.map(([, , t, h], i) => [vo.lines[i][0], vo.lines[i][1], t, h]) : lines;
-  const cues: Cue[] = vo ? sfx.map(([f, n, v, note]) => [Math.round(map(f)), n, v * SFX_UNDER_VO, note] as Cue) : sfx;
+  const cues: Cue[] = vo ? sfx.map(([f, n, v, note]) => [Math.round(map(f)), n, v, note] as Cue) : sfx;
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       {shots.map(([Shot, d], i) => {
@@ -192,8 +197,8 @@ export const ChapterTrack: React.FC<{ shots: [React.FC, number][]; lines: Line[]
           <Subtitle text={text} highlight={hl} />
         </Sequence>
       ))}
-      <SfxTrack cues={cues} />
-      {vo && vo.clips.map(([from, trim, dur], i) => (
+      {stem !== "vo" && <SfxTrack cues={cues} speech={vo?.lines} />}
+      {vo && stem !== "sfx" && vo.clips.map(([from, trim, dur], i) => (
         <Sequence key={`v${i}`} from={Math.round(from)} durationInFrames={Math.max(Math.round(dur), 1)} layout="none">
           <Audio src={staticFile(vo.audio)} trimBefore={Math.round(trim)} volume={VO_VOLUME} />
         </Sequence>

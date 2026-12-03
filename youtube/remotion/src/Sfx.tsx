@@ -1,9 +1,11 @@
 /**
  * TRACK HIỆU ỨNG ÂM THANH cho Hook (frame @30fps). File âm: public/sfx/*.wav (tạo bằng tools/sfx.py).
- * Mức âm lượng chừa chỗ cho giọng đọc + nhạc nền sẽ thêm sau (SFX ≈ -12 dB dưới giọng).
+ * Âm lượng trong Cue là mức TƯƠNG ĐỐI (0.8 nhấn mạnh · 0.4 thường · 0.2 nền). Mức thật = vol × SFX_GAIN[tên]
+ * (tools/sfx_levels.py cân từng file theo giọng đọc) × DUCK khi đang có lời. Kết quả: SFX luôn nhỏ hơn hẳn giọng.
  */
 import React from "react";
 import { Audio, Sequence, staticFile } from "remotion";
+import { SFX_GAIN } from "./sfxLevels";
 
 export type Cue = [frame: number, name: string, volume: number, note?: string];
 
@@ -448,11 +450,24 @@ export const CH6_SFX: Cue[] = [
   [1221, "sparkle", 0.4, "nháy mắt"],
 ];
 
-export const SfxTrack: React.FC<{ cues: Cue[] }> = ({ cues }) => (
+export const DUCK = 0.6; // đang có lời: SFX hạ thêm ~4,4 dB
+const RAMP = 6;          // frame chuyển mượt vào/ra khoảng có lời
+const duckAt = (speech: [number, number][] | undefined, fr: number) => {
+  if (!speech) return 1;
+  let d = Infinity;
+  for (const [a, b] of speech) {
+    if (fr >= a && fr <= b) return DUCK;
+    d = Math.min(d, fr < a ? a - fr : fr - b);
+  }
+  return d >= RAMP ? 1 : DUCK + ((1 - DUCK) * d) / RAMP;
+};
+
+/** speech: các khoảng đang có lời (frame trong chương) để hạ SFX xuống dưới giọng. */
+export const SfxTrack: React.FC<{ cues: Cue[]; speech?: [number, number][] }> = ({ cues, speech }) => (
   <>
     {cues.map(([from, name, vol], i) => (
       <Sequence key={i} from={from} layout="none">
-        <Audio src={staticFile(`sfx/${name}.wav`)} volume={vol} />
+        <Audio src={staticFile(`sfx/${name}.wav`)} volume={(f) => vol * (SFX_GAIN[name] ?? 0.2) * duckAt(speech, from + f)} />
       </Sequence>
     ))}
   </>

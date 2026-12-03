@@ -9,6 +9,8 @@ npx remotion render src/index.ts ChN<Tên> <scratchpad>/chN.mp4 --scale=0.5   # 
 npx remotion render src/index.ts Pilot out/pilot.mp4            # ghép đầy đủ (khi được yêu cầu)
 npx remotion render src/index.ts Pilot out/pilot-subs.mp4 --props='{"subs":true}'   # bản CÓ phụ đề in hình (Shorts/TikTok)
 python3 tools/sfx.py                                            # tạo lại public/sfx/*.wav
+python3 tools/sfx_levels.py                                     # cân mức từng SFX theo giọng → src/sfxLevels.ts
+npx remotion render src/index.ts Pilot <scratchpad>/vo.wav --codec=wav --props='{"subs":false,"stem":"vo"}'   # xuất riêng lớp giọng (hoặc "sfx") để đo mix
 python3 tools/export_vo.py                                      # xuất lời dẫn theo chương → youtube/voiceover/*.txt (cho TTS)
 python3 tools/align_vo.py [--debug]                             # khớp giọng ↔ hình → src/vo/timing.ts + youtube/voiceover/pilot.srt
 ```
@@ -90,7 +92,9 @@ stand · point · shrug · fistPump · armsCrossed · holdPaper · seatLeanBack 
 
 ## Âm thanh có sẵn (`public/sfx`)
 hit_low · boom · impact · whoosh · whoosh_long · whip · pop · pop_hi · tick · click · ticktock · street · door_slam · steps · run · paper · paper_tear · slide · wahwah · ding · riser · stamp · crackle · scratch · clunk · drone · rewind · vault · sparkle · coins · tap · freeze · marker · snap · pfft · trumpet · modem · scream · crickets · cheer · fanfare · thunder · smash · flip · printer · vortex · deflate · grumble · spin · boing · flash · radar · stomp · screech · carpass · backup · zap · tvon · crack · gavel · powerdown · shutter · creak · typing · dominoes.
-Âm lượng gợi ý: nhấn mạnh 0,6–0,9 · nền/tiếng nhỏ 0,2–0,4 (chừa chỗ cho giọng đọc). `wahwah` to, nên để ≤0,22.
+**Mix (giọng là chính):** âm lượng trong `Cue` là mức tương đối: 0,8 nhấn mạnh · 0,4 thường · 0,2 nền. Mức thật = `vol × SFX_GAIN[tên]` (`sfx_levels.py` đo độ to cảm nhận từng file, K-weighted 100 ms) × `DUCK` 0,6 khi đang có lời (`SfxTrack speech={vo.lines}`, chuyển mượt 6 frame).
+Chuẩn đã kiểm (Pilot): lúc có lời SFX thấp hơn giọng điển hình ≥ 10 dB (trung vị ~21 dB); lúc lặng, cú nhấn tối đa ≈ giọng − 7,5 dB. Kiểm lại sau khi đổi SFX: xuất 2 stem `vo`/`sfx`, so cửa sổ 100 ms.
+Xuất bản: ghép stem đầy đủ rồi `loudnorm` 2 lượt về −14 LUFS, đỉnh −1,5 dBTP (ffmpeg `loudnorm … linear=true,alimiter`). Nếu chỉ đổi âm thanh: render `--codec=wav` rồi ghép vào video cũ (`-map 0:v -map 1:a -c:v copy`), khỏi render lại hình.
 
 ## Mẫu một shot
 ```tsx
