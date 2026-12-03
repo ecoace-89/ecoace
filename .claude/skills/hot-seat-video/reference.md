@@ -51,6 +51,9 @@ Chromium đã cấu hình trong `remotion.config.ts`. Kiểm tra âm: `ffprobe` 
 | `character/Chair.tsx` | `RedChair heat frame s` (gốc = sàn, lưng ghế cao ~560) |
 | `character/Cast.tsx` | `Rival` · `Board shade prop(clipboard/glasses/hardhat/none) grin scream angry talk` (cao ~540; `scream` = mắt tròn trợn + miệng O; `angry` = mặt đỏ, mày chau, bốc hơi) |
 | `character/Animals.tsx` | `Elephant x y s f` (voi đeo cà vạt đỏ = bạn, quay trái; lật bằng `scale(-1 1)`) · `Ant x y s f look sweat` (kiến đeo ba lô phong bì đỏ = startup, quay phải) |
+| `space.tsx` | Engine 2.5D (CSS 3D): `Space cam bg` · `Plane at w h anchor rx ry rz fill blur opacity` · `Box at w h d color top side back ry front backArt topArt` · `Cutout at w h facing maxTilt blur children(rel)` · `Shadow` · `cam3At(keys,f,ease)` · `orbitKeys(center,r,y,a0,a1,f0,f1,fov,steps)` · `walkPath(pts,speed,start,f,settle)` · `viewFor(rel)` · `tween` · `shade` |
+| `character/Walker.tsx` | Người đi bộ có khớp, xoay 360°: `Walker rel walk stride s shirt pants hair(short/long/curly) hairColor glasses mood headTurn` · `walkPhase(dist, s)` (cao ≈ 360·s) |
+| `Proto3D.tsx` | Mẫu cảnh 3D hoàn chỉnh: `OfficeWalkIn t` (văn phòng + hành lang + cửa bản lề + 3 Walker + YOU sau bàn) · composition `Proto3D` 150 frame |
 | `geo.ts` | `WORLD` (đa giác lục địa phác hoạ, [kinh, vĩ]; `WORLD[0]` = Bắc Mỹ) · `smoothPath(pts)` (đường cong khép kín) |
 | `Sfx.tsx` | `Cue = [frame, tên, volume, ghi chú]` · `HOOK_SFX`, `CH1_SFX`…`CH6_SFX` |
 | `Ch1Empire.tsx` … `Ch6Lesson.tsx` | Mẫu chương hoàn chỉnh để sao chép cấu trúc. Ch3: House, Mailbox, `Step` overlay. Ch4: Bill, Flame, Safe, MoneyBag, StormCloud, EnvelopeRex; đèn rọi bằng `clipPath` (F16); bản đồ + mũi tên quay đầu + `Freeze`/`MarkerNote` (F19–F20). Ch5: `Car` (xe nhìn ngang, `open` = mui trần, `spin` âm = đi lùi), `Kiosk` đỏ, bảng gãy đôi bằng 2 `clipPath` (G05), bản đồ chấm tắt dần + vòng radar (G08), polaroid (G10). Ch6: `Door` (cửa phối cảnh, `open` 0..1, bản lề trái/phải), `ProtoCam` (máy ảnh số nguyên mẫu), `Shelf`+`FilmBox` (kệ hộp phim đổ domino qua `topple`), `ChannelTitle` (tên kênh HTML cho cảnh kết), montage callback 4 nhịp × 54 frame (H03–H06) |
@@ -116,3 +119,33 @@ const C08 = () => {
   );
 };
 ```
+
+## 3D (2.5D) — `space.tsx`
+**Trục thế giới:** x sang phải, **y hướng XUỐNG** (sàn y = 0, vật cao có y âm), z hướng về người xem. Máy quay `Cam3 = {pos, look, fov?, roll?}`, nội suy Catmull-Rom qua `cam3At(CAM, f, EASE.linear)`.
+- `Plane`: không xoay thì là tường sau (mặt hướng +z). `rx=90` là sàn/trần (mép trên SVG = phía xa); `ry=90` là tường trái, `ry=-90` là tường phải, `ry=180` là tường trước nhìn từ trong phòng. Nội dung là SVG `0..w × 0..h`; toạ độ SVG của sàn: `u = x − xTrái`, `v = z − zXa`.
+- `Cutout`: nhân vật/đạo cụ phẳng luôn quay về máy. `facing` là hướng nhân vật trong thế giới (0 = về +z, 180 = đi vào sâu). Children nhận `rel` để chọn góc (`Walker rel` hoặc `viewFor(rel)` cho YOU). Vẽ quanh gốc = điểm chân.
+- YOU ngồi trong 3D: `<Cutout maxTilt={0}><Seat x={0} y={0} s≈0.72 …/></Cutout>` (gốc `Seat` = sàn), đặt sau bàn `Box` cao khoảng 230.
+
+**LUẬT VÀNG** (Chromium sắp xếp mặt phẳng sai thì cả mảng hình biến mất):
+1. Không mặt phẳng nào cắt xuyên mặt khác. Giữ cách tường ≥ 2 px; cửa xoay quanh mép tiếp xúc; `Cutout` nghiêng ra sau `h·sin(maxTilt)` nên cạnh tường đặt `maxTilt={0}` hoặc ≤ 6.
+2. Không chồng lớp phẳng song song sát nhau (thảm trên sàn, bóng, vệt nắng, nẹp cửa trên tường). Vẽ chúng **trong SVG của mặt phẳng nền** (xem `FloorShadows` trong `Proto3D.tsx`; bóng di động truyền toạ độ `[x, z, r]` vào sàn).
+3. SVG luôn `overflow: hidden` (có sẵn); `Cutout` tự nâng 3 px khỏi sàn.
+- **Khoanh vùng lỗi:** cho component nhận `hide` tạm thời, ẩn từng nhóm, render 1 khung `--scale=0.3`, so sánh.
+
+**12 công thức máy** (`pos` → `look`; đơn vị px thế giới; người cao khoảng 430, cửa 560):
+| Góc máy | Công thức | Dùng khi |
+|---|---|---|
+| Dolly In | giữ `look`, đưa `pos` lại gần 30–40% + giảm fov 4–10° | nhấn mạnh mặt / quyết định |
+| Dolly Out | ngược Dolly In, kết bằng khung rộng có khoảng trống | cô độc, kết chương |
+| Tracking / Truck | `pos` song song đường đi, lệch 3/4 sau lưng (x ±300), `look` đi trước nhân vật ~600 | người đi, xe chạy |
+| Orbit | `orbitKeys(tâm, r 800–1200, y −500, a0, a1)`, quay 60–180° trong 3–5 s | HOT SEAT, đối đầu, khoe vật |
+| Crane Up | tăng `-y` của `pos` 300–500, `look` giữ chủ thể | lộ toàn cảnh |
+| Crane Down | ngược lại, hạ về ngang mắt hoặc thấp hơn | vào cảnh thân mật |
+| Top-down | `pos` cao y −2500, `look` ngay bên dưới (lệch z vài px để tránh suy biến) | bản đồ phòng, đội hình |
+| Low Angle | `pos.y` −250…−330 (dưới tầm mắt), nhìn lên mặt | quyền lực, choáng ngợp |
+| Fly Through | đi xuyên khung cửa/cửa sổ, `pos.y` thấp hơn đỉnh khung ≥ 90, giữ cách người đi trước ≥ 250 | chuyển không gian liền mạch (nên dùng) |
+| Aerial Reveal | bắt đầu cao và xa (y −1500, z +3000), bay hạ dần về chủ thể | mở chương, quy mô |
+| Dive / Fly Down | rơi gần thẳng đứng từ y −3000 về −600 với `EASE.in`, kết bằng Dolly In | kịch tính, vào trụ sở |
+| Seamless Fly Transition | kết shot A bằng việc lao vào một vật (cửa, logo chung chung, ô cửa sổ) đến khi kín khung, shot B mở từ vật cùng màu | nối hai cảnh không cắt |
+
+Ví dụ chuỗi đã duyệt (Hook Sh05, 150 frame): Tracking 3/4 (0–30) → Fly Through cửa (30–74) → Crane Up + Orbit (74–98) → Crane Down/Low Angle (98–120) → Dolly In (120–150). Keyframe nằm ở `CAM` trong `Proto3D.tsx`.

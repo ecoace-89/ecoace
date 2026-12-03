@@ -359,8 +359,10 @@ const SFX: Cue[] = [
   [101, "pop", 0.5, "YOU giật mình"],
 ];
 
-export const Proto3D: React.FC = () => {
-  const f = useCurrentFrame();
+/** Cảnh văn phòng 3D (chỉ hình). `t` = frame của cảnh (mặc định frame hiện tại) — cho phép tua nhanh khi ghép vào chương. */
+export const OfficeWalkIn: React.FC<{ t?: number }> = ({ t }) => {
+  const cur = useCurrentFrame();
+  const f = t ?? cur;
   const { fps } = useVideoConfig();
   const cam = cam3At(CAM, f, EASE.linear);
   const doorAngle = 96 * tween(f, 0, 16, EASE.out);
@@ -433,10 +435,17 @@ export const Proto3D: React.FC = () => {
         })}
       </Space>
       <FilmLook tone="warm" />
-      <SfxTrack cues={SFX} speech={[[22, 92]]} />
-      <Sequence from={22} durationInFrames={72} layout="none">
-        <Audio src={staticFile("vo/00-hook.mp3")} trimBefore={307} />
-      </Sequence>
     </AbsoluteFill>
   );
 };
+
+/** Composition mẫu 5 s (hình + giọng + SFX) để duyệt góc máy. */
+export const Proto3D: React.FC = () => (
+  <AbsoluteFill>
+    <OfficeWalkIn />
+    <SfxTrack cues={SFX} speech={[[22, 92]]} />
+    <Sequence from={22} durationInFrames={72} layout="none">
+      <Audio src={staticFile("vo/00-hook.mp3")} trimBefore={307} />
+    </Sequence>
+  </AbsoluteFill>
+);

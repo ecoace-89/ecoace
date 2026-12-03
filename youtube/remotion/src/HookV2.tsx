@@ -1,3 +1,4 @@
+import { OfficeWalkIn } from "./Proto3D";
 import { VO } from "./vo/timing";
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
@@ -148,53 +149,11 @@ const Sh04 = () => {
   );
 };
 
-// 5 · CU góc thấp: cánh cửa bật mở, ngược sáng
+// 5 · 3D (2.5D): Tracking 3/4 sau lưng → Fly Through qua cửa → Crane Up + Orbit → Low Angle, YOU giật mình.
+// Cảnh gốc 120 frame (Proto3D) tua 1,6× cho vừa 75 frame (≈ 89 frame sau khi khớp giọng).
 const Sh05 = () => {
   const f = useCurrentFrame();
-  const open = interpolate(f, [4, 14], [0, 1], { ...clamp, easing: EASE.out });
-  return (
-    <Svg bg="#2A1F17">
-      <Camera keys={[[0, { x: 960, y: 560, z: 1.25, r: -4 }], [30, { x: 960, y: 520, z: 1.4, r: -4 }]]}>
-        <Layer>
-          <rect x={-400} y={-400} width={2800} height={1900} fill="#D9C6A5" />
-          <rect x={660} y={60} width={600} height={1100} fill="#FFF3C4" />
-          {/* bóng 3 người ngược sáng */}
-          {[0, 1, 2].map((i) => (
-            <g key={i} opacity={open} transform={`translate(${800 + i * 160} ${interpolate(f, [8, 30], [1200, 1120], clamp)})`}>
-              <circle cx={0} cy={-560} r={70} fill="#2A2235" />
-              <rect x={-60} y={-480} width={120} height={300} rx={40} fill="#2A2235" />
-            </g>
-          ))}
-          {/* cánh cửa xoay */}
-          <path d={`M660,60 L${660 + 600 * (1 - open)},${60 + 60 * open} L${660 + 600 * (1 - open)},${1160 - 60 * open} L660,1160 Z`} fill="#8B5A35" stroke={C.ink} strokeWidth={10} />
-          <circle cx={660 + 540 * (1 - open)} cy={620} r={22} fill={C.storeYellow} stroke={C.ink} strokeWidth={6} />
-          <polygon points={`${660 + 600 * (1 - open)},1160 1260,1160 1700,1500 400,1500`} fill="#FFF3C4" opacity={0.35 * open} />
-        </Layer>
-      </Camera>
-      <FilmLook tone="warm" vignette={0.6} />
-    </Svg>
-  );
-};
-
-// 6 · LS văn phòng, pan theo 3 vị khách → YOU (quy tắc 180°: YOU bên phải)
-const Sh06 = () => {
-  const f = useCurrentFrame();
-  const walk = interpolate(f, [0, 40], [0, 420], clamp);
-  return (
-    <Svg>
-      <Camera keys={[[0, { x: 620, y: 520, z: 1.1 }], [45, { x: 1180, y: 540, z: 1.0 }, EASE.smooth]]}>
-        <Layer>
-          <OfficeInterior frame={f + 120} />
-          <rect x={-330} y={250} width={300} height={570} fill="#FFF3C4" stroke={C.ink} strokeWidth={8} />
-          {[0, 1, 2].map((i) => (
-            <Extra key={i} x={-120 + walk - i * 140} y={880} s={1.05} shirt={["#F4A261", "#90BE6D", "#A8DADC"][i]} walk={f * 0.5 + i} hair={i === 1} glasses={i === 1} />
-          ))}
-          <Seat x={1500} face={{ brow: "skeptical", eyes: "squint", mouth: "flat", look: -1 }} pose="seatForward" />
-        </Layer>
-      </Camera>
-      <FilmLook tone="warm" />
-    </Svg>
-  );
+  return <OfficeWalkIn t={f * 1.6} />;
 };
 
 // 7 · LS văn phòng: phong bì đỏ bay ùa vào qua cửa sổ, YOU giật mình (whip-pan vào cảnh)
@@ -602,8 +561,7 @@ const SHOTS: [React.FC, number][] = [
   [Sh02, 45],
   [Sh03, 36],
   [Sh04, 54],
-  [Sh05, 30],
-  [Sh06, 45],
+  [Sh05, 75],
   [Sh07, 45],
   [Sh08, 45],
   [Sh09, 36],

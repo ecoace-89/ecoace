@@ -43,6 +43,13 @@ Kênh hoạt hình không lộ mặt, ngôi thứ hai ("You're Blockbuster's CEO
 ## Phong cách hình
 Bảng màu `C` (`theme.ts`) · chữ Inter 900 viền mực đậm · **máy quay luôn chuyển động** (push, pull, truck, tilt, crash zoom) với parallax `Layer depth` · mỗi shot có `FilmLook` (warm mặc định, night cho cảnh tối/căng thẳng, neutral cho đồ hoạ, punch cho cao trào) · DOF blur `#dof` / `#dofSoft` cho hậu cảnh.
 
+## Cảnh 3D (2.5D) — khi nào dùng
+- **Gia vị, không phải món chính:** 10–15% thời lượng, mỗi chương 1–2 shot 3D, cách nhau tối đa khoảng 70 s. Dùng làm "pattern interrupt" khi mở chương, đổi bối cảnh, cao trào, HOT SEAT. Kế hoạch tập Pilot: `youtube/docs/camera-3d-plan.md`.
+- **Chỉ dùng khi có không gian để khoe:** người đi lại, quy mô, sự cô độc, đối đầu. Bản đồ, biểu đồ, bảng chữ, mộc, Slam **giữ 2D**.
+- **Một shot 3D = 1 ý, 2–4 chuyển động máy nối liền, dài 3–6 s**, kết ở một khung đẹp để cắt sang 2D. Render khoảng 3 s/khung, nên báo trước chi phí.
+- **Cách dựng:** viết cảnh bằng `space.tsx` (`Space`/`Plane`/`Box`/`Cutout` + `cam3At`), người đi bằng `Walker` + `walkPath`. Tách phần hình thành component nhận `t` để ghép vào chương (`<Scene t={f * k} />` khi cần tua cho vừa giọng), giống `OfficeWalkIn` trong Hook Sh05. Công thức 12 góc máy, API và luật xem [reference.md](reference.md) mục "3D".
+- **LUẬT VÀNG (lỗi Chromium):** không mặt phẳng nào được cắt xuyên mặt khác; không chồng lớp mỏng sát nhau (thảm, bóng, vệt sáng, nẹp **vẽ thẳng vào SVG** của sàn/tường); `Cutout` cạnh tường phải đặt `maxTilt={0}`. Vi phạm sẽ làm tường biến mất hoặc nhân vật bị cắt ngang.
+
 ## Luật cứng
 - **Không logo hay kiểu chữ thương hiệu thật**, không vẽ giống người thật, không chép thiết kế nhân vật của kênh khác.
 - **Chỉ hiện con số có trong kịch bản** hoặc đã kiểm chứng; con số "reportedly" phải kèm chú thích.
@@ -57,5 +64,6 @@ Bảng màu `C` (`theme.ts`) · chữ Inter 900 viền mực đậm · **máy qu
 | Tiêu đề chồng lên vật thể rối mắt | Dời chủ thể sang một bên hoặc cho tiêu đề xuất hiện muộn |
 | Mộc/chữ không đọc được trên nền tối | Không dùng `mix-blend-mode: multiply`; thêm nền sáng |
 | Tay / đạo cụ che chữ quan trọng | Đặt tay ở mép vật thể, kiểm tra trên contact sheet |
+| Cảnh 3D: tường biến mất / nhân vật bị cắt ngang | Xem LUẬT VÀNG ở trên; ẩn từng nhóm mặt phẳng rồi render lại 1 khung để khoanh vùng |
 | Lệch giờ SFX | Cue = frame bắt đầu shot + frame cục bộ của sự kiện |
 | `clipPath` lỗi | id chỉ dùng ký tự an toàn (không ngoặc, không khoảng trắng) |
